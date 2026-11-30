@@ -3,7 +3,9 @@
 - **Name:** LinkOpen
 - **Homepage:** https://linkopen.app
 - **Category:** Developer Tools (second choice: Productivity)
-- **Privacy policy:** https://linkopen.app/privacy (F2)
+- **Privacy policy:** https://linkopen.app/privacy
+- **Support contact:** hello@linkopen.app
+- **Icon:** https://linkopen.app/brand/icon-256.png (256×256 PNG)
 - **Short description (140 characters max):** Turn app links such as obsidian:// and slack:// into https
   links that stay clickable in Slack, Notion, GitHub and email.
 - **Intro:** LinkOpen turns app links such as `obsidian://`, `slack://` and `vscode://` into https

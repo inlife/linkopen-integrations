@@ -8,9 +8,6 @@ A Make custom app with no connection and two Action modules, both calling
 | Make a Link | `makeLink` | `url` (app link), `mode` (`auto` or `manual`, default `auto`) | `link`, `url`, `mode` |
 | Decode a Link | `decodeLink` | `link` (a LinkOpen link) | `link`, `url`, `mode` |
 
-Decode a Link needs the API's `link=` parameter, a site task (see the A section of the integrations
-plan). Until it ships on linkopen.app, the module fails with "url is missing".
-
 ## Files
 
 `app/` holds the app as Make stores it, one file per section, so each file matches a tab in Make's
@@ -50,11 +47,12 @@ Needs a Make account (the free plan is enough to build and test) and the owner's
    The script creates the app and both modules on the first run and updates them after that. If
    Make gives the app a different name than `linkopen`, the script prints it; pass it as
    `MAKE_APP_NAME=<name>` on later runs.
-3. In Make → **Custom apps** → LinkOpen: upload the icon (512×512 PNG, from F2's brand kit) and check
-   each module's tabs.
+3. In Make → **Custom apps** → LinkOpen: upload the icon
+   ([icon-512.png](https://linkopen.app/brand/icon-512.png)) and check each module's tabs.
 4. Build a test scenario that uses both modules, plus one run that fails on purpose (for example
-   `javascript:alert(1)` as the app link). Make's review asks for these. Decode a Link can only
-   pass once the site ships `link=`, so wait for that or remove the module before review.
+   `javascript:alert(1)` as the app link). Make's review asks for these. Inputs that work:
+   `obsidian://open?vault=Notes&file=Inbox` for Make a Link, and the link it returns,
+   `https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA`, for Decode a Link.
 
 Without the script: create the app by hand in **Custom apps**, then paste each file above into the
 tab of the same name; module type **Action**, no connection.
