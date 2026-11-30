@@ -23,7 +23,7 @@ tools where people make and paste those links.
 | Folder | What | Where |
 |---|---|---|
 | `packages/core` | the `linkopen` package and CLI | [npm](https://www.npmjs.com/package/linkopen) |
-| `integrations/mac` | Alfred, PopClip, Apple Shortcuts, Drafts, OmniFocus | not listed yet |
+| `integrations/mac` | Alfred, PopClip, Apple Shortcuts, Drafts, OmniFocus | Shortcuts on [RoutineHub](https://routinehub.co/shortcut/27232/); the rest not listed yet |
 | `integrations/zapier` | Zapier app | not listed yet |
 | `integrations/make` | Make app | not listed yet |
 | `integrations/n8n` | n8n community node `n8n-nodes-linkopen` | not listed yet |

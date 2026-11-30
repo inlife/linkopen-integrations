@@ -5,8 +5,8 @@ the Services menu or the clipboard into a LinkOpen link on iPhone, iPad and Mac.
 
 **Slug:** `shortcuts`
 **Platforms:** iOS, iPadOS and macOS with the Shortcuts app
-**Listing URL:** _TODO: the RoutineHub page_
-**iCloud link:** _TODO: `https://www.icloud.com/shortcuts/…`, made by the owner (see `BUILD.md`)_
+**Listing URL:** https://routinehub.co/shortcut/27232/
+**iCloud link:** https://www.icloud.com/shortcuts/e0871f40587c4df584b04f816b52dc26
 
 ## How it works
 
