@@ -20,10 +20,15 @@ npm run validate    # Zapier's schema check, offline
 
 Needs a Zapier developer account and the owner's yes.
 
-1. `npm install -g zapier-platform-cli` and `zapier login`.
-2. In this folder: `zapier register "LinkOpen"`. Answer the questions (category: Developer Tools;
-   audience: public). This writes `.zapierapprc`; commit it.
-3. `zapier push`. The integration is now private to the account; try both actions in a Zap.
+Run the CLI through `npx zapier-platform-cli@19.3.0`, the version `npm run validate` uses. Since
+version 19 its command is `zapier-platform` only (`zapier` is gone), and `npx zapier` fetches an
+unrelated placeholder package.
+
+1. `npx zapier-platform-cli@19.3.0 login`.
+2. In this folder: `npx zapier-platform-cli@19.3.0 register "LinkOpen"`. Answer the questions
+   (category: Developer Tools; audience: public). This writes `.zapierapprc`; commit it.
+3. `npx zapier-platform-cli@19.3.0 push`. The integration is now private to the account; try both
+   actions in a Zap.
 4. In the [developer platform](https://developer.zapier.com): Settings → icon, homepage,
    description, intro and privacy policy URL, all from `LISTING.md`.
 5. Publishing → follow the checklist and submit for review. Zapier's
