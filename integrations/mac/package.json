@@ -1,0 +1,13 @@
+{
+    "name": "linkopen-mac",
+    "version": "1.0.0",
+    "private": true,
+    "description": "LinkOpen for Alfred, PopClip, Apple Shortcuts, Drafts and OmniFocus",
+    "type": "module",
+    "scripts": {
+        "build": "node build.js",
+        "test": "node --test"
+    },
+    "author": "inlife",
+    "license": "MIT"
+}

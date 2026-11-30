@@ -1,0 +1,42 @@
+/*{
+    "type": "action",
+    "targets": ["omnifocus"],
+    "author": "LinkOpen",
+    "identifier": "app.linkopen.omnifocus",
+    "version": "1.0",
+    "description": "Copies a LinkOpen link to the selected tasks or projects: an https link that opens them in OmniFocus and stays clickable in Slack, Notion, GitHub and email.",
+    "label": "Copy LinkOpen Link",
+    "shortLabel": "LinkOpen",
+    "paletteLabel": "Copy LinkOpen Link",
+    "image": "link"
+}*/
+(() => {
+    // 'manual' makes links that show an Open button before OmniFocus opens.
+    const MODE = 'auto'
+
+    async function linkOpen(url) {
+        const request = URL.FetchRequest.fromString(`https://linkopen.app/api/link?mode=${MODE}&url=${encodeURIComponent(url)}`)
+        const response = await request.fetch()
+        if (response.statusCode !== 200) throw new Error(response.bodyString || 'Could not reach linkopen.app')
+        return response.bodyString
+    }
+
+    // Projects open through the task path too. A Set drops an item selected both ways.
+    function urls(selection) {
+        const items = [...selection.tasks, ...selection.projects]
+        return [...new Set(items.map(item => `omnifocus:///task/${item.id.primaryKey}`))]
+    }
+
+    const action = new PlugIn.Action(async selection => {
+        try {
+            const links = await Promise.all(urls(selection).map(linkOpen))
+            Pasteboard.general.string = links.join('\n')
+        } catch (error) {
+            new Alert('LinkOpen', error.message).show()
+        }
+    })
+
+    action.validate = selection => urls(selection).length > 0
+
+    return action
+})()
