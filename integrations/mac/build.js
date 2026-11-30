@@ -10,6 +10,6 @@ mkdirSync('dist', { recursive: true })
 rmSync(out, { force: true })
 
 // -j drops folders, -X leaves out extra file attributes; the script keeps its executable bit
-execFileSync('zip', ['-j', '-X', out, 'alfred/info.plist', 'alfred/linkopen.zsh', 'assets/icon.png'], { stdio: 'inherit' })
+execFileSync('zip', ['-j', '-X', out, 'alfred/info.plist', 'alfred/linkopen.zsh', 'alfred/icon.png'], { stdio: 'inherit' })
 
 console.log(`Built ${out}`)

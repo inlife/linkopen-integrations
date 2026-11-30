@@ -27,5 +27,11 @@ npm run build   # writes dist/LinkOpen.alfredworkflow
 Tests need network access: the expected link is what linkopen.app returns for the same input, sent
 correctly encoded. Node 20 or later, no dependencies.
 
-`assets/icon.svg` and `assets/icon.png` (512 px) are the site's favicon, drawn larger. Swap them for
-the brand kit's icon once it exists, then rebuild.
+## Icons
+
+- **Alfred:** `alfred/icon.png` is the brand kit's 256 px icon, https://linkopen.app/brand/icon-256.png,
+  the size the Alfred Gallery asks for. Rebuild after changing it.
+- **PopClip:** `linkopen.svg` is the brand mark's white glyph alone, drawn in one colour, as PopClip
+  draws its buttons. Its paths are the site's `app/icon.svg`.
+- **Drafts, Shortcuts, OmniFocus:** these take only the app's own glyphs (a link glyph, set in the app
+  or in the plug-in's `image`), so there is no brand file to use.

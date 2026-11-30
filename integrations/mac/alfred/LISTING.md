@@ -45,7 +45,7 @@ Needs: the invitation, a GitHub account, the screenshots.
 
 1. Open a pull request to https://github.com/alfredapp/gallery-edits adding
    `workflows/linkopen/linkopen/` with:
-   - `icon.png`, 256 × 256: `sips -Z 256 integrations/mac/assets/icon.png --out icon.png`
+   - `icon.png`: a copy of `integrations/mac/alfred/icon.png`, the brand kit's 256 × 256 icon
    - `images/`: the screenshots
    - `readme.md`, below (Gallery style guide: Usage first, keywords in backticks)
 2. Open a **Submit New Workflow** issue (https://github.com/alfredapp/gallery-edits/issues/new/choose)
