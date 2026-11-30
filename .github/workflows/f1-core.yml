@@ -1,0 +1,40 @@
+name: f1-core
+
+on:
+  push:
+    paths: ['packages/core/**', '.github/workflows/f1-core.yml']
+  pull_request:
+    paths: ['packages/core/**', '.github/workflows/f1-core.yml']
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: packages/core
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+
+  # Weekly and on demand: the live site still makes the links in vectors.json
+  live:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run vectors
+      - run: git diff --exit-code vectors.json
