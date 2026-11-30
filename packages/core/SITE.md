@@ -1,7 +1,8 @@
 # CLI and npm package: page brief
 
 - **Slug:** `cli`
-- **Listing:** https://www.npmjs.com/package/linkopen (live since 2026-11-30, v0.1.0)
+- **Listing:** https://www.npmjs.com/package/linkopen (live since 2026-11-30, v0.1.0) and the
+  Homebrew tap https://github.com/inlife/homebrew-tap (live since 2026-11-30)
 - **One sentence:** Make LinkOpen links from the terminal or from JavaScript, offline: the same links
   linkopen.app makes.
 
@@ -26,7 +27,11 @@ makeLink('obsidian://open?vault=Notes&file=Projects%2FRoadmap')
 // https://linkopen.app/s/1kAHDkPYC4KYM6PAHAFATmAVlAxhGBSATAGIBKYAhgCYC2pADkA
 ```
 
-Homebrew comes later: `brew install inlife/tap/linkopen`.
+Homebrew:
+
+```bash
+brew install inlife/tap/linkopen
+```
 
 ## What to show
 

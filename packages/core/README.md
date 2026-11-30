@@ -15,6 +15,8 @@ npx linkopen 'obsidian://open?vault=Notes&file=Projects%2FRoadmap'
 pbpaste | npx linkopen | pbcopy
 ```
 
+To keep it installed: `npm install -g linkopen` or `brew install inlife/tap/linkopen`.
+
 ```
 linkopen <url>... [--manual] [--json]
 <command> | linkopen [--manual] [--json]
