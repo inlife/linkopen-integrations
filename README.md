@@ -20,4 +20,15 @@ tools where people make and paste those links.
 
 ## Integrations
 
-None released yet.
+| Folder | What | Where |
+|---|---|---|
+| `packages/core` | the `linkopen` package and CLI | [npm](https://www.npmjs.com/package/linkopen) |
+| `integrations/mac` | Alfred, PopClip, Apple Shortcuts, Drafts, OmniFocus | not listed yet |
+| `integrations/zapier` | Zapier app | not listed yet |
+| `integrations/make` | Make app | not listed yet |
+| `integrations/n8n` | n8n community node `n8n-nodes-linkopen` | not listed yet |
+| `integrations/pipedream` | Pipedream actions | not listed yet |
+
+## License
+
+MIT, see `LICENSE`.
