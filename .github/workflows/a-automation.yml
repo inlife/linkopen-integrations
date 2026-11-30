@@ -1,0 +1,49 @@
+# Direction A: tests and lint for the automation platform integrations
+name: A automation
+
+on:
+  pull_request:
+    paths:
+      - 'integrations/zapier/**'
+      - 'integrations/make/**'
+      - 'integrations/n8n/**'
+      - 'integrations/pipedream/**'
+      - '.github/workflows/a-*.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'integrations/zapier/**'
+      - 'integrations/make/**'
+      - 'integrations/n8n/**'
+      - 'integrations/pipedream/**'
+      - '.github/workflows/a-*.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: zapier
+            run: npm test && npm run validate
+          - name: make
+            run: npm test
+          - name: n8n
+            run: npm run lint && npm run build
+          - name: pipedream
+            run: npm run lint && npm test
+    name: ${{ matrix.name }}
+    defaults:
+      run:
+        working-directory: integrations/${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: integrations/${{ matrix.name }}/package-lock.json
+      - run: npm ci
+      - run: ${{ matrix.run }}

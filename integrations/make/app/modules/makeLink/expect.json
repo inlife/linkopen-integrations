@@ -1,0 +1,26 @@
+[
+    {
+        "name": "url",
+        "type": "text",
+        "label": "App link",
+        "required": true,
+        "help": "The link to share, such as `obsidian://open?vault=Notes&file=Inbox`. It must start with a scheme."
+    },
+    {
+        "name": "mode",
+        "type": "select",
+        "label": "Mode",
+        "default": "auto",
+        "options": [
+            {
+                "label": "Auto",
+                "value": "auto"
+            },
+            {
+                "label": "Manual",
+                "value": "manual"
+            }
+        ],
+        "help": "Auto opens the app as soon as the link is clicked. Manual shows a page with an Open link button first. Links to websites (http, https) always come back as manual."
+    }
+]

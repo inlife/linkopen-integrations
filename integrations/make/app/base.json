@@ -1,0 +1,15 @@
+{
+    "baseUrl": "https://linkopen.app/api",
+    "qs": {
+        "format": "json"
+    },
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.error, 'The LinkOpen API did not answer')}}",
+            "400": {
+                "type": "DataError",
+                "message": "{{body.error}}"
+            }
+        }
+    }
+}

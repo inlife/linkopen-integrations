@@ -1,0 +1,18 @@
+{
+    "name": "linkopen-zapier",
+    "version": "1.0.0",
+    "description": "LinkOpen for Zapier: make and decode LinkOpen links.",
+    "private": true,
+    "type": "module",
+    "exports": "./index.js",
+    "scripts": {
+        "test": "NODE_ENV=test node --test",
+        "validate": "npx -y zapier-platform-cli@19.3.0 validate --without-style"
+    },
+    "dependencies": {
+        "zapier-platform-core": "19.3.0"
+    },
+    "devDependencies": {
+        "nock": "^15.0.7"
+    }
+}

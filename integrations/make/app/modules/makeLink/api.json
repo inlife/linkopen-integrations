@@ -1,0 +1,11 @@
+{
+    "url": "/link",
+    "method": "GET",
+    "qs": {
+        "url": "{{parameters.url}}",
+        "mode": "{{ifempty(parameters.mode, 'auto')}}"
+    },
+    "response": {
+        "output": "{{body}}"
+    }
+}

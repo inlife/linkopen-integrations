@@ -1,0 +1,10 @@
+{
+    "url": "/link",
+    "method": "GET",
+    "qs": {
+        "link": "{{parameters.link}}"
+    },
+    "response": {
+        "output": "{{body}}"
+    }
+}

@@ -1,0 +1,9 @@
+[
+    {
+        "name": "link",
+        "type": "text",
+        "label": "LinkOpen link",
+        "required": true,
+        "help": "A link that starts with `https://linkopen.app/`."
+    }
+]

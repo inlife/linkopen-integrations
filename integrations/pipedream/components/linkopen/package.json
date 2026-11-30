@@ -1,0 +1,18 @@
+{
+  "name": "@pipedream/linkopen",
+  "version": "0.0.1",
+  "description": "Pipedream LinkOpen Components",
+  "main": "linkopen.app.mjs",
+  "keywords": [
+    "pipedream",
+    "linkopen"
+  ],
+  "homepage": "https://pipedream.com/apps/linkopen",
+  "author": "Pipedream <support@pipedream.com> (https://pipedream.com/)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@pipedream/platform": "^3.1.1"
+  }
+}
