@@ -8,8 +8,7 @@ not ours, because it's linted by their rules.
 - `linkopen.app.mjs`: the app, no auth. `_makeRequest` calls `GET https://linkopen.app/api/link` and
   turns the API's 400 message into a `ConfigurationError`.
 - `actions/make-link`: **Make Link** (`linkopen-make-link`), props `url` and `mode` (`auto` or `manual`).
-- `actions/decode-link`: **Decode Link** (`linkopen-decode-link`), prop `link`. Needs the API's
-  `link=` parameter, a site task; until it ships, it fails with "url is missing".
+- `actions/decode-link`: **Decode Link** (`linkopen-decode-link`), prop `link`.
 
 Both return the API's answer: `{ link, url, mode }`.
 
