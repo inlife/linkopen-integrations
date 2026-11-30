@@ -1,0 +1,17 @@
+[
+    {
+        "name": "link",
+        "type": "url",
+        "label": "LinkOpen link"
+    },
+    {
+        "name": "url",
+        "type": "text",
+        "label": "App link"
+    },
+    {
+        "name": "mode",
+        "type": "text",
+        "label": "Mode"
+    }
+]

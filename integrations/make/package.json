@@ -1,0 +1,14 @@
+{
+    "name": "linkopen-make",
+    "version": "1.0.0",
+    "description": "LinkOpen custom app for Make: the app definition and a script that uploads it.",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test",
+        "upload": "node upload.js"
+    },
+    "dependencies": {
+        "@makehq/sdk": "^1.19.0"
+    }
+}

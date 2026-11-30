@@ -1,0 +1,19 @@
+{
+    "name": "linkopen-pipedream",
+    "version": "1.0.0",
+    "description": "Dev tooling for the LinkOpen Pipedream components in components/linkopen, which go to PipedreamHQ/pipedream as a pull request.",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test",
+        "lint": "eslint components"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.39.5",
+        "@pipedream/eslint-plugin-pipedream": "^0.3.0",
+        "@pipedream/platform": "^3.4.0",
+        "eslint": "^9.39.5",
+        "globals": "^15.15.0",
+        "nock": "^15.0.7"
+    }
+}
