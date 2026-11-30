@@ -36,7 +36,7 @@ export default {
       url: this.url,
       mode: this.mode,
     });
-    $.export("$summary", `Made a ${response.mode} link: ${response.link}`);
+    $.export("$summary", `Made a LinkOpen link (${response.mode}): ${response.link}`);
     return response;
   },
 };

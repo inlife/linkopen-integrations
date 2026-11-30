@@ -1,13 +1,43 @@
-import type { INodeType, INodeTypeDescription } from 'n8n-workflow'
-import { NodeConnectionTypes } from 'n8n-workflow'
+import type {
+    IExecuteSingleFunctions,
+    IN8nHttpFullResponse,
+    INodeExecutionData,
+    INodePropertyRouting,
+    INodeType,
+    INodeTypeDescription,
+    JsonObject,
+} from 'n8n-workflow'
+import { NodeApiError, NodeConnectionTypes } from 'n8n-workflow'
+
+// The API explains a bad input in plain words, { error: '...' }, so show those
+// instead of n8n's "Request failed with status code 400"
+async function showApiError(
+    this: IExecuteSingleFunctions,
+    items: INodeExecutionData[],
+    response: IN8nHttpFullResponse,
+): Promise<INodeExecutionData[]> {
+    if (response.statusCode < 400) return items
+    const body = (response.body ?? {}) as JsonObject
+    const message =
+        typeof body.error === 'string' ? body.error : `LinkOpen answered ${response.statusCode}`
+    throw new NodeApiError(
+        this.getNode(),
+        { error: message },
+        { message, httpCode: String(response.statusCode) },
+    )
+}
 
 // Declarative node: both operations are one GET to the LinkOpen API
 // (https://linkopen.app/integrations), which answers { link, url, mode }.
 // n8n's own request engine sends it, so the package has no runtime dependencies.
-const request = {
-    method: 'GET' as const,
-    url: '/link',
-    qs: { format: 'json' },
+const routing: INodePropertyRouting = {
+    request: {
+        method: 'GET',
+        url: '/link',
+        qs: { format: 'json' },
+        ignoreHttpStatusErrors: true,
+    },
+    output: { postReceive: [showApiError] },
 }
 
 export class LinkOpen implements INodeType {
@@ -44,14 +74,14 @@ export class LinkOpen implements INodeType {
                         value: 'decode',
                         action: 'Decode a link',
                         description: 'Find the app link inside a LinkOpen link',
-                        routing: { request },
+                        routing,
                     },
                     {
                         name: 'Make Link',
                         value: 'make',
                         action: 'Make a link',
                         description: 'Turn an app link into an https link that stays clickable',
-                        routing: { request },
+                        routing,
                     },
                 ],
                 default: 'make',

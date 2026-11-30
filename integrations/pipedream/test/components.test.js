@@ -33,7 +33,7 @@ test('make link sends url and mode and returns the API answer', async () => {
     const $ = step()
     const result = await makeLink.run.call({ linkopen, url: OBSIDIAN.url, mode: 'manual' }, { $ })
     assert.equal(result.mode, 'manual')
-    assert.match($.exports.$summary, /manual link: https:\/\/linkopen\.app\//)
+    assert.match($.exports.$summary, /^Made a LinkOpen link \(manual\): https:\/\/linkopen\.app\//)
 })
 
 test('make link defaults to auto when mode is left empty', async () => {
