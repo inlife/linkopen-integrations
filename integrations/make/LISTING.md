@@ -7,7 +7,7 @@
 - **API documentation:** https://linkopen.app/integrations
 - **Category:** Productivity → Utilities (closest match in Make's list; pick the nearest at review)
 - **Company (ISV) name / relationship to vendor:** LinkOpen, the vendor itself.
-- **Support contact:** OWNER_TBD (a public email; linkopen.app has no mailbox yet)
+- **Support contact:** hello@linkopen.app
 - **Privacy policy:** https://linkopen.app/privacy (F2)
 - **Logo:** 512×512 PNG with a transparent background, from F2's brand kit.
 
