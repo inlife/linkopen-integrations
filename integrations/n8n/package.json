@@ -3,7 +3,7 @@
     "version": "0.1.0",
     "description": "n8n node for LinkOpen: turn app links such as obsidian:// into https links that stay clickable, and decode LinkOpen links.",
     "license": "MIT",
-    "homepage": "https://linkopen.app/integrations",
+    "homepage": "https://github.com/inlife/linkopen-integrations/tree/main/integrations/n8n",
     "keywords": [
         "n8n-community-node-package",
         "linkopen",
@@ -13,7 +13,7 @@
     ],
     "author": {
         "name": "LinkOpen",
-        "email": "PUBLIC-EMAIL-TBD@linkopen.app",
+        "email": "hello@linkopen.app",
         "url": "https://linkopen.app"
     },
     "repository": {
