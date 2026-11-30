@@ -6,6 +6,7 @@
 // MAKE_APP_NAME picks another app name, for when Make gave the app a different
 // one on its first upload (the script prints it).
 import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import { Make } from '@makehq/sdk'
 
 const VERSION = 1
@@ -24,9 +25,11 @@ export async function readApp(dir = new URL('./app/', import.meta.url)) {
 }
 
 export async function upload(make, { app, sections }, name = app.name, log = console.log) {
+    const { label, description, theme, language, audience } = app
     const apps = await make.sdk.apps.list()
-    if (!apps.some(existing => existing.name === name)) {
-        const { label, description, theme, language, audience } = app
+    if (apps.some(existing => existing.name === name)) {
+        await make.sdk.apps.update(name, VERSION, { label, description, theme, language, audience })
+    } else {
         const created = await make.sdk.apps.create({ name, label, description, theme, language, audience })
         name = created.name
         log(`Created the app "${name}"`)
@@ -49,7 +52,8 @@ export async function upload(make, { app, sections }, name = app.name, log = con
     return name
 }
 
-if (import.meta.main) {
+// Run only when called as a script, not when the tests import it
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { MAKE_API_KEY, MAKE_ZONE, MAKE_APP_NAME } = process.env
     if (!MAKE_API_KEY || !MAKE_ZONE) {
         console.error('Set MAKE_API_KEY (scopes sdk-apps:read and sdk-apps:write) and MAKE_ZONE, like eu2.make.com')

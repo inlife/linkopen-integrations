@@ -41,6 +41,7 @@ function fakeMake({ apps = [], modules = [], createdName } = {}) {
             apps: {
                 list: record('apps.list', apps),
                 create: record('apps.create', body => ({ ...body, name: createdName || body.name })),
+                update: record('apps.update'),
                 setSection: record('apps.setSection'),
             },
             modules: {
@@ -72,5 +73,7 @@ test('a second upload updates instead of creating', async () => {
     const make = fakeMake({ apps: [{ name: 'linkopen' }], modules: [{ name: 'makeLink' }, { name: 'decodeLink' }] })
     await upload(make, definition, 'linkopen', () => {})
     assert.ok(!make.calls.some(([call]) => call.endsWith('.create')))
+    const [, appName, version, body] = make.calls.find(([call]) => call === 'apps.update')
+    assert.deepEqual([appName, version, body.label, body.description], ['linkopen', 1, app.label, app.description])
     assert.equal(make.calls.filter(([call]) => call === 'modules.update').length, 2)
 })

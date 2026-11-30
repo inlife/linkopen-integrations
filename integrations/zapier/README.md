@@ -32,4 +32,6 @@ Needs a Zapier developer account and the owner's yes. Public listing also needs 
    `https://linkopen.app`, description and intro from `LISTING.md`; set the privacy policy URL.
 5. Publishing → follow the checklist and submit for review. Zapier's
    [integration publishing requirements](https://docs.zapier.com/platform/publish/integration-publishing-requirements)
-   ask for test Zaps that use each action; the "Make Link" sample in `index.js` shows a working input.
+   ask for a test Zap that has run successfully for each action; the "Make Link" sample in `index.js`
+   shows a working input. Decode Link can only pass once the site ships `link=`, so wait for that or
+   remove Decode Link before submitting.
