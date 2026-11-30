@@ -30,7 +30,9 @@ Needs: the owner's yes, a public GitHub repo (this one, made public), and PopCli
    be `https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA`. Select a plain sentence and an
    `https://` link and check the button doesn't appear for them. Switch **Link type** in the
    extension's settings to the Open button and check the same link now comes out as
-   `https://linkopen.app/s/0kAHDkPYC4KYM6PAHBJAdgIzADyA`.
+   `https://linkopen.app/s/0kAHDkPYC4KYM6PAHBJAdgIzADyA`. Note PopClip's build number (About
+   PopClip); if it isn't 6285, set `popclip version` in `Config.js` to it, since the directory
+   expects the build the extension was tested on.
 2. Make the repo public on GitHub (owner).
 3. Install the PopClip Directory GitHub app on the repo: https://github.com/apps/popclip-directory
 4. Add `popclip-directory.yaml` at the repo root (a root file, so the controller adds it):
@@ -41,7 +43,8 @@ Needs: the owner's yes, a public GitHub repo (this one, made public), and PopCli
    ```
 
    The path can't change after the first submission, so the extension stays in
-   `integrations/mac/popclip/LinkOpen.popclipext`.
+   `integrations/mac/popclip/LinkOpen.popclipext`. A front-page listing also wants a license at the
+   repo root: the controller adds `LICENSE` (MIT, as in `package.json`).
 5. Push a tag: `git tag popclip-v1.0 && git push origin popclip-v1.0`. Every later release needs a
    higher version (`popclip-v1.1`).
 6. A "Submission Check" appears on the commit, then a manual review that can take a few days.

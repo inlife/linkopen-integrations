@@ -9,3 +9,6 @@ input=${1:-$(pbpaste)}
 curl --silent --show-error --get --max-time 10 https://linkopen.app/api/link \
     --data-urlencode "url=${input}" \
     --data-urlencode "mode=${mode:-auto}" 2>&1
+
+# Success either way, so Alfred passes curl's own errors on to the error notification
+exit 0

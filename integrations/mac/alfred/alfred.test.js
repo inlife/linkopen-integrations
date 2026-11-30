@@ -2,10 +2,10 @@
 // the "mode" setting in the environment. A fake pbpaste stands in for the
 // clipboard. Requests go to the live API.
 
-import { test } from 'node:test'
+import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync, chmodSync, readFileSync, statSync } from 'node:fs'
+import { mkdtempSync, writeFileSync, chmodSync, readFileSync, statSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,11 +13,15 @@ import { INPUTS, NOT_A_LINK, expected } from '../testing.js'
 
 const SCRIPT = fileURLToPath(new URL('linkopen.zsh', import.meta.url))
 
+// A fake pbpaste that prints the file the CLIPBOARD variable names
+const bin = mkdtempSync(join(tmpdir(), 'linkopen-alfred-'))
+writeFileSync(join(bin, 'pbpaste'), '#!/bin/sh\ncat "$CLIPBOARD"\n')
+chmodSync(join(bin, 'pbpaste'), 0o755)
+after(() => rmSync(bin, { recursive: true }))
+
 function run(args, { clipboard = '', mode } = {}) {
-    const bin = mkdtempSync(join(tmpdir(), 'linkopen-alfred-'))
-    writeFileSync(join(bin, 'pbpaste'), `#!/bin/sh\nprintf '%s' '${clipboard.replaceAll('\'', '\'\\\'\'')}'\n`)
-    chmodSync(join(bin, 'pbpaste'), 0o755)
-    const env = { PATH: `${bin}:/usr/bin:/bin`, ...(mode && { mode }) }
+    writeFileSync(join(bin, 'clipboard'), clipboard)
+    const env = { PATH: `${bin}:/usr/bin:/bin`, CLIPBOARD: join(bin, 'clipboard'), ...(mode && { mode }) }
     return execFileSync('/bin/zsh', [SCRIPT, ...args], { env, encoding: 'utf8' })
 }
 

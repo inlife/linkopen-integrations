@@ -31,7 +31,8 @@ same); iOS 17 and macOS 14 and later have every action used here.
 9. Add **Get Contents of URL**. It picks up the URL from step 8. Leave the method on GET. When
    LinkOpen refuses an input, it answers with a short reason instead of a link; the next step
    tells the two apart.
-10. Add **If**. Set it to **If Contents of URL begins with** `https://`.
+10. Add **If**. Set it to **If Contents of URL begins with** `https://`. If the condition list only
+    offers "has any value", tap the **Contents of URL** variable and set its type to **Text**.
 11. Inside the If, add **Copy to Clipboard** with **Contents of URL**, then **Show Notification**
     with the text `Copied` and the **Contents of URL** variable after it.
 12. Under **Otherwise**, add **Show Alert** with **Contents of URL** as its message. This shows
@@ -60,11 +61,14 @@ in step 8. Keep the shared version on the default (no `mode`).
 ## Check it
 
 Run each check from the Shortcuts app with the input on the clipboard, then paste. The result must
-match exactly; the first one fails if step 7 or 8 is wrong, because the `&` cuts the link short.
+match exactly. The first three catch a URL Encode step that leaves `&`, `+`, `#`, spaces or `%2F`
+alone: each of those would change or cut the link.
 
 | Copy this | Paste must give |
 |---|---|
 | `obsidian://open?vault=Notes&file=Inbox` | `https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA` |
+| `obsidian://open?vault=My Notes&file=Projects%2FRoadmap#Next steps` | `https://linkopen.app/s/1kAHFkJ4AQHIPYC4FMDOh4A4AoCcYCsEGM4kBSAJgDEAlGAQwBMBbagBwGIoEAPOCJRJpIA` |
+| `mailto:ann+news@example.com?subject=Hi there` | `https://linkopen.app/1/mailto%3Aann%2Bnews%40example.com%3Fsubject%3DHi%20there` |
 | `slack://channel?team=T0001&id=C0001` | `https://linkopen.app/1/slack%3A%2F%2Fchannel%3Fteam%3DT0001%26id%3DC0001` |
 | `hello` | an alert: "url must start with a scheme, like obsidian:" |
 

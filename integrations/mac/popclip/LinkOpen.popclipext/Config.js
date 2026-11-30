@@ -9,7 +9,7 @@
 // options: [{ identifier: mode, label: Link type, type: multiple, values: [auto, manual], valueLabels: [Open the app, Show an Open button], defaultValue: auto }]
 // entitlements: [network]
 // after: copy-result
-// popclip version: 4151
+// popclip version: 6285
 // language: javascript
 
 const axios = require('axios')
