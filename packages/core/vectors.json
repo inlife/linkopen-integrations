@@ -1,0 +1,330 @@
+{
+    "about": "Inputs and the links linkopen.app makes for them, from GET https://linkopen.app/api/link. auto and manual are the links for mode=auto and mode=manual; refused inputs get no link. Rebuild with npm run vectors.",
+    "vectors": [
+        {
+            "url": "obsidian://open?vault=Notes&file=Projects%2FRoadmap",
+            "auto": "https://linkopen.app/s/1kAHDkPYC4KYM6PAHAFATmAVlAxhGBSATAGIBKYAhgCYC2pADkA",
+            "manual": "https://linkopen.app/s/0kAHDkPYC4KYM6PAHAFATmAVlAxhGBSATAGIBKYAhgCYC2pADkA"
+        },
+        {
+            "url": "slack://open",
+            "auto": "https://linkopen.app/1/slack%3A%2F%2Fopen",
+            "manual": "https://linkopen.app/0/slack%3A%2F%2Fopen"
+        },
+        {
+            "url": "https://example.com/a?b=1&c=%2F",
+            "auto": "https://linkopen.app/0/https%3A%2F%2Fexample.com%2Fa%3Fb%3D1%26c%3D%252F",
+            "manual": "https://linkopen.app/0/https%3A%2F%2Fexample.com%2Fa%3Fb%3D1%26c%3D%252F"
+        },
+        {
+            "url": "HTTP://example.com",
+            "auto": "https://linkopen.app/0/HTTP%3A%2F%2Fexample.com",
+            "manual": "https://linkopen.app/0/HTTP%3A%2F%2Fexample.com"
+        },
+        {
+            "url": "https://github.com/inlife/linkopen/releases/latest/download/app.zip",
+            "auto": "https://linkopen.app/s/0qAHEsHYDYgZgpg9FMBrA9gB1mQwAcEN3oB0AXiOkA",
+            "manual": "https://linkopen.app/s/0qAHEsHYDYgZgpg9FMBrA9gB1mQwAcEN3oB0AXiOkA"
+        },
+        {
+            "url": "obsidian://adv-uri?vault=My%20Vault&filepath=Daily%2F2026-10-31.md&heading=Tasks",
+            "auto": "https://linkopen.app/s/1oAHFkJ4KQEwAwGoEMCuAbALoGAOAiCCWLIoAxWKANgFoBGGCgZioDoBbAEwDIALAUwVdwB2AcwC8AFQQBnANaSgA",
+            "manual": "https://linkopen.app/s/0oAHFkJ4KQEwAwGoEMCuAbALoGAOAiCCWLIoAxWKANgFoBGGCgZioDoBbAEwDIALAUwVdwB2AcwC8AFQQBnANaSgA"
+        },
+        {
+            "url": "zoommtg://zoom.us/join?action=join&confno=123456789&pwd=abc",
+            "auto": "https://linkopen.app/1/zoommtg%3A%2F%2Fzoom.us%2Fjoin%3Faction%3Djoin%26confno%3D123456789%26pwd%3Dabc",
+            "manual": "https://linkopen.app/0/zoommtg%3A%2F%2Fzoom.us%2Fjoin%3Faction%3Djoin%26confno%3D123456789%26pwd%3Dabc"
+        },
+        {
+            "url": "zoommtg://zoom.us/join?action=join&confno=123",
+            "auto": "https://linkopen.app/1/zoommtg%3A%2F%2Fzoom.us%2Fjoin%3Faction%3Djoin%26confno%3D123",
+            "manual": "https://linkopen.app/0/zoommtg%3A%2F%2Fzoom.us%2Fjoin%3Faction%3Djoin%26confno%3D123"
+        },
+        {
+            "url": "spotify:track:6rqhFgbbKwnb9MLmUQDhG6",
+            "auto": "https://linkopen.app/1/spotify%3Atrack%3A6rqhFgbbKwnb9MLmUQDhG6",
+            "manual": "https://linkopen.app/0/spotify%3Atrack%3A6rqhFgbbKwnb9MLmUQDhG6"
+        },
+        {
+            "url": "vscode://file/Users/me/project/src/index.js:12:4",
+            "auto": "https://linkopen.app/1/vscode%3A%2F%2Ffile%2FUsers%2Fme%2Fproject%2Fsrc%2Findex.js%3A12%3A4",
+            "manual": "https://linkopen.app/0/vscode%3A%2F%2Ffile%2FUsers%2Fme%2Fproject%2Fsrc%2Findex.js%3A12%3A4"
+        },
+        {
+            "url": "myapp://open?q=caf%C3%A9&emoji=%F0%9F%94%97",
+            "auto": "https://linkopen.app/1/myapp%3A%2F%2Fopen%3Fq%3Dcaf%25C3%25A9%26emoji%3D%25F0%259F%2594%2597",
+            "manual": "https://linkopen.app/0/myapp%3A%2F%2Fopen%3Fq%3Dcaf%25C3%25A9%26emoji%3D%25F0%259F%2594%2597"
+        },
+        {
+            "url": "notion://www.notion.so/0123456789abcdef0123456789abcdef",
+            "auto": "https://linkopen.app/1/notion%3A%2F%2Fwww.notion.so%2F0123456789abcdef0123456789abcdef",
+            "manual": "https://linkopen.app/0/notion%3A%2F%2Fwww.notion.so%2F0123456789abcdef0123456789abcdef"
+        },
+        {
+            "url": "javascript:alert(1)",
+            "refused": true
+        },
+        {
+            "url": "data:text/html,<b>hi</b>",
+            "refused": true
+        },
+        {
+            "url": "vbscript:msgbox",
+            "refused": true
+        },
+        {
+            "url": "spotify",
+            "refused": true
+        },
+        {
+            "url": "my_app://x",
+            "refused": true
+        },
+        {
+            "url": "obsidian://open?vault=AI&file=Notes/test",
+            "auto": "https://linkopen.app/s/1kAHEEJKPAHByD2AuBTAzgekUuQ",
+            "manual": "https://linkopen.app/s/0kAHEEJKPAHByD2AuBTAzgekUuQ"
+        },
+        {
+            "url": "obsidian://advanced-uri?vault=MyVault&filepath=folder/note.md&uid=abc123",
+            "auto": "https://linkopen.app/s/1gAHFkJ4GoIYK4DYBdAwBwMwPZwCYFMBOB6AOzQWwDoBbTQBAOoAjAYwEYAmAZiA",
+            "manual": "https://linkopen.app/s/0gAHFkJ4GoIYK4DYBdAwBwMwPZwCYFMBOB6AOzQWwDoBbTQBAOoAjAYwEYAmAZiA"
+        },
+        {
+            "url": "altstore://install?url=https://github.com/user/repo/releases/latest/download/app.ipa",
+            "auto": "https://linkopen.app/s/1IYGwLgzmD2BOCmgwA8KAHBXC9YHoEAdqDAB8LrgHQCWuwQA",
+            "manual": "https://linkopen.app/s/0IYGwLgzmD2BOCmgwA8KAHBXC9YHoEAdqDAB8LrgHQCWuwQA"
+        },
+        {
+            "url": "altstore://install?url=https://example.com/app.ipa",
+            "auto": "https://linkopen.app/s/1IYGwLgzmD2BOCmgwA8LAH8AewC2AHE8B0AxtJgPTDbb4CW2wQA",
+            "manual": "https://linkopen.app/s/0IYGwLgzmD2BOCmgwA8LAH8AewC2AHE8B0AxtJgPTDbb4CW2wQA"
+        },
+        {
+            "url": "sideloadly:https://example.com/app.ipa",
+            "auto": "https://linkopen.app/s/1tAHlgDimAeCGC2AOAbMA6AxgexgeinOyBLOKIA",
+            "manual": "https://linkopen.app/s/0tAHlgDimAeCGC2AOAbMA6AxgexgeinOyBLOKIA"
+        },
+        {
+            "url": "https://github.com/user/repo",
+            "auto": "https://linkopen.app/s/0qAHFcM4KYE4PRRAHA9kA",
+            "manual": "https://linkopen.app/s/0qAHFcM4KYE4PRRAHA9kA"
+        },
+        {
+            "url": "https://github.com/user/repo/releases/latest/download/file.zip",
+            "auto": "https://linkopen.app/s/0qAHFcM4KYE4PRRAHA9oYAOBmBLANhAdALwwSA",
+            "manual": "https://linkopen.app/s/0qAHFcM4KYE4PRRAHA9oYAOBmBLANhAdALwwSA"
+        },
+        {
+            "url": "https://www.notion.so/workspace/page-id-abc123",
+            "auto": "https://linkopen.app/s/0iAHHcPYE4NYM4A4EMDGBTA9Ig5igtASwBMcEAjJARgCYBmIA",
+            "manual": "https://linkopen.app/s/0iAHHcPYE4NYM4A4EMDGBTA9Ig5igtASwBMcEAjJARgCYBmIA"
+        },
+        {
+            "url": "reprovision://install?url=https://example.com/app.ipa",
+            "auto": "https://linkopen.app/s/1E4UwDsD2BuCWDOtIDtBgB4WAOQA8CGBbMAGxADoBjSPAehzDBNjByA",
+            "manual": "https://linkopen.app/s/0E4UwDsD2BuCWDOtIDtBgB4WAOQA8CGBbMAGxADoBjSPAehzDBNjByA"
+        },
+        {
+            "url": "https://www.example.com/path?query=value",
+            "auto": "https://linkopen.app/0/https%3A%2F%2Fwww.example.com%2Fpath%3Fquery%3Dvalue",
+            "manual": "https://linkopen.app/0/https%3A%2F%2Fwww.example.com%2Fpath%3Fquery%3Dvalue"
+        },
+        {
+            "url": "http://example.com/basic",
+            "auto": "https://linkopen.app/0/http%3A%2F%2Fexample.com%2Fbasic",
+            "manual": "https://linkopen.app/0/http%3A%2F%2Fexample.com%2Fbasic"
+        },
+        {
+            "url": "custom-scheme://something/here",
+            "auto": "https://linkopen.app/1/custom-scheme%3A%2F%2Fsomething%2Fhere",
+            "manual": "https://linkopen.app/0/custom-scheme%3A%2F%2Fsomething%2Fhere"
+        },
+        {
+            "url": "ftp://files.example.com/data",
+            "auto": "https://linkopen.app/1/ftp%3A%2F%2Ffiles.example.com%2Fdata",
+            "manual": "https://linkopen.app/0/ftp%3A%2F%2Ffiles.example.com%2Fdata"
+        },
+        {
+            "url": "obsidian://open?vault=AI&file=Notes/deep/path/file.md",
+            "auto": "https://linkopen.app/s/1kAHEEJKPAHByD2AuBTAzgegCYIQBxVghnABYoBmAlgDYIB0AtmkA",
+            "manual": "https://linkopen.app/s/0kAHEEJKPAHByD2AuBTAzgegCYIQBxVghnABYoBmAlgDYIB0AtmkA"
+        },
+        {
+            "url": "obsidian://open?vault=Test",
+            "auto": "https://linkopen.app/s/1kAHBUKYM4C5A",
+            "manual": "https://linkopen.app/s/0kAHBUKYM4C5A"
+        },
+        {
+            "url": "obsidian://advanced-uri?vault=MyVault",
+            "auto": "https://linkopen.app/s/1gAHFkJ4GoIYK4DYBcg",
+            "manual": "https://linkopen.app/s/0gAHFkJ4GoIYK4DYBcg"
+        },
+        {
+            "url": "https://example.com/path?name=éèê",
+            "auto": "https://linkopen.app/s/0rAHFMB4IYLYA4DYgHQGMD2UD0MIBcAWA-AHbQgC8AlwBcBXQA",
+            "manual": "https://linkopen.app/s/0rAHFMB4IYLYA4DYgHQGMD2UD0MIBcAWA-AHbQgC8AlwBcBXQA"
+        },
+        {
+            "url": "a://b",
+            "auto": "https://linkopen.app/s/1IYLg9GBGQ",
+            "manual": "https://linkopen.app/s/0IYLg9GBGQ"
+        },
+        {
+            "url": "Slack://channel?team=T1&id=C1",
+            "auto": "https://linkopen.app/1/Slack%3A%2F%2Fchannel%3Fteam%3DT1%26id%3DC1",
+            "manual": "https://linkopen.app/0/Slack%3A%2F%2Fchannel%3Fteam%3DT1%26id%3DC1"
+        },
+        {
+            "url": "httpsx://example.com",
+            "auto": "https://linkopen.app/1/httpsx%3A%2F%2Fexample.com",
+            "manual": "https://linkopen.app/0/httpsx%3A%2F%2Fexample.com"
+        },
+        {
+            "url": "\u0001javascript:alert(1)",
+            "refused": true
+        },
+        {
+            "url": "java\tscript:alert(1)",
+            "refused": true
+        },
+        {
+            "url": "java\nscript:alert(1)",
+            "refused": true
+        },
+        {
+            "url": "not a url",
+            "refused": true
+        },
+        {
+            "url": "://missing",
+            "refused": true
+        },
+        {
+            "url": "www.example.com",
+            "refused": true
+        },
+        {
+            "url": "//example.com",
+            "refused": true
+        },
+        {
+            "url": "/about",
+            "refused": true
+        },
+        {
+            "url": "obsidian://open?vault=Work%20Notes&file=Meetings%2F2026-11-30%20Standup%23Action%20items",
+            "auto": "https://linkopen.app/s/1kAHHUPYE4NYKQEwAYByYAuBTAzoeAOCy71UBLAOwHNN4AxROANgFoBGJhgZgXgQGVUBDEgBMArgAd4bAIIBjYmBJciGALaYgA",
+            "manual": "https://linkopen.app/s/0kAHHUPYE4NYKQEwAYByYAuBTAzoeAOCy71UBLAOwHNN4AxROANgFoBGJhgZgXgQGVUBDEgBMArgAd4bAIIBjYmBJciGALaYgA"
+        },
+        {
+            "url": "obsidian://adv-uri?vault=Notes&uid=6f1c2a9e-4b7d-4e2a-9c1f-0a2b3c4d5e6f",
+            "auto": "https://linkopen.app/s/1oAHDkPYC4KYM6AgHA2AZgRgMYCYCGBOKBaAFgCMB2AEyKm3xzRSXwAYsNiBmNQ8gVimSA",
+            "manual": "https://linkopen.app/s/0oAHDkPYC4KYM6AgHA2AZgRgMYCYCGBOKBaAFgCMB2AEyKm3xzRSXwAYsNiBmNQ8gVimSA"
+        },
+        {
+            "url": "slack://channel?team=T0123ABCD&id=C0456EFGH",
+            "auto": "https://linkopen.app/1/slack%3A%2F%2Fchannel%3Fteam%3DT0123ABCD%26id%3DC0456EFGH",
+            "manual": "https://linkopen.app/0/slack%3A%2F%2Fchannel%3Fteam%3DT0123ABCD%26id%3DC0456EFGH"
+        },
+        {
+            "url": "cursor://file/Users/me/project/README.md:1:1",
+            "auto": "https://linkopen.app/1/cursor%3A%2F%2Ffile%2FUsers%2Fme%2Fproject%2FREADME.md%3A1%3A1",
+            "manual": "https://linkopen.app/0/cursor%3A%2F%2Ffile%2FUsers%2Fme%2Fproject%2FREADME.md%3A1%3A1"
+        },
+        {
+            "url": "figma://file/AbCdEf123456/Design-System?node-id=12%3A34",
+            "auto": "https://linkopen.app/1/figma%3A%2F%2Ffile%2FAbCdEf123456%2FDesign-System%3Fnode-id%3D12%253A34",
+            "manual": "https://linkopen.app/0/figma%3A%2F%2Ffile%2FAbCdEf123456%2FDesign-System%3Fnode-id%3D12%253A34"
+        },
+        {
+            "url": "things:///add?title=Buy%20milk&when=today",
+            "auto": "https://linkopen.app/1/things%3A%2F%2F%2Fadd%3Ftitle%3DBuy%2520milk%26when%3Dtoday",
+            "manual": "https://linkopen.app/0/things%3A%2F%2F%2Fadd%3Ftitle%3DBuy%2520milk%26when%3Dtoday"
+        },
+        {
+            "url": "shortcuts://run-shortcut?name=Copy%20as%20LinkOpen%20link",
+            "auto": "https://linkopen.app/1/shortcuts%3A%2F%2Frun-shortcut%3Fname%3DCopy%2520as%2520LinkOpen%2520link",
+            "manual": "https://linkopen.app/0/shortcuts%3A%2F%2Frun-shortcut%3Fname%3DCopy%2520as%2520LinkOpen%2520link"
+        },
+        {
+            "url": "raycast://extensions/raycast/clipboard-history/clipboard-history",
+            "auto": "https://linkopen.app/s/1E4QwngxiDOAuBcB6RBTAHrFA7aBLA9joqJDLIhADa4AOARviMACYC0AFrnPsGBdfUYsOXWDzBA",
+            "manual": "https://linkopen.app/s/0E4QwngxiDOAuBcB6RBTAHrFA7aBLA9joqJDLIhADa4AOARviMACYC0AFrnPsGBdfUYsOXWDzBA"
+        },
+        {
+            "url": "zotero://select/library/items/ABCD1234",
+            "auto": "https://linkopen.app/1/zotero%3A%2F%2Fselect%2Flibrary%2Fitems%2FABCD1234",
+            "manual": "https://linkopen.app/0/zotero%3A%2F%2Fselect%2Flibrary%2Fitems%2FABCD1234"
+        },
+        {
+            "url": "logseq://graph/notes?block-id=65a1b2c3-d4e5-4f60-8a7b-9c0d1e2f3a4b",
+            "auto": "https://linkopen.app/1/logseq%3A%2F%2Fgraph%2Fnotes%3Fblock-id%3D65a1b2c3-d4e5-4f60-8a7b-9c0d1e2f3a4b",
+            "manual": "https://linkopen.app/0/logseq%3A%2F%2Fgraph%2Fnotes%3Fblock-id%3D65a1b2c3-d4e5-4f60-8a7b-9c0d1e2f3a4b"
+        },
+        {
+            "url": "jetbrains://idea/navigate/reference?project=linkopen&path=src/index.js:12",
+            "auto": "https://linkopen.app/1/jetbrains%3A%2F%2Fidea%2Fnavigate%2Freference%3Fproject%3Dlinkopen%26path%3Dsrc%2Findex.js%3A12",
+            "manual": "https://linkopen.app/0/jetbrains%3A%2F%2Fidea%2Fnavigate%2Freference%3Fproject%3Dlinkopen%26path%3Dsrc%2Findex.js%3A12"
+        },
+        {
+            "url": "x-devonthink-item://1A2B3C4D-5E6F-7A8B-9C0D-1E2F3A4B5C6D",
+            "auto": "https://linkopen.app/1/x-devonthink-item%3A%2F%2F1A2B3C4D-5E6F-7A8B-9C0D-1E2F3A4B5C6D",
+            "manual": "https://linkopen.app/0/x-devonthink-item%3A%2F%2F1A2B3C4D-5E6F-7A8B-9C0D-1E2F3A4B5C6D"
+        },
+        {
+            "url": "mailto:someone@example.com?subject=Hello%20there",
+            "auto": "https://linkopen.app/1/mailto%3Asomeone%40example.com%3Fsubject%3DHello%2520there",
+            "manual": "https://linkopen.app/0/mailto%3Asomeone%40example.com%3Fsubject%3DHello%2520there"
+        },
+        {
+            "url": "tel:+15551234567",
+            "auto": "https://linkopen.app/1/tel%3A%2B15551234567",
+            "manual": "https://linkopen.app/0/tel%3A%2B15551234567"
+        },
+        {
+            "url": "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=file",
+            "auto": "https://linkopen.app/1/magnet%3A%3Fxt%3Durn%3Abtih%3A0123456789abcdef0123456789abcdef01234567%26dn%3Dfile",
+            "manual": "https://linkopen.app/0/magnet%3A%3Fxt%3Durn%3Abtih%3A0123456789abcdef0123456789abcdef01234567%26dn%3Dfile"
+        },
+        {
+            "url": "OBSIDIAN://open?vault=Notes",
+            "auto": "https://linkopen.app/1/OBSIDIAN%3A%2F%2Fopen%3Fvault%3DNotes",
+            "manual": "https://linkopen.app/0/OBSIDIAN%3A%2F%2Fopen%3Fvault%3DNotes"
+        },
+        {
+            "url": "myapp://open?q=(draft)",
+            "auto": "https://linkopen.app/1/myapp%3A%2F%2Fopen%3Fq%3D(draft)",
+            "manual": "https://linkopen.app/0/myapp%3A%2F%2Fopen%3Fq%3D(draft)"
+        },
+        {
+            "url": "myapp://open?q=hello world",
+            "auto": "https://linkopen.app/1/myapp%3A%2F%2Fopen%3Fq%3Dhello%20world",
+            "manual": "https://linkopen.app/0/myapp%3A%2F%2Fopen%3Fq%3Dhello%20world"
+        },
+        {
+            "url": "myapp://open?q=🔗&p=100%",
+            "auto": "https://linkopen.app/s/1LYTwhgDhBcD0sHsIFMB2B.AjgXkLwbh0XYDIJsBGABnIFIg",
+            "manual": "https://linkopen.app/s/0LYTwhgDhBcD0sHsIFMB2B.AjgXkLwbh0XYDIJsBGABnIFIg"
+        },
+        {
+            "url": "myapp://open#section",
+            "auto": "https://linkopen.app/1/myapp%3A%2F%2Fopen%23section",
+            "manual": "https://linkopen.app/0/myapp%3A%2F%2Fopen%23section"
+        },
+        {
+            "url": "https://www.notion.so/team/Roadmap-0123456789abcdef0123456789abcdef",
+            "auto": "https://linkopen.app/s/0iAHBcKYIYLYPQEoHsIBMoQA4FoAMBGATAMwAsArAGwDsAHAJwQBGAxsmAGZ5FlV2MvtA",
+            "manual": "https://linkopen.app/s/0iAHBcKYIYLYPQEoHsIBMoQA4FoAMBGATAMwAsArAGwDsAHAJwQBGAxsmAGZ5FlV2MvtA"
+        },
+        {
+            "url": "JavaScript:alert(document.cookie)",
+            "refused": true
+        },
+        {
+            "url": "DATA:text/plain,hi",
+            "refused": true
+        }
+    ]
+}

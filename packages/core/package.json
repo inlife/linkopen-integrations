@@ -1,0 +1,48 @@
+{
+    "name": "linkopen",
+    "version": "0.1.0",
+    "description": "Turn app links like obsidian://, slack:// and vscode:// into https links that stay clickable everywhere. The same links linkopen.app makes, made offline.",
+    "keywords": [
+        "linkopen",
+        "deep-link",
+        "url-scheme",
+        "app-link",
+        "obsidian",
+        "slack",
+        "vscode",
+        "cli"
+    ],
+    "homepage": "https://linkopen.app",
+    "license": "MIT",
+    "author": "inlife",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./index.d.ts",
+            "default": "./index.js"
+        },
+        "./vectors.json": "./vectors.json",
+        "./package.json": "./package.json"
+    },
+    "types": "./index.d.ts",
+    "bin": {
+        "linkopen": "cli.js"
+    },
+    "files": [
+        "index.js",
+        "index.d.ts",
+        "cli.js",
+        "src/",
+        "vectors.json"
+    ],
+    "engines": {
+        "node": ">=18.3"
+    },
+    "scripts": {
+        "test": "node --test",
+        "vectors": "node scripts/vectors.js"
+    },
+    "dependencies": {
+        "lz-string": "1.5.0"
+    }
+}
