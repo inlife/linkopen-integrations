@@ -23,8 +23,8 @@ linkopen <url>... [--manual] [--json]
 - With no `<url>`, it reads one URL per line from stdin.
 - `--manual` makes a link that shows a page with an Open button instead of opening the app at once.
 - `--json` prints `{"link", "url", "mode"}` per URL, the same as the API's `format=json`.
-- A refused URL (no scheme, or `javascript:`, `data:`, `vbscript:`) prints a message to stderr, and
-  the exit code is 1. The other URLs still print.
+- A refused URL (no scheme, or `javascript:`, `data:`, `vbscript:`) prints a message that names it
+  to stderr, or `{"url", "error"}` with `--json`, and the exit code is 1. The other URLs still print.
 
 ## Library
 
@@ -47,7 +47,9 @@ decodeLink('https://linkopen.app/1/slack%3A%2F%2Fopen')
   whichever is shorter. It throws if the URL is empty, has no scheme, or uses `javascript:`, `data:`
   or `vbscript:`. It uses the URL exactly as given, so trim it first if it may carry spaces.
 - `decodeLink(link)` reads a LinkOpen link back: `{ url, auto }`, where `auto` says whether the page
-  opens the app at once. It throws for anything linkopen.app wouldn't open.
+  opens the app at once. It takes the hosts the site redirects to linkopen.app too
+  (`www.linkopen.app`, and `shortlink.studio`, the name before the rename). It throws for anything
+  linkopen.app wouldn't open.
 - `schemeOf(url)`, `isWebUrl(url)`, `isBlockedUrl(url)` and `isOpenableUrl(url)` are the checks the
   site uses. `schemeOf` reads the scheme the way browsers do.
 - `LINK_ORIGIN` is `https://linkopen.app`.
@@ -66,8 +68,13 @@ website links and refused inputs. `npm test` checks this package against it. A p
 language should pass it too:
 
 ```json
-{ "url": "slack://open", "auto": "https://linkopen.app/1/slack%3A%2F%2Fopen", "manual": "https://linkopen.app/0/slack%3A%2F%2Fopen" }
-{ "url": "javascript:alert(1)", "refused": true }
+{
+    "about": "…",
+    "vectors": [
+        { "url": "slack://open", "auto": "https://linkopen.app/1/slack%3A%2F%2Fopen", "manual": "https://linkopen.app/0/slack%3A%2F%2Fopen" },
+        { "url": "javascript:alert(1)", "refused": true }
+    ]
+}
 ```
 
 To check that the site still makes these links:

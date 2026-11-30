@@ -48,6 +48,12 @@ describe('decodeLink', () => {
         assert.deepEqual(decodeLink('https://linkopen.app/1/slack%3A%2F%2Fopen/'), { url: 'slack://open', auto: true })
     })
 
+    it('accepts the hosts the site redirects to linkopen.app', () => {
+        for (const origin of ['http://linkopen.app', 'https://www.linkopen.app', 'https://shortlink.studio', 'http://www.shortlink.studio']) {
+            assert.deepEqual(decodeLink(`${origin}/1/slack%3A%2F%2Fopen`), { url: 'slack://open', auto: true }, origin)
+        }
+    })
+
     it('treats a /1/ website link as manual, like the site', () => {
         assert.deepEqual(decodeLink('https://linkopen.app/1/https%3A%2F%2Fexample.com'), { url: 'https://example.com', auto: false })
     })
@@ -57,7 +63,9 @@ describe('decodeLink', () => {
             '',
             'not a link',
             'https://example.com/1/slack%3A%2F%2Fopen',
-            'http://linkopen.app/1/slack%3A%2F%2Fopen',
+            'ftp://linkopen.app/1/slack%3A%2F%2Fopen',
+            'https://linkopen.app:8443/1/slack%3A%2F%2Fopen',
+            'https://app.linkopen.app/1/slack%3A%2F%2Fopen',
             'https://linkopen.app/',
             'https://linkopen.app/about',
             'https://linkopen.app/2/slack%3A%2F%2Fopen',

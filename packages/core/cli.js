@@ -12,7 +12,8 @@ With no <url>, reads one URL per line from stdin.
 
 Options:
   --manual       show a page with an Open button instead of opening the app at once
-  --json         print {"link", "url", "mode"} per URL, like the API's format=json
+  --json         print {"link", "url", "mode"} per URL, like the API's format=json,
+                 or {"url", "error"} for a refused one
   -h, --help     show this help
   -v, --version  show the version
 `
@@ -67,7 +68,10 @@ async function main() {
                 console.log(link)
             }
         } catch (error) {
-            code = fail(error.message)
+            // Name the input, so a refused line in a batch can be found
+            if (json) console.log(JSON.stringify({ url, error: error.message }))
+            else console.error(`linkopen: ${JSON.stringify(url)}: ${error.message}`)
+            code = 1
         }
     }
     return code

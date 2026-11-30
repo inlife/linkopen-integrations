@@ -50,16 +50,26 @@ describe('linkopen CLI', () => {
         assert.deepEqual(run(['javascript:alert(1)']), {
             status: 1,
             stdout: '',
-            stderr: 'linkopen: javascript: links are not allowed\n',
+            stderr: 'linkopen: "javascript:alert(1)": javascript: links are not allowed\n',
         })
-        assert.match(run(['spotify']).stderr, /must start with a scheme/)
+        assert.match(run(['spotify']).stderr, /^linkopen: "spotify": URL must start with a scheme/)
     })
 
     it('still prints the good links when one URL is refused', () => {
         const { status, stdout, stderr } = run([], `${OBSIDIAN}\ndata:text/html,hi\n`)
         assert.equal(status, 1)
         assert.equal(stdout, OBSIDIAN_AUTO + '\n')
-        assert.equal(stderr, 'linkopen: data: links are not allowed\n')
+        assert.equal(stderr, 'linkopen: "data:text/html,hi": data: links are not allowed\n')
+    })
+
+    it('prints a JSON line for a refused URL with --json, so lines match the input', () => {
+        const { status, stdout, stderr } = run(['--json'], 'slack://open\nnot a url\n')
+        assert.equal(status, 1)
+        assert.equal(stderr, '')
+        assert.deepEqual(stdout.trim().split('\n').map((line) => JSON.parse(line)), [
+            { link: SLACK_AUTO, url: 'slack://open', mode: 'auto' },
+            { url: 'not a url', error: 'URL must start with a scheme, like obsidian:' },
+        ])
     })
 
     it('exits 1 when stdin is empty', () => {

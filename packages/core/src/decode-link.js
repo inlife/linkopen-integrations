@@ -1,6 +1,10 @@
 import { decode } from './codec.js'
 import { isOpenableUrl, isWebUrl } from './link-policy.js'
-import { LINK_ORIGIN } from './make-link.js'
+
+// Hosts whose links open on linkopen.app: the site redirects the others there
+// with the path kept (next.config.js). shortlink.studio is the name before the
+// rename, and its links never expire.
+const HOSTS = ['linkopen.app', 'www.linkopen.app', 'shortlink.studio', 'www.shortlink.studio']
 
 // Reads a LinkOpen link back the way linkopen.app's pages do: /s/<compressed>
 // (app/s/[data]) and /<type>/<encoded url> (app/[type]/[url]). auto is true
@@ -20,8 +24,8 @@ export function decodeLink(link) {
 }
 
 function read(link) {
-    const { origin, pathname } = new URL(link)
-    if (origin !== LINK_ORIGIN) return null
+    const { protocol, host, pathname } = new URL(link)
+    if ((protocol !== 'https:' && protocol !== 'http:') || !HOSTS.includes(host)) return null
 
     // The site redirects a trailing slash away, so /s/<data>/ works there too
     const [, prefix, data, ...rest] = pathname.replace(/\/$/, '').split('/')
