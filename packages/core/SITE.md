@@ -1,7 +1,7 @@
 # CLI and npm package: page brief
 
 - **Slug:** `cli`
-- **Listing:** `https://www.npmjs.com/package/linkopen` (live after the npm publish)
+- **Listing:** https://www.npmjs.com/package/linkopen (live since 2026-11-30, v0.1.0)
 - **One sentence:** Make LinkOpen links from the terminal or from JavaScript, offline: the same links
   linkopen.app makes.
 
