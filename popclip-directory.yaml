@@ -1,0 +1,2 @@
+include: "integrations/mac/popclip/*.popclipext"
+versionPrefix: popclip-v
