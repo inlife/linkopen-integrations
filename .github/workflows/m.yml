@@ -1,0 +1,30 @@
+name: Mac pack
+
+on:
+  push:
+    paths:
+      - 'integrations/mac/**'
+      - '.github/workflows/m.yml'
+  pull_request:
+    paths:
+      - 'integrations/mac/**'
+      - '.github/workflows/m.yml'
+
+jobs:
+  test:
+    # macOS for zsh, plutil and pbpaste, which the Alfred workflow relies on
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: integrations/mac
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-pack
+          path: integrations/mac/dist/
