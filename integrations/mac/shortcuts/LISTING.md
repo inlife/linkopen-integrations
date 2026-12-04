@@ -54,3 +54,7 @@ Needs: the owner's yes, a RoutineHub account, and the iCloud link from `BUILD.md
 
 For a new version: share the changed shortcut again for a new iCloud link, then add it to the
 RoutineHub page as a new version with release notes.
+
+**Next version, 1.1:** the live 1.0 still has the old icon, a green link glyph. Change the icon as in
+step 2 of `BUILD.md`, then publish it as 1.1 with the changelog "New icon, to match LinkOpen's new
+logo."

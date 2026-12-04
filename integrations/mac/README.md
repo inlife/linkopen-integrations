@@ -34,6 +34,7 @@ correctly encoded. Node 20 or later, no dependencies.
 - **PopClip:** `linkopen.svg` is the lit arrow of the mark's small cut (the site's `public/favicon.svg`,
   drawn for 16 and 32 px), in one colour, as PopClip draws its buttons. A new icon ships as a new
   `popclip-v…` tag.
-- **Drafts, Shortcuts, OmniFocus:** these take only the app's own glyphs (a link glyph, set in the app
-  or in the plug-in's `image`), so there is no brand file to use. Where the app has a tint, it's
-  orange, the nearest to the mark's amber.
+- **Drafts, Shortcuts, OmniFocus:** Drafts actions and shortcuts take only the app's own glyphs, and a
+  single-file OmniFocus plug-in only an SF Symbol in its `image`, so there is no brand file to use.
+  Each uses an arrow pointing up and right, like the mark's, tinted orange (the nearest to its amber)
+  where the app has tints.

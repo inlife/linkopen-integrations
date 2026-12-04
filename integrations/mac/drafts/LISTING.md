@@ -7,7 +7,8 @@ Drafts install that shared the action can update it, so share it from the owner'
 ## Make the action
 
 1. In Drafts, open the action list, choose **+** (new action) and name it **LinkOpen**.
-2. Set the icon to a link glyph and the tint to orange. Description: _Converts the selected app link
+2. Set the icon to an arrow pointing up and right, as in the LinkOpen logo, and the tint
+   to orange. Description: _Converts the selected app link
    into a LinkOpen link, or copies a LinkOpen link to this draft._
 3. Under **Steps**, add a **Script** step (in the Advanced category). Paste the whole of
    `integrations/mac/drafts/linkopen.js`. Leave **Allow asynchronous execution** off.
