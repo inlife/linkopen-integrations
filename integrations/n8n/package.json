@@ -18,7 +18,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/inlife/linkopen-integrations.git",
+        "url": "git+https://github.com/inlife/linkopen-integrations.git",
         "directory": "integrations/n8n"
     },
     "scripts": {
@@ -33,6 +33,9 @@
     "files": [
         "dist"
     ],
+    "publishConfig": {
+        "access": "public"
+    },
     "n8n": {
         "n8nNodesApiVersion": 1,
         "strict": true,
