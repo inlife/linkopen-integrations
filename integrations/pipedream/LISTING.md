@@ -8,8 +8,9 @@ Pipedream lists an app once its staff add it, through the app integration reques
 - **Website:** https://linkopen.app
 - **API documentation:** https://linkopen.app/integrations
 - **Authentication:** none (public API, no key)
-- **Description:** LinkOpen turns app links such as obsidian://, slack:// and vscode:// into https
-  links that stay clickable in Notion, Slack, GitHub and Gmail. Its API makes and decodes those links.
+- **Description:** LinkOpen turns app links such as obsidian://, slack://, vscode:// and zoommtg://
+  into https links that stay clickable in Notion, Slack, GitHub, Gmail and anywhere else that only
+  allows web links. Its API makes and decodes those links.
 - **Why:** to post app links from workflows into tools that don't make custom schemes clickable.
 
 ## Actions (in the pull request)

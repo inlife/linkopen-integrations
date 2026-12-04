@@ -1,8 +1,8 @@
 {
     "name": "linkopen",
     "label": "LinkOpen",
-    "description": "Turn app links such as obsidian:// into https links that stay clickable, and decode LinkOpen links.",
-    "theme": "#133621",
+    "description": "Make obsidian://, slack:// and other app links clickable anywhere, and decode LinkOpen links.",
+    "theme": "#131416",
     "language": "en",
     "audience": "global",
     "modules": [

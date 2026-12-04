@@ -6,11 +6,11 @@
 - **Privacy policy:** https://linkopen.app/privacy
 - **Support contact:** hello@linkopen.app
 - **Icon:** https://linkopen.app/brand/icon-256.png (256×256 PNG)
-- **Short description (140 characters max):** Turn app links such as obsidian:// and slack:// into https
-  links that stay clickable in Slack, Notion, GitHub and email.
-- **Intro:** LinkOpen turns app links such as `obsidian://`, `slack://` and `vscode://` into https
-  links that stay clickable in Notion, Slack, GitHub and Gmail, where custom schemes usually aren't.
-  Use it in a Zap before you post a link anywhere. It needs no account, and it stores nothing.
+- **Short description (140 characters max):** Make obsidian://, slack:// and other app links clickable anywhere.
+- **Intro:** LinkOpen turns app links such as `obsidian://`, `slack://`, `vscode://` and `zoommtg://`
+  into https links that stay clickable in Notion, Slack, GitHub, Gmail and anywhere else that only
+  allows web links. Use it in a Zap before you post a link. There's no account and no database: the
+  app link is compressed into the https link itself, so nothing is stored.
 
 ## Actions
 

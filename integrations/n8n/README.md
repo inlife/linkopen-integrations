@@ -2,8 +2,8 @@
 
 This is an n8n community node. It lets you use [LinkOpen](https://linkopen.app) in your n8n workflows.
 
-LinkOpen turns app links such as `obsidian://`, `slack://` and `vscode://` into https links that stay
-clickable in Notion, Slack, GitHub and Gmail, where custom schemes usually aren't.
+LinkOpen turns app links such as `obsidian://`, `slack://`, `vscode://` and `zoommtg://` into https
+links that stay clickable in Notion, Slack, GitHub, Gmail and anywhere else that only allows web links.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 

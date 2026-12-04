@@ -1,6 +1,6 @@
 # Overview
 
-[LinkOpen](https://linkopen.app) turns app links such as `obsidian://`, `slack://` and `vscode://` into https links that stay clickable in Notion, Slack, GitHub and Gmail. The LinkOpen API needs no account or key.
+[LinkOpen](https://linkopen.app) turns app links such as `obsidian://`, `slack://`, `vscode://` and `zoommtg://` into https links that stay clickable in Notion, Slack, GitHub, Gmail and anywhere else that only allows web links. The LinkOpen API needs no account or key.
 
 # Example Use Cases
 
