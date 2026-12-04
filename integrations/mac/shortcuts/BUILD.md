@@ -12,7 +12,8 @@ same); iOS 17 and macOS 14 and later have every action used here.
 ## Steps
 
 1. Open **Shortcuts** and create a shortcut (**+**). Name it **Copy as LinkOpen Link**.
-2. Set the icon: a green glyph of a link (search the glyphs for "link").
+2. Set the icon: an orange glyph of an arrow pointing up and right, as in the LinkOpen logo (search
+   the glyphs for "arrow").
 3. Open the shortcut's details (**ⓘ** on iPhone and iPad, the **ⓘ** sidebar on a Mac):
    - turn on **Show in Share Sheet**;
    - on a Mac, also turn on **Use as Quick Action** and tick **Services Menu**.

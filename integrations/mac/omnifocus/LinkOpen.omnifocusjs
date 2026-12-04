@@ -8,7 +8,7 @@
     "label": "Copy LinkOpen Link",
     "shortLabel": "LinkOpen",
     "paletteLabel": "Copy LinkOpen Link",
-    "image": "link"
+    "image": "arrow.up.right"
 }*/
 (() => {
     // 'manual' makes links that show an Open button before OmniFocus opens.

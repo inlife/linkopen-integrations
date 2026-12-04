@@ -20,4 +20,5 @@ the LinkOpen link on each request. See [linkopen.app/integrations](https://linko
 
 ## Changelog
 
+- 1.1: the new LinkOpen icon, an arrow of dots.
 - 1.0: first release.
