@@ -49,7 +49,7 @@ export class LinkOpen implements INodeType {
         group: ['transform'],
         version: 1,
         subtitle: '={{$parameter["operation"] === "decode" ? "Decode link" : "Make link"}}',
-        description: 'Turn app links such as obsidian:// into https links that stay clickable',
+        description: 'Make obsidian://, slack:// and other app links clickable anywhere',
         defaults: {
             name: 'LinkOpen',
         },

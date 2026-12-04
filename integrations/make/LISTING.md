@@ -1,7 +1,7 @@
 # Make listing text
 
 - **Label:** LinkOpen
-- **Description:** Turn app links such as obsidian:// into https links that stay clickable, and decode
+- **Description:** Make obsidian://, slack:// and other app links clickable anywhere, and decode
   LinkOpen links.
 - **Software homepage:** https://linkopen.app
 - **API documentation:** https://linkopen.app/integrations (OpenAPI: https://linkopen.app/openapi.json)
@@ -10,6 +10,7 @@
 - **Support contact:** hello@linkopen.app
 - **Privacy policy:** https://linkopen.app/privacy
 - **Logo:** https://linkopen.app/brand/icon-512.png (512×512 PNG, transparent background)
+- **Theme colour:** `#131416`, the display colour of the logo (set in `app/app.json`)
 
 ## Modules
 

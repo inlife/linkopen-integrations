@@ -1,7 +1,7 @@
 {
     "name": "n8n-nodes-linkopen",
     "version": "0.1.0",
-    "description": "n8n node for LinkOpen: turn app links such as obsidian:// into https links that stay clickable, and decode LinkOpen links.",
+    "description": "n8n node for LinkOpen: make obsidian://, slack:// and other app links clickable anywhere, and decode LinkOpen links.",
     "license": "MIT",
     "homepage": "https://github.com/inlife/linkopen-integrations/tree/main/integrations/n8n",
     "keywords": [
