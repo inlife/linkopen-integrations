@@ -6,8 +6,9 @@ to submit it. So there are two steps: a forum post now, a Gallery submission if 
 
 ## 1. Forum post
 
-Needs: the owner's yes, an Alfred forum account, a public download (a GitHub release of this repo
-with `LinkOpen.alfredworkflow` attached, tagged `alfred-v1.0`).
+Needs: the owner's yes, an Alfred forum account, and the public download: the GitHub release
+`alfred-v1.0` with `LinkOpen.alfredworkflow` attached. It waits as a draft on the repo's Releases
+page; test the attached file in Alfred (**Test it first**, below), then click **Publish release**.
 
 Post in **Share your Workflows** (https://www.alfredforum.com/forum/3-share-your-workflows/).
 
@@ -33,9 +34,9 @@ Post in **Share your Workflows** (https://www.alfredforum.com/forum/3-share-your
 > **Privacy:** the workflow sends the app link to the LinkOpen API (linkopen.app/api/link) to make the
 > link, and nothing else. LinkOpen doesn't save it.
 >
-> No dependencies: one zsh script using curl. Source: _repo URL_
+> No dependencies: one zsh script using curl. Source: https://github.com/inlife/linkopen-integrations/tree/main/integrations/mac/alfred
 >
-> Download: _release URL_
+> Download: https://github.com/inlife/linkopen-integrations/releases/tag/alfred-v1.0
 
 Attach the three screenshots from `SITE.md`.
 
@@ -49,8 +50,9 @@ Needs: the invitation, a GitHub account, the screenshots.
    - `images/`: the screenshots
    - `readme.md`, below (Gallery style guide: Usage first, keywords in backticks)
 2. Open a **Submit New Workflow** issue (https://github.com/alfredapp/gallery-edits/issues/new/choose)
-   with: Homepage _repo URL_, Alfred Forum page _forum post URL_, Tags `links, clipboard,
-   url-scheme, productivity`, no Homebrew dependencies. Tick the checks; the workflow meets them
+   with: Homepage https://github.com/inlife/linkopen-integrations/tree/main/integrations/mac/alfred,
+   Alfred Forum page _forum post URL_, Tags `links, clipboard, url-scheme, productivity`, no Homebrew
+   dependencies. Tick the checks; the workflow meets them
    (keyword of 3+ characters and configurable, 256 px icon, no auto-updater, no downloads, no
    binaries).
 3. Once it's live, put the Gallery URL in `SITE.md`.
@@ -78,7 +80,8 @@ The workflow sends the app link to the LinkOpen API (linkopen.app/api/link) to m
 
 Needs Alfred with the Powerpack.
 
-1. `npm run build` in `integrations/mac`, then double-click `dist/LinkOpen.alfredworkflow` and import.
+1. Download `LinkOpen.alfredworkflow` from the `alfred-v1.0` release (or run `npm run build` in
+   `integrations/mac` and use `dist/LinkOpen.alfredworkflow`), double-click it and import.
 2. Type `linkopen obsidian://open?vault=Notes&file=Inbox`, press ↩, paste: it must be
    `https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA`, with a "Copied LinkOpen link" notification.
 3. Copy `slack://channel?team=T0001&id=C0001`, type `linkopen`, press ↩, paste:
