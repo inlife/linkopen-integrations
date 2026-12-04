@@ -2,10 +2,14 @@
 # requires for verified community nodes (from 2026-05-01). Runs when a tag like
 # n8n-nodes-linkopen@0.1.0 is pushed; the tag must match package.json.
 #
-# One-time setup on npmjs.com, after the first publish of the name: package
-# settings, Trusted Publishers, add GitHub Actions with this repository and the
-# workflow name a-n8n-publish.yml. Until then, set an NPM_TOKEN secret.
-# npm only signs provenance for public repositories.
+# Auth is npm Trusted Publishing (npmjs.com: package settings, Trusted
+# Publishers, GitHub Actions, this repository, workflow a-n8n-publish.yml); npm
+# ends direct publishing with tokens in January 2027. Tick `npm publish` under
+# Allowed actions: n8n-node release runs `npm publish`, and new configurations
+# allow only `npm stage publish`. A new configuration expires unless a publish
+# succeeds within 2 days, so create it just before pushing a release tag. A new
+# version takes a few minutes to become installable (npm scans it first). npm only
+# signs provenance for public repositories.
 name: A n8n publish
 
 on:
@@ -34,8 +38,4 @@ jobs:
         run: test "n8n-nodes-linkopen@$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       # In GitHub Actions, n8n-node release runs lint and build, then npm publish
       # with provenance. Same step as the publish.yml from n8n's node starter.
-      - run: |
-          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          npm run release
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm run release
