@@ -53,7 +53,7 @@ decodeLink('https://linkopen.app/1/slack%3A%2F%2Fopen')
   takes the hosts the site redirects to linkopen.app too (`www.linkopen.app`, and
   `shortlink.studio`, the name before the rename), and `/0/` and `/1/` links that an app decoded on
   the way: `https://linkopen.app/1/altstore:/install?url=…` gives `altstore://install?url=…`. It
-  throws for anything linkopen.app wouldn't open.
+  throws for any link the API refuses.
 - `schemeOf(url)`, `isWebUrl(url)`, `isBlockedUrl(url)` and `isOpenableUrl(url)` are the checks the
   site uses. `schemeOf` reads the scheme the way browsers do.
 - `LINK_ORIGIN` is `https://linkopen.app`.

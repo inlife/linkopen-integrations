@@ -22,7 +22,7 @@ export function makeLink(url: string, options?: { auto?: boolean }): string
  * `https://linkopen.app/1/altstore:/install?url=…`.
  *
  * @returns The app link, and whether the page opens it at once.
- * @throws If the link isn't one linkopen.app would open.
+ * @throws If `GET /api/link?link=` would refuse the link.
  */
 export function decodeLink(link: string): { url: string; auto: boolean }
 
