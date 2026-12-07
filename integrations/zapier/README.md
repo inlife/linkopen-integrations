@@ -36,12 +36,16 @@ Rule numbers are from Zapier's
    fields from `LISTING.md`, and replace the description `register` stored.
 5. Test Zaps (rule 5.3): each action needs a Classic Zap that is turned on, has at least one
    successful run in Zap History, and is never deleted. The free plan allows two-step Zaps, so make
-   two:
-   - Schedule by Zapier → LinkOpen **Make Link**, app link `obsidian://open?vault=Notes&file=Inbox`.
-   - Schedule by Zapier → LinkOpen **Decode Link**, link
-     `https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA`.
+   two, each with the trigger Schedule by Zapier, Every Day:
+   - LinkOpen **Make Link**: App Link `obsidian://open?vault=Notes&file=Inbox`, Mode Auto. The test
+     returns LinkOpen Link `https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA`.
+   - LinkOpen **Decode Link**: LinkOpen Link `https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA`.
+     The test returns App Link `obsidian://open?vault=Notes&file=Inbox`.
 
-   One Zap with Make Link then Decode Link has three steps, which needs a paid plan.
+   Turn both on. Each run uses one task, so daily runs use about 62 of the free plan's 100 tasks a
+   month. Hourly runs would use them up in two days, and Zapier would then hold the actions of every
+   Zap in the account until the next billing period. One Zap with Make Link then Decode Link has
+   three steps, which needs a paid plan.
 6. Team (rule 7.2): invite hello@linkopen.app as an admin team member, and accept the invite from
    that mailbox.
 7. Publishing → follow the checklist and submit, with the answers under "Publishing form" in
