@@ -24,15 +24,27 @@ Run the CLI through `npx zapier-platform-cli@19.3.0`, the version `npm run valid
 version 19 its command is `zapier-platform` only (`zapier` is gone), and `npx zapier` fetches an
 unrelated placeholder package.
 
+Steps 1–3 are done: the integration is App252444 (`.zapierapprc`), and version 1.0.0 is pushed, private.
+Rule numbers are from Zapier's
+[publishing requirements](https://docs.zapier.com/platform/publish/integration-publishing-requirements).
+
 1. `npx zapier-platform-cli@19.3.0 login`.
 2. In this folder: `npx zapier-platform-cli@19.3.0 register "LinkOpen"`. Answer the questions
    (category: Developer Tools; audience: public). This writes `.zapierapprc`; commit it.
-3. `npx zapier-platform-cli@19.3.0 push`. The integration is now private to the account; try both
-   actions in a Zap.
-4. In the [developer platform](https://developer.zapier.com): Settings → icon, homepage,
-   description, intro and privacy policy URL, all from `LISTING.md`.
-5. Publishing → follow the checklist and submit for review. Zapier's
-   [integration publishing requirements](https://docs.zapier.com/platform/publish/integration-publishing-requirements)
-   ask for a test Zap that has run successfully for each action. Inputs that work:
-   `obsidian://open?vault=Notes&file=Inbox` for Make Link, and the link it returns,
-   `https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA`, for Decode Link.
+3. `npx zapier-platform-cli@19.3.0 push`. The integration is now private to the account.
+4. In the [developer platform](https://developer.zapier.com), Settings (the gear icon): fill in the
+   fields from `LISTING.md`, and replace the description `register` stored.
+5. Test Zaps (rule 5.3): each action needs a Classic Zap that is turned on, has at least one
+   successful run in Zap History, and is never deleted. The free plan allows two-step Zaps, so make
+   two:
+   - Schedule by Zapier → LinkOpen **Make Link**, app link `obsidian://open?vault=Notes&file=Inbox`.
+   - Schedule by Zapier → LinkOpen **Decode Link**, link
+     `https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA`.
+
+   One Zap with Make Link then Decode Link has three steps, which needs a paid plan.
+6. Team (rule 7.2): invite hello@linkopen.app as an admin team member, and accept the invite from
+   that mailbox.
+7. Publishing → follow the checklist and submit, with the answers under "Publishing form" in
+   `LISTING.md`.
+8. Once approved, LinkOpen appears in Zapier's app directory with a Beta tag, and stays in Beta
+   for 90 days.
