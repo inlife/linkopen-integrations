@@ -359,9 +359,34 @@
             "mode": "manual"
         },
         {
-            "link": "https://linkopen.app:8443/1/slack%3A%2F%2Fopen",
+            "link": "https://linkopen.app:443/0/slack%3A%2F%2Fopen",
+            "url": "slack://open",
+            "mode": "manual"
+        },
+        {
+            "link": "https://linkopen.app/1/slack%3A%2F%2Fopen/",
             "url": "slack://open",
             "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/s/1kAHDkPYC4KYM6PAHAFATmAVlAxhGBSATAGIBKYAhgCYC2pADkA/",
+            "url": "obsidian://open?vault=Notes&file=Projects%2FRoadmap",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/s//1kAHDkPYC4KYM6PAHAFATmAVlAxhGBSATAGIBKYAhgCYC2pADkA",
+            "url": "obsidian://open?vault=Notes&file=Projects%2FRoadmap",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/1/altstore:/install/?url=x",
+            "url": "altstore://install?url=x",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/0/https://example.com//a//b/",
+            "url": "https://example.com/a/b",
+            "mode": "manual"
         },
         {
             "link": "https://linkopen.app/1/altstore:/install?url=https%3A%2F%2Fexample.com%2Fapp.ipa",
@@ -385,7 +410,7 @@
         },
         {
             "link": "https://linkopen.app/1/things:///add?title=Buy%20milk",
-            "url": "things:///add?title=Buy%20milk",
+            "url": "things://add?title=Buy%20milk",
             "mode": "auto"
         },
         {
@@ -410,7 +435,7 @@
         },
         {
             "link": "https://linkopen.app/1/altstore:/install/",
-            "url": "altstore://install/",
+            "url": "altstore://install",
             "mode": "auto"
         },
         {
@@ -423,7 +448,11 @@
             "refused": true
         },
         {
-            "link": "https://linkopen.app/1/slack%3A%2F%2Fopen/",
+            "link": "https://linkopen.app:8443/1/slack%3A%2F%2Fopen",
+            "refused": true
+        },
+        {
+            "link": "http://linkopen.app:443/0/slack%3A%2F%2Fopen",
             "refused": true
         },
         {

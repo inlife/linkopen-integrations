@@ -101,7 +101,14 @@ const LINKS = [
     'https://linkopen.app/1/https%3A%2F%2Fexample.com',
     'http://www.linkopen.app/1/slack%3A%2F%2Fopen',
     'https://shortlink.studio/0/slack%3A%2F%2Fopen',
-    'https://linkopen.app:8443/1/slack%3A%2F%2Fopen',
+    'https://linkopen.app:443/0/slack%3A%2F%2Fopen',
+
+    // Doubled and trailing slashes, which the server drops with a 308 (inlife/linkopen#30)
+    'https://linkopen.app/1/slack%3A%2F%2Fopen/',
+    'https://linkopen.app/s/1kAHDkPYC4KYM6PAHAFATmAVlAxhGBSATAGIBKYAhgCYC2pADkA/',
+    'https://linkopen.app/s//1kAHDkPYC4KYM6PAHAFATmAVlAxhGBSATAGIBKYAhgCYC2pADkA',
+    'https://linkopen.app/1/altstore:/install/?url=x',
+    'https://linkopen.app/0/https://example.com//a//b/',
 
     // Links an app decoded on the way (inlife/linkopen#27)
     'https://linkopen.app/1/altstore:/install?url=https%3A%2F%2Fexample.com%2Fapp.ipa',
@@ -118,7 +125,8 @@ const LINKS = [
 
     // Not LinkOpen links
     'https://linkopen.app/s/1kAHDkPYC4KYM6PAHAFATmAVlAxhGBSATAGIBKYAhgCYC2pADkA/extra',
-    'https://linkopen.app/1/slack%3A%2F%2Fopen/',
+    'https://linkopen.app:8443/1/slack%3A%2F%2Fopen',
+    'http://linkopen.app:443/0/slack%3A%2F%2Fopen',
     'https://linkopen.app/1/javascript:/alert(1)',
     'https://linkopen.app/1/notalink/path',
     'https://linkopen.app/1/',
