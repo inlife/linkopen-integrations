@@ -17,7 +17,9 @@ export const LINK_ORIGIN: 'https://linkopen.app'
 export function makeLink(url: string, options?: { auto?: boolean }): string
 
 /**
- * Reads a LinkOpen link back the way linkopen.app does.
+ * Reads a LinkOpen link back the way linkopen.app does (`GET /api/link?link=`),
+ * including `/0/` and `/1/` links that an app decoded on the way, such as
+ * `https://linkopen.app/1/altstore:/install?url=…`.
  *
  * @returns The app link, and whether the page opens it at once.
  * @throws If the link isn't one linkopen.app would open.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { makeLink, decodeLink, isWebUrl } from '../index.js'
 
-const { vectors } = JSON.parse(readFileSync(new URL('../vectors.json', import.meta.url), 'utf8'))
+const { vectors, reads } = JSON.parse(readFileSync(new URL('../vectors.json', import.meta.url), 'utf8'))
 const made = vectors.filter((v) => !v.refused)
 const refused = vectors.filter((v) => v.refused)
 
@@ -16,6 +16,13 @@ describe('vectors.json', () => {
         assert.ok(links.some((l) => l.startsWith('https://linkopen.app/0/')), 'plain manual')
         assert.ok(made.some((v) => isWebUrl(v.url)), 'web links')
         assert.ok(refused.length > 0, 'refused URLs')
+    })
+
+    it('reads back links an app decoded on the way, and refuses some links', () => {
+        assert.ok(reads.some((r) => r.link.includes('/1/altstore:/install?')), 'merged ://')
+        assert.ok(reads.some((r) => r.link.includes('/1/things:///add?')), 'scheme:///')
+        assert.ok(reads.some((r) => r.link.includes('+')), '+ in the query')
+        assert.ok(reads.some((r) => r.refused), 'refused links')
     })
 })
 
@@ -44,9 +51,12 @@ describe('decodeLink', () => {
         })
     }
 
-    it('accepts a trailing slash, like the site', () => {
-        assert.deepEqual(decodeLink('https://linkopen.app/1/slack%3A%2F%2Fopen/'), { url: 'slack://open', auto: true })
-    })
+    for (const r of reads) {
+        it(`reads ${r.link} like the API`, () => {
+            if (r.refused) assert.throws(() => decodeLink(r.link), /Not a valid LinkOpen link/)
+            else assert.deepEqual(decodeLink(r.link), { url: r.url, auto: r.mode === 'auto' })
+        })
+    }
 
     it('accepts the hosts the site redirects to linkopen.app', () => {
         for (const origin of ['http://linkopen.app', 'https://www.linkopen.app', 'https://shortlink.studio', 'http://www.shortlink.studio']) {
@@ -54,22 +64,14 @@ describe('decodeLink', () => {
         }
     })
 
-    it('treats a /1/ website link as manual, like the site', () => {
-        assert.deepEqual(decodeLink('https://linkopen.app/1/https%3A%2F%2Fexample.com'), { url: 'https://example.com', auto: false })
-    })
-
     it('refuses links the site would not open', () => {
         const bad = [
             '',
             'not a link',
-            'https://example.com/1/slack%3A%2F%2Fopen',
+            undefined,
             'ftp://linkopen.app/1/slack%3A%2F%2Fopen',
-            'https://linkopen.app:8443/1/slack%3A%2F%2Fopen',
-            'https://app.linkopen.app/1/slack%3A%2F%2Fopen',
             'https://linkopen.app/',
             'https://linkopen.app/about',
-            'https://linkopen.app/2/slack%3A%2F%2Fopen',
-            'https://linkopen.app/1/slack:/open',
             'https://linkopen.app/1/spotify',
             'https://linkopen.app/1/javascript%3Aalert(1)',
             'https://linkopen.app/1/%E0%A4%A',

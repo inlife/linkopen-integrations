@@ -1,8 +1,12 @@
 // Ported from spx utils/make-link.test.js (vitest) to node:test.
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { makeLink } from '../index.js'
 import { decode, shouldCompress } from '../src/codec.js'
+import { legacyTarget, readLink } from '../src/make-link.js'
+
+const { vectors } = JSON.parse(readFileSync(new URL('../vectors.json', import.meta.url), 'utf8'))
 
 // Reads a link back the way the /s/ and /<type>/ routes do.
 function parse(link) {
@@ -91,6 +95,74 @@ describe('makeLink', () => {
             const result = shouldCompress(url, '1')
             const path = result.useCompression ? `s/${result.compressed}` : result.legacy
             assert.equal(makeLink(url), `https://linkopen.app/${path}`)
+        }
+    })
+})
+
+describe('readLink', () => {
+    it('reads the app link and what the page does with it', () => {
+        assert.deepEqual(readLink('https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA'), { url: 'obsidian://open?vault=Notes&file=Inbox', mode: 'auto' })
+        assert.deepEqual(readLink('https://linkopen.app/0/slack%3A%2F%2Fopen'), { url: 'slack://open', mode: 'manual' })
+        assert.deepEqual(readLink('https://linkopen.app/1/slack%3A%2F%2Fopen'), { url: 'slack://open', mode: 'auto' })
+        // Website links never open on their own
+        assert.deepEqual(readLink('https://linkopen.app/1/https%3A%2F%2Fexample.com'), { url: 'https://example.com', mode: 'manual' })
+    })
+
+    it('reads links an app decoded on the way', () => {
+        assert.deepEqual(readLink('https://linkopen.app/1/altstore:/install?url=https%3A%2F%2Fexample.com%2Fapp.ipa'), { url: 'altstore://install?url=https%3A%2F%2Fexample.com%2Fapp.ipa', mode: 'auto' })
+        assert.deepEqual(readLink('https://linkopen.app/0/obsidian://open?vault=My%20Vault'), { url: 'obsidian://open?vault=My%20Vault', mode: 'manual' })
+        assert.equal(readLink('https://linkopen.app/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA/extra'), null)
+    })
+
+    it('reads links on the other hosts that open on linkopen.app', () => {
+        for (const host of ['www.linkopen.app', 'shortlink.studio', 'www.shortlink.studio']) {
+            assert.equal(readLink(`https://${host}/0/slack%3A%2F%2Fopen`)?.url, 'slack://open')
+        }
+        assert.equal(readLink('http://linkopen.app/0/slack%3A%2F%2Fopen?ref=x#y')?.url, 'slack://open')
+    })
+
+    it('refuses what the pages would show as invalid, or not open at all', () => {
+        for (const link of [
+            'https://example.com/s/1kAHDkPYC4KYM6PAHBJAdgIzADyA',
+            'https://linkopen.app.example.com/0/slack%3A%2F%2Fopen',
+            'ftp://linkopen.app/0/slack%3A%2F%2Fopen',
+            'https://linkopen.app/s/zzzz',
+            'https://linkopen.app/s/',
+            'https://linkopen.app/1/',
+            'https://linkopen.app/2/slack%3A%2F%2Fopen',
+            'https://linkopen.app/1/javascript%3Aalert(1)',
+            'https://linkopen.app/1/spotify',
+            'https://linkopen.app/1/%E0%A4%A',
+            'https://linkopen.app/tools',
+            'linkopen.app/0/slack%3A%2F%2Fopen',
+            'slack://open',
+            '',
+        ]) {
+            assert.equal(readLink(link), null, link)
+        }
+    })
+})
+
+describe('legacyTarget', () => {
+    it('decodes a link as LinkOpen encodes it, and leaves its address query alone', () => {
+        assert.equal(legacyTarget('obsidian%3A%2F%2Fopen%3Fvault%3DMy%2520Vault', '?fbclid=1'), 'obsidian://open?vault=My%20Vault')
+        assert.equal(legacyTarget('spotify:track:6rqhFgbbKwnb9MLmUQDhG6'), 'spotify:track:6rqhFgbbKwnb9MLmUQDhG6')
+    })
+
+    it('puts back the :// and the query of a link that came decoded', () => {
+        // What the server turns /1/altstore://install?url=… into
+        assert.equal(legacyTarget('altstore:/install', '?url=https%3A%2F%2Fexample.com%2Fapp.ipa'), 'altstore://install?url=https%3A%2F%2Fexample.com%2Fapp.ipa')
+        assert.equal(legacyTarget('exampleapp:/show/00000000-0000-4000-8000-000000000000/notes'), 'exampleapp://show/00000000-0000-4000-8000-000000000000/notes')
+        assert.equal(legacyTarget('obsidian://open', '?vault=My%20Vault'), 'obsidian://open?vault=My%20Vault')
+        assert.equal(legacyTarget('obsidian:/open', '?vault=My+Vault&q=a%2Bb'), 'obsidian://open?vault=My%20Vault&q=a%2Bb')
+        assert.equal(legacyTarget('https:/example.com/a/b'), 'https://example.com/a/b')
+    })
+
+    it('reads every link makeLink makes the long way', () => {
+        // The site loops over its URL_SCHEMES examples; these are the vectors' inputs
+        for (const { url } of vectors.filter((v) => !v.refused)) {
+            const path = new URL(makeLink(url, { auto: false })).pathname
+            if (path.startsWith('/0/')) assert.equal(legacyTarget(path.slice(3), '?ref=x'), url)
         }
     })
 })

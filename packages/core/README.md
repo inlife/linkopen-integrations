@@ -49,9 +49,11 @@ decodeLink('https://linkopen.app/1/slack%3A%2F%2Fopen')
   whichever is shorter. It throws if the URL is empty, has no scheme, or uses `javascript:`, `data:`
   or `vbscript:`. It uses the URL exactly as given, so trim it first if it may carry spaces.
 - `decodeLink(link)` reads a LinkOpen link back: `{ url, auto }`, where `auto` says whether the page
-  opens the app at once. It takes the hosts the site redirects to linkopen.app too
-  (`www.linkopen.app`, and `shortlink.studio`, the name before the rename). It throws for anything
-  linkopen.app wouldn't open.
+  opens the app at once. It reads links the way `GET /api/link?link=` does, with the same code. It
+  takes the hosts the site redirects to linkopen.app too (`www.linkopen.app`, and
+  `shortlink.studio`, the name before the rename), and `/0/` and `/1/` links that an app decoded on
+  the way: `https://linkopen.app/1/altstore:/install?url=…` gives `altstore://install?url=…`. It
+  throws for anything linkopen.app wouldn't open.
 - `schemeOf(url)`, `isWebUrl(url)`, `isBlockedUrl(url)` and `isOpenableUrl(url)` are the checks the
   site uses. `schemeOf` reads the scheme the way browsers do.
 - `LINK_ORIGIN` is `https://linkopen.app`.
@@ -62,12 +64,13 @@ and later, and any bundler takes it into a browser build.
 ## Same links as the site
 
 `src/codec.js`, `src/link-policy.js` and `src/make-link.js` are copies of the site's `utils/` files;
-only the import paths differ.
+only the import paths differ. `decodeLink` wraps the site's `readLink` from `src/make-link.js`.
 
 `vectors.json` holds inputs and the links linkopen.app makes for them, auto and manual, taken from
 `GET https://linkopen.app/api/link`. It covers compressed links, the plain `/0/` and `/1/` form,
-website links and refused inputs. `npm test` checks this package against it. A port to another
-language should pass it too:
+website links and refused inputs. Its `reads` are links and what `GET /api/link?link=` reads out
+of them, including links an app decoded on the way and links it refuses. `npm test` checks this
+package against both. A port to another language should pass them too:
 
 ```json
 {
@@ -75,6 +78,10 @@ language should pass it too:
     "vectors": [
         { "url": "slack://open", "auto": "https://linkopen.app/1/slack%3A%2F%2Fopen", "manual": "https://linkopen.app/0/slack%3A%2F%2Fopen" },
         { "url": "javascript:alert(1)", "refused": true }
+    ],
+    "reads": [
+        { "link": "https://linkopen.app/1/altstore:/install?url=x", "url": "altstore://install?url=x", "mode": "auto" },
+        { "link": "https://linkopen.app/1/javascript:/alert(1)", "refused": true }
     ]
 }
 ```

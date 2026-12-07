@@ -1,6 +1,6 @@
 {
     "name": "linkopen",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Turn app links like obsidian://, slack:// and vscode:// into https links that stay clickable everywhere. The same links linkopen.app makes, made offline.",
     "keywords": [
         "linkopen",

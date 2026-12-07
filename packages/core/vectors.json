@@ -1,5 +1,5 @@
 {
-    "about": "Inputs and the links linkopen.app makes for them, from GET https://linkopen.app/api/link. auto and manual are the links for mode=auto and mode=manual; refused inputs get no link. Rebuild with npm run vectors.",
+    "about": "Inputs and the links linkopen.app makes for them, from GET https://linkopen.app/api/link. auto and manual are the links for mode=auto and mode=manual; refused inputs get no link. reads are links and what ?link= reads out of them. Rebuild with npm run vectors.",
     "vectors": [
         {
             "url": "obsidian://open?vault=Notes&file=Projects%2FRoadmap",
@@ -324,6 +324,130 @@
         },
         {
             "url": "DATA:text/plain,hi",
+            "refused": true
+        }
+    ],
+    "reads": [
+        {
+            "link": "https://linkopen.app/1/slack%3A%2F%2Fopen?fbclid=1",
+            "url": "slack://open",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/0/obsidian%3A%2F%2Fopen%3Fvault%3DMy%2520Vault?ref=x",
+            "url": "obsidian://open?vault=My%20Vault",
+            "mode": "manual"
+        },
+        {
+            "link": "https://linkopen.app/1/spotify:track:6rqhFgbbKwnb9MLmUQDhG6",
+            "url": "spotify:track:6rqhFgbbKwnb9MLmUQDhG6",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/1/https%3A%2F%2Fexample.com",
+            "url": "https://example.com",
+            "mode": "manual"
+        },
+        {
+            "link": "http://www.linkopen.app/1/slack%3A%2F%2Fopen",
+            "url": "slack://open",
+            "mode": "auto"
+        },
+        {
+            "link": "https://shortlink.studio/0/slack%3A%2F%2Fopen",
+            "url": "slack://open",
+            "mode": "manual"
+        },
+        {
+            "link": "https://linkopen.app:8443/1/slack%3A%2F%2Fopen",
+            "url": "slack://open",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/1/altstore:/install?url=https%3A%2F%2Fexample.com%2Fapp.ipa",
+            "url": "altstore://install?url=https%3A%2F%2Fexample.com%2Fapp.ipa",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/1/altstore://install?url=https%3A%2F%2Fexample.com%2Fapp.ipa",
+            "url": "altstore://install?url=https%3A%2F%2Fexample.com%2Fapp.ipa",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/0/obsidian:/open?vault=My%20Vault&file=Read%20me",
+            "url": "obsidian://open?vault=My%20Vault&file=Read%20me",
+            "mode": "manual"
+        },
+        {
+            "link": "https://linkopen.app/1/obsidian:/open?vault=My+Vault&q=a%2Bb",
+            "url": "obsidian://open?vault=My%20Vault&q=a%2Bb",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/1/things:///add?title=Buy%20milk",
+            "url": "things:///add?title=Buy%20milk",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/1/things:/add?title=Buy%20milk",
+            "url": "things://add?title=Buy%20milk",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/1/exampleapp:/show/00000000-0000-4000-8000-000000000000/notes",
+            "url": "exampleapp://show/00000000-0000-4000-8000-000000000000/notes",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/0/https:/example.com/a/b?x=1",
+            "url": "https://example.com/a/b?x=1",
+            "mode": "manual"
+        },
+        {
+            "link": "https://linkopen.app/1/altstore:/install?url=x#frag",
+            "url": "altstore://install?url=x",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/1/altstore:/install/",
+            "url": "altstore://install/",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/1/slack:/open",
+            "url": "slack://open",
+            "mode": "auto"
+        },
+        {
+            "link": "https://linkopen.app/s/1kAHDkPYC4KYM6PAHAFATmAVlAxhGBSATAGIBKYAhgCYC2pADkA/extra",
+            "refused": true
+        },
+        {
+            "link": "https://linkopen.app/1/slack%3A%2F%2Fopen/",
+            "refused": true
+        },
+        {
+            "link": "https://linkopen.app/1/javascript:/alert(1)",
+            "refused": true
+        },
+        {
+            "link": "https://linkopen.app/1/notalink/path",
+            "refused": true
+        },
+        {
+            "link": "https://linkopen.app/1/",
+            "refused": true
+        },
+        {
+            "link": "https://linkopen.app/2/slack%3A%2F%2Fopen",
+            "refused": true
+        },
+        {
+            "link": "https://app.linkopen.app/1/slack%3A%2F%2Fopen",
+            "refused": true
+        },
+        {
+            "link": "https://example.com/1/slack%3A%2F%2Fopen",
             "refused": true
         }
     ]

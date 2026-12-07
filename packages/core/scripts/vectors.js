@@ -1,5 +1,6 @@
 // Rebuilds vectors.json from the live site: asks GET https://linkopen.app/api/link
-// for every input below, auto and manual, and writes what it answers.
+// for every input below, auto and manual, and to read back every link in
+// LINKS, and writes what it answers.
 //
 //   npm run vectors && git diff --exit-code vectors.json
 //
@@ -90,6 +91,51 @@ const INPUTS = [
     'DATA:text/plain,hi',
 ]
 
+// LinkOpen links to read back with ?link=. The links in vectors are read back
+// in the tests; these are the ones makeLink never makes.
+const LINKS = [
+    // Encoded links with extras
+    'https://linkopen.app/1/slack%3A%2F%2Fopen?fbclid=1',
+    'https://linkopen.app/0/obsidian%3A%2F%2Fopen%3Fvault%3DMy%2520Vault?ref=x',
+    'https://linkopen.app/1/spotify:track:6rqhFgbbKwnb9MLmUQDhG6',
+    'https://linkopen.app/1/https%3A%2F%2Fexample.com',
+    'http://www.linkopen.app/1/slack%3A%2F%2Fopen',
+    'https://shortlink.studio/0/slack%3A%2F%2Fopen',
+    'https://linkopen.app:8443/1/slack%3A%2F%2Fopen',
+
+    // Links an app decoded on the way (inlife/linkopen#27)
+    'https://linkopen.app/1/altstore:/install?url=https%3A%2F%2Fexample.com%2Fapp.ipa',
+    'https://linkopen.app/1/altstore://install?url=https%3A%2F%2Fexample.com%2Fapp.ipa',
+    'https://linkopen.app/0/obsidian:/open?vault=My%20Vault&file=Read%20me',
+    'https://linkopen.app/1/obsidian:/open?vault=My+Vault&q=a%2Bb',
+    'https://linkopen.app/1/things:///add?title=Buy%20milk',
+    'https://linkopen.app/1/things:/add?title=Buy%20milk',
+    'https://linkopen.app/1/exampleapp:/show/00000000-0000-4000-8000-000000000000/notes',
+    'https://linkopen.app/0/https:/example.com/a/b?x=1',
+    'https://linkopen.app/1/altstore:/install?url=x#frag',
+    'https://linkopen.app/1/altstore:/install/',
+    'https://linkopen.app/1/slack:/open',
+
+    // Not LinkOpen links
+    'https://linkopen.app/s/1kAHDkPYC4KYM6PAHAFATmAVlAxhGBSATAGIBKYAhgCYC2pADkA/extra',
+    'https://linkopen.app/1/slack%3A%2F%2Fopen/',
+    'https://linkopen.app/1/javascript:/alert(1)',
+    'https://linkopen.app/1/notalink/path',
+    'https://linkopen.app/1/',
+    'https://linkopen.app/2/slack%3A%2F%2Fopen',
+    'https://app.linkopen.app/1/slack%3A%2F%2Fopen',
+    'https://example.com/1/slack%3A%2F%2Fopen',
+]
+
+async function read(link) {
+    const query = new URLSearchParams({ link, format: 'json' })
+    const response = await fetch(`${API}?${query}`)
+    if (response.status === 400) return { link, refused: true }
+    if (response.status !== 200) throw new Error(`${response.status} for ${JSON.stringify(link)}`)
+    const { url, mode } = await response.json()
+    return { link, url, mode }
+}
+
 async function ask(url, mode) {
     const query = new URLSearchParams({ url, mode, format: 'json' })
     const response = await fetch(`${API}?${query}`)
@@ -111,9 +157,16 @@ for (let i = 0; i < INPUTS.length; i += 8) {
     vectors.push(...(await Promise.all(INPUTS.slice(i, i + 8).map(vector))))
 }
 
+const reads = []
+for (let i = 0; i < LINKS.length; i += 8) {
+    reads.push(...(await Promise.all(LINKS.slice(i, i + 8).map(read))))
+}
+
 const file = {
-    about: 'Inputs and the links linkopen.app makes for them, from GET https://linkopen.app/api/link. auto and manual are the links for mode=auto and mode=manual; refused inputs get no link. Rebuild with npm run vectors.',
+    about: 'Inputs and the links linkopen.app makes for them, from GET https://linkopen.app/api/link. auto and manual are the links for mode=auto and mode=manual; refused inputs get no link. reads are links and what ?link= reads out of them. Rebuild with npm run vectors.',
     vectors,
+    reads,
 }
 writeFileSync(new URL('../vectors.json', import.meta.url), JSON.stringify(file, null, 4) + '\n')
 console.log(`${vectors.length} vectors, ${vectors.filter((v) => v.refused).length} refused`)
+console.log(`${reads.length} reads, ${reads.filter((r) => r.refused).length} refused`)
