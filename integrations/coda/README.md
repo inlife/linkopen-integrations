@@ -4,8 +4,8 @@ A Pack for [Coda](https://coda.io), which is called Superhuman Docs since July 2
 such as `obsidian://` or `slack://` into https links you can click in a doc.
 
 - **`LinkOpen(url)`**: a formula. `LinkOpen("slack://open")` gives
-  `https://linkopen.app/1/slack%3A%2F%2Fopen`. An empty value stays empty, and a link that can't be
-  opened, such as `javascript:`, gives an error that says why.
+  `https://linkopen.app/1/slack%3A%2F%2Fopen`. An empty value stays empty, and a URL that
+  LinkOpen refuses, such as `javascript:`, gives an error that says why.
 - **App Link**: a column format. Paste app links into the column and each one shows as an https link.
 
 A link opens the app as soon as someone clicks it. Links to websites show a page with an Open button

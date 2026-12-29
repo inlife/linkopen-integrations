@@ -33,7 +33,7 @@ npx shp upload src/index.js --notes "LinkOpen formula and App Link column format
 
 These need the uploaded Pack, so nobody has seen them yet:
 
-1. In a new doc, add the Pack from **Insert → Packs → your Packs**.
+1. In a new doc, add the Pack: `npx shp create` prints its page, which has the button for it.
 2. Type `=LinkOpen("slack://open")` on the page: it shows the https link, and clicking it opens Slack.
 3. Make a table, set a column's type to **App Link**, and paste `obsidian://open?vault=Notes` into it: the
    cell shows a link. An empty cell stays empty.
@@ -41,7 +41,8 @@ These need the uploaded Pack, so nobody has seen them yet:
 
 ## List and publish in the Docs Gallery
 
-Open the Pack in Plugin Studio (from https://coda.io/packs, **Edit**), then:
+Open https://docs.superhuman.com/docs, click the workspace's name, then **Packs**, then **LinkOpen**. That's
+the Plugin Studio. Then:
 
 1. **Listing** tab: fill it in from the table below and add the screenshots. It shows the image sizes it wants.
 2. Release the version:
@@ -50,7 +51,10 @@ Open the Pack in Plugin Studio (from https://coda.io/packs, **Edit**), then:
    npx shp release src/index.js --useLatest --notes "First release"
    ```
 
-3. **Share → Publish → Publish** puts the Pack in the gallery. Free Packs don't need an approval first.
+3. **Share**, the **Publish** tab, **Publish** puts the Pack in the gallery. The
+   [help page](https://help.superhuman.com/hc/en-us/articles/46210111941389-Share-or-publish-a-Pack)
+   blocks automated reading, so check there whether the gallery reviews a free Pack first or needs a
+   paid plan.
 
 | Field | Text |
 |---|---|
@@ -66,8 +70,8 @@ Open the Pack in Plugin Studio (from https://coda.io/packs, **Edit**), then:
 
 **Description:**
 
-> Docs only make web links clickable, so links that open an app, such as obsidian://, slack://,
-> vscode:// or zoommtg://, stay plain text. LinkOpen turns them into https links you can click.
+> Links that open an app, such as obsidian://, slack://, vscode:// or zoommtg://, often stay plain text
+> where people paste them. LinkOpen turns them into https links you can click.
 >
 > Use the LinkOpen() formula anywhere, or set a column's type to App Link and paste app links into it.
 > Clicking a link opens the app right away; links to websites show a page with an Open button first.
