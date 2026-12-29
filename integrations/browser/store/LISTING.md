@@ -1,6 +1,7 @@
 # Publishing the browser extension
 
-Checked against each store's docs on 2026-12-29. Firefox: 1.0.0 submitted that day, awaiting review.
+Checked against each store's docs on 2026-12-29. Chrome and Firefox: 1.0.0
+submitted that day, awaiting review.
 
 ## First, once
 
