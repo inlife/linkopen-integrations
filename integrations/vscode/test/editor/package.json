@@ -1,0 +1,8 @@
+{
+    "name": "linkopen-tests",
+    "publisher": "linkopen",
+    "version": "0.0.0",
+    "engines": {
+        "vscode": "*"
+    }
+}
