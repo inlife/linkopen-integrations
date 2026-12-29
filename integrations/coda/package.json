@@ -1,0 +1,22 @@
+{
+    "name": "coda-linkopen",
+    "version": "1.0.0",
+    "description": "Turn app links such as obsidian:// and slack:// into links you can click in a Coda (Superhuman Docs) doc.",
+    "homepage": "https://linkopen.app",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/inlife/linkopen-integrations.git",
+        "directory": "integrations/coda"
+    },
+    "license": "MIT",
+    "author": "LinkOpen <hello@linkopen.app> (https://linkopen.app)",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test"
+    },
+    "devDependencies": {
+        "@superhuman/plugins-sdk": "1.25.0",
+        "linkopen": "^0.1.2"
+    }
+}
