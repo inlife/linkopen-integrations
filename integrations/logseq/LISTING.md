@@ -27,6 +27,8 @@ offers later releases to people who have the plugin; the listing doesn't change.
 
 ## List it in the marketplace, once
 
+Sent on 2026-12-29: https://github.com/logseq/marketplace/pull/1013
+
 Open a pull request to [logseq/marketplace](https://github.com/logseq/marketplace) that adds two files.
 Recent ones were merged in one to four days.
 

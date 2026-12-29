@@ -3,8 +3,9 @@
 **In one sentence:** A Logseq plugin that copies an https link to any block, so the link stays
 clickable in Slack, Notion, GitHub and email and opens the block in Logseq.
 
-**Slug:** `logseq` · **Listing:** LISTING_URL_TBD (Logseq's plugin marketplace, inside the app; the
-page to link is https://github.com/inlife/logseq-linkopen)
+**Slug:** `logseq` · **Listing:** LISTING_URL_TBD (Logseq's plugin marketplace, inside the app, once
+https://github.com/logseq/marketplace/pull/1013 is merged; the page to link is
+https://github.com/inlife/logseq-linkopen)
 
 ## Install
 

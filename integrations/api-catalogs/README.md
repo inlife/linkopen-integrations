@@ -1,11 +1,10 @@
 # API catalogs
 
-Entries for lists of public APIs, ready to submit. Nothing here has been sent. The rules and the
-state of each list were checked on 2026-12-29.
+Entries for lists of public APIs. The rules and the state of each list were checked on 2026-12-29.
 
 | List | State | What to do |
 |:---|:---|:---|
-| [public-apis](https://github.com/public-apis/public-apis) | Merges new APIs every week | Open the pull request below |
+| [public-apis](https://github.com/public-apis/public-apis) | Merges new APIs every week | [Sent](https://github.com/public-apis/public-apis/pull/11211) on 2026-12-29 |
 | [APIs.guru](https://apis.guru) | Has added no API since April 2023 | Optional: one form, don't expect an answer |
 | [free-for-dev](https://github.com/ripienaar/free-for-dev) | Merges new entries, LinkOpen doesn't fit | Skip |
 

@@ -41,14 +41,16 @@ Zotero has no official directory yet; its [plugins page](https://www.zotero.org/
 one is planned and sends people to the forums. These lists are the ones in use, best first:
 
 1. **Zotero Forums**, https://forums.zotero.org: a new discussion, with the text below.
-2. **Zotero Plugins Atlas**, https://zoteroplugins.org: **Submit a plugin**, give the repo's URL. It's
-   added within minutes and graded on every release.
+2. **Zotero Plugins Atlas**, https://zoteroplugins.org/submit: give the repo's URL. It's added within
+   minutes and graded on every release. The form has a bot check, so a person sends it.
 3. **Zotdex**, https://zotdex.jmgirard.com: its bot finds new repos with the `zotero-plugin` topic. To
    skip the wait, open an **Add a plugin** issue in `jmgirard/zotdex` with the repo's URL.
 4. **Zotero Chinese community**, https://zotero-chinese.com/en/plugins: a **New plugin** issue in
    `zotero-chinese/zotero-plugins`, with the answers below.
+   [Sent](https://github.com/zotero-chinese/zotero-plugins/issues/550) on 2026-12-29.
 5. **Add-on Market for Zotero**, a store inside Zotero: a pull request to `syt2/zotero-addons-scraper`
    that adds the file `addons/inlife@zotero-linkopen` with `{"tags": ["utility", "integration"]}`.
+   [Sent](https://github.com/syt2/zotero-addons-scraper/pull/402) on 2026-12-29.
 
 ### Forum post
 

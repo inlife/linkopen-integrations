@@ -1,5 +1,7 @@
 # Pipedream listing text
 
+Sent on 2026-12-29: https://github.com/PipedreamHQ/pipedream/issues/23046
+
 Pipedream lists an app once its staff add it, through an issue on PipedreamHQ/pipedream from the
 "App / Integration Request" template
 (https://github.com/PipedreamHQ/pipedream/issues/new?template=app---service-integration.md), which
@@ -19,7 +21,7 @@ LinkOpen turns app links such as `obsidian://`, `slack://`, `vscode://` and `zoo
 
 **Link to developer documentation**
 
-https://linkopen.app/integrations#api (OpenAPI: https://linkopen.app/openapi.json)
+https://linkopen.app/integrations/api (OpenAPI: https://linkopen.app/openapi.json)
 
 Authentication: none. The API is public and needs no key.
 

@@ -3,8 +3,8 @@
 **In one sentence:** A Zotero plugin that copies an https link to any item, so the link stays
 clickable in Slack, Notion, GitHub and email and opens Zotero with the item selected.
 
-**Slug:** `zotero` · **Listing:** LISTING_URL_TBD (https://github.com/inlife/zotero-linkopen/releases/latest;
-Zotero has no official plugin directory yet)
+**Slug:** `zotero` · **Listing:** https://github.com/inlife/zotero-linkopen/releases/latest
+(1.0.0 since 2026-12-29; Zotero has no official plugin directory yet)
 
 ## Install
 
