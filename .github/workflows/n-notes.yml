@@ -1,0 +1,49 @@
+# Direction N: tests and builds for Logseq, Zotero and Coda.
+# Logseq and Zotero release from their own repos: see integrations/<name>/LISTING.md
+name: N notes
+
+on:
+  pull_request:
+    paths:
+      - 'integrations/logseq/**'
+      - 'integrations/zotero/**'
+      - 'integrations/coda/**'
+      - '.github/workflows/n-*.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'integrations/logseq/**'
+      - 'integrations/zotero/**'
+      - 'integrations/coda/**'
+      - '.github/workflows/n-*.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: logseq
+            run: npm test && npm run package
+          - name: zotero
+            run: npm test && npm run build
+          - name: coda
+            run: npm test && npx shp validate src/index.js
+    name: ${{ matrix.name }}
+    defaults:
+      run:
+        working-directory: integrations/${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: integrations/${{ matrix.name }}/package-lock.json
+      - run: npm ci
+      - run: ${{ matrix.run }}
