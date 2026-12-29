@@ -20,7 +20,7 @@ The Store reads it all from `extension/`: title, description, commands, categori
 
 Run everything in `integrations/raycast/extension`.
 
-1. Install: `(cd ../../../packages/core && npm ci) && npm ci`.
+1. Install: `npm ci`.
 2. Sign in and check the handle: `npx ray login`, then `npx ray profile`. `author` in `package.json`
    is `inlife`, a guess from the GitHub name; raycast.com has an account with that handle. If the
    profile shows another handle, put that one in `author`.
@@ -46,14 +46,7 @@ Run everything in `integrations/raycast/extension`.
    They land in `metadata/` at 2000×1250. Name them `linkopen-1.png` to `linkopen-3.png`, in this
    order. Raycast's checks refuse other sizes and shots that show the development icon, so don't use
    another tool.
-5. Move to the npm package, once `linkopen@0.1.2` is on npm:
-
-   ```bash
-   npm install linkopen@^0.1.2 && npm test && npm run lint && npm run build
-   ```
-
-   `package-lock.json` must no longer mention `packages/core`: Raycast builds the folder on its own.
-6. Commit.
+5. Run `npm test`, `npm run lint` and `npm run build`, then commit.
 
 ## Publish (needs the owner's yes)
 

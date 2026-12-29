@@ -60,7 +60,7 @@
     "dependencies": {
         "@raycast/api": "^2.18.1",
         "@raycast/utils": "^2.3.3",
-        "linkopen": "file:../../../packages/core"
+        "linkopen": "^0.1.2"
     },
     "devDependencies": {
         "@raycast/eslint-config": "^2.2.0",
