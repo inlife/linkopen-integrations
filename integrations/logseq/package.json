@@ -1,0 +1,37 @@
+{
+    "name": "logseq-linkopen",
+    "version": "1.0.0",
+    "description": "Copy a link to a Logseq block that stays clickable in Slack, Notion, GitHub and email.",
+    "keywords": [
+        "logseq",
+        "logseq-plugin",
+        "linkopen",
+        "deep link"
+    ],
+    "homepage": "https://linkopen.app",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/inlife/logseq-linkopen.git"
+    },
+    "license": "MIT",
+    "author": "LinkOpen <hello@linkopen.app> (https://linkopen.app)",
+    "private": true,
+    "type": "module",
+    "main": "dist/index.html",
+    "logseq": {
+        "id": "logseq-linkopen",
+        "title": "LinkOpen",
+        "icon": "./icon.png",
+        "main": "dist/index.html"
+    },
+    "scripts": {
+        "build": "node build.js",
+        "test": "node --test",
+        "package": "npm run build && zip -FSr logseq-linkopen.zip package.json icon.png README.md LICENSE dist"
+    },
+    "devDependencies": {
+        "@logseq/libs": "0.3.6",
+        "esbuild": "0.28.2",
+        "linkopen": "^0.1.2"
+    }
+}

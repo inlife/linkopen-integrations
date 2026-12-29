@@ -1,0 +1,28 @@
+{
+    "name": "zotero-linkopen",
+    "version": "1.0.0",
+    "description": "Copy a link to a Zotero item that stays clickable in Slack, Notion, GitHub and email.",
+    "keywords": [
+        "zotero",
+        "zotero-plugin",
+        "linkopen",
+        "deep link"
+    ],
+    "homepage": "https://linkopen.app",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/inlife/zotero-linkopen.git"
+    },
+    "license": "MIT",
+    "author": "LinkOpen <hello@linkopen.app> (https://linkopen.app)",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node build.js",
+        "test": "node --test"
+    },
+    "devDependencies": {
+        "esbuild": "0.28.2",
+        "linkopen": "^0.1.2"
+    }
+}

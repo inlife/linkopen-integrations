@@ -1,0 +1,5 @@
+# .coda.json holds the API token
+.coda.json
+_upload_build/
+node_modules/
+.DS_Store
