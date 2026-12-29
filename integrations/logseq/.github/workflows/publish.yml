@@ -1,0 +1,29 @@
+# Runs in inlife/logseq-linkopen, the copy of this folder that Logseq's marketplace installs from.
+# In the monorepo it sits in a subfolder, where GitHub ignores it.
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: The tag must match package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - run: npm run package
+      - run: gh release create "$GITHUB_REF_NAME" logseq-linkopen.zip --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
