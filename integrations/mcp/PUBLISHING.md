@@ -1,12 +1,12 @@
 # Publishing linkopen-mcp
 
-0.1.0 is on [npm](https://www.npmjs.com/package/linkopen-mcp) since 2026-12-29. Next: step 3. Requirements checked on
-2026-12-29.
+0.1.0 is on [npm](https://www.npmjs.com/package/linkopen-mcp) and in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.inlife/linkopen)
+since 2026-12-29. Next: step 4. Requirements checked on 2026-12-29.
 
 | Where | What it takes | Cost |
 |---|---|---|
 | npm | done | free |
-| MCP Registry | step 3 | free |
+| MCP Registry | done | free |
 | Glama | step 4 | free |
 | awesome-mcp-servers | step 5, needs Glama first | free |
 | PulseMCP, mcp.so | step 6, optional | PulseMCP free, mcp.so from $69 |
