@@ -1,6 +1,6 @@
 # Publishing the browser extension
 
-Checked against each store's docs on 2026-12-29. Nothing has been submitted.
+Checked against each store's docs on 2026-12-29. Firefox: 1.0.0 submitted that day, awaiting review.
 
 ## First, once
 
@@ -92,19 +92,21 @@ Needs: the developer account (have) with 2-Step Verification on and the contact 
 
 ## Firefox Add-ons
 
-Needs: a Mozilla account. The add-on's ID, `browser@linkopen.app`, can't change after the first upload.
+Needs: a Mozilla account with two-step authentication. The add-on's ID, `browser@linkopen.app`, can't
+change after the first upload.
 
 1. [Developer Hub](https://addons.mozilla.org/developers/) → **Submit a New Add-on** → **On this site**.
 2. **Select a file:** `linkopen-firefox.zip`. Platforms: Firefox only, not Firefox for Android.
-3. "Do you need to submit source code?" **Yes** (it's bundled): `linkopen-firefox-source.zip`.
-4. **Describe Add-on:** the summary and description above; category **Social & Communication**; support
+3. **Describe Add-on:** the summary and description above; category **Social & Communication**; support
    email and website; license **MIT**. Tick "This add-on has a privacy policy" and paste:
    > LinkOpen makes links in your browser. It uses the link or text you right-click, and what you type into its popup, only to make a link and put it on your clipboard. It stores nothing and sends nothing. The full policy: https://linkopen.app/privacy
-5. **Notes for reviewers:**
-   > To build: unzip the source, then "npm ci" and "npm run build" (Node 22 or later). The result is dist/firefox. The code is bundled with esbuild and not minified; the libraries are linkopen (ours, https://www.npmjs.com/package/linkopen) and lz-string.
+4. **Notes to Reviewer:**
+   > To build: unzip the source, then run "npm ci" and "npm run build" (Node 22 or later, any system). The result is dist/firefox, identical to the uploaded package. The code is bundled with esbuild and not minified; the libraries are linkopen (ours, https://www.npmjs.com/package/linkopen) and lz-string.
    > To test: on any page select the text obsidian://open?vault=Work, right-click it and choose "Copy as LinkOpen link", then paste. Selecting other text opens the popup with the reason. No account is needed.
-6. **Submit Version.** Then on the add-on's page: icon `icon-128.png`, the three screenshots in order, tags
-   `links`, `productivity`.
+5. **Submit Version** sends it for review. The next page asks for the source code: **Yes** (it's bundled),
+   `linkopen-firefox-source.zip`.
+6. **Manage Listing** → Images: icon `icon-128.png` and the three screenshots in order, each captioned with
+   its headline. No tags: Mozilla's fixed list has none that fits.
 
 ## Edge Add-ons
 
