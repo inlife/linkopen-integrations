@@ -22,9 +22,9 @@ Any of these copies a link to the block:
 
 - The link opens the block for people who have the same graph, under the same name, in Logseq on that
   device: you on your other computer, or a team with a shared graph. It doesn't publish the block.
-- In a Markdown or Org graph the plugin writes the block's `id::` property, as Logseq's own **Copy
+- In a Markdown graph the plugin writes the block's `id::` property, as Logseq's own **Copy
   block URL** does, so the link still works after a restart. Database graphs don't need it.
-- Works in Logseq 2.x (database graphs) and 0.10.x (Markdown and Org graphs).
+- Works in Logseq 2.x (database graphs) and 0.10.x (Markdown graphs).
 
 ## Privacy
 

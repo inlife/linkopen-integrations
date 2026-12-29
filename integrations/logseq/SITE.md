@@ -12,7 +12,7 @@ page to link is https://github.com/inlife/logseq-linkopen)
 2. Right-click a block's bullet and choose **Copy LinkOpen link**, or type `/linkopen` in the block.
 3. Paste the link anywhere. Clicking it opens the block in Logseq.
 
-Works in Logseq 2.x (database graphs) and 0.10.x (Markdown and Org graphs). The link opens for people
+Works in Logseq 2.x (database graphs) and 0.10.x (Markdown graphs). The link opens for people
 who have the same graph, under the same name, on their device.
 
 ## Screenshots

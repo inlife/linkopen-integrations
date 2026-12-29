@@ -21,7 +21,7 @@ async function copyBlockLink(event) {
         if (!uuid) return logseq.UI.showMsg('Click into a block first', 'warning')
 
         const graph = await logseq.App.getCurrentGraph()
-        if (!graph) return logseq.UI.showMsg('Open one of your graphs first: links to the demo graph open nowhere', 'warning')
+        if (!graph) return logseq.UI.showMsg('Open your own graph first: a link to the demo graph would open nowhere', 'warning')
 
         copy(blockLink(graph, uuid))
         // A Markdown graph forgets a block's ID on restart unless it's written in the file, as Logseq's own copy does.
