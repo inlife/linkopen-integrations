@@ -47,10 +47,10 @@
     "scripts": {
         "test": "node --test && npm run types",
         "types": "tsc --noEmit --strict --skipLibCheck --module nodenext --target es2022 index.test-d.ts",
-        "prepublishOnly": "npm test && node -e \"if (require('./package.json').dependencies.linkopen.startsWith('file:')) throw new Error('Set linkopen to its npm version first, see README')\""
+        "prepublishOnly": "npm test"
     },
     "dependencies": {
-        "linkopen": "file:../../packages/core"
+        "linkopen": "^0.1.2"
     },
     "peerDependencies": {
         "markdown-it": ">=14"

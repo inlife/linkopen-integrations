@@ -99,8 +99,7 @@ For maintainers of this package.
 3. Push the tag `markdown-it-linkopen@<version>` on the merged commit. The workflow publishes it.
 
 The first version can't go this way, because a trusted publisher needs a package that exists. Publish
-it from this folder with `npm publish`. That needs `linkopen` set to its npm version in
-`package.json`, not `file:`; the command stops if it isn't.
+it from this folder with `npm ci && npm publish`.
 
 ## License
 
