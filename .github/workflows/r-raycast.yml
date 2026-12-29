@@ -1,0 +1,33 @@
+name: Raycast
+
+on:
+  push:
+    paths:
+      - 'integrations/raycast/**'
+      - 'packages/core/**'
+      - '.github/workflows/r-raycast.yml'
+  pull_request:
+    paths:
+      - 'integrations/raycast/**'
+      - 'packages/core/**'
+      - '.github/workflows/r-raycast.yml'
+
+jobs:
+  test:
+    # Raycast builds extensions on macOS too
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: integrations/raycast/extension
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      # The extension links to packages/core, which needs its own dependencies
+      - run: npm ci
+        working-directory: packages/core
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
