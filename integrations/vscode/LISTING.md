@@ -18,9 +18,7 @@ Both stores build the listing from the package: the text is `README.md`, the res
 ## Before publishing
 
 1. Merge this branch and push `main`; the README's pictures load from there.
-2. Once `linkopen@0.1.2` is on npm, run `npm install --save-dev linkopen@^0.1.2`, delete `.npmrc` and
-   commit. The package is bundled, so users get the same code either way.
-3. Build and test: `npm ci && npm test && npm run test:editor`. This makes `dist/linkopen.vsix`, the file
+2. Build and test: `npm ci && npm test && npm run test:editor`. This makes `dist/linkopen.vsix`, the file
    both stores get.
 
 ## VS Code Marketplace

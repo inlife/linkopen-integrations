@@ -102,6 +102,6 @@
         "@vscode/test-electron": "4.0.0",
         "@vscode/vsce": "4.1.1",
         "esbuild": "0.28.2",
-        "linkopen": "file:../../packages/core"
+        "linkopen": "^0.1.2"
     }
 }
