@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-8 -8 80 80">
+  <rect width="64" height="64" rx="14" fill="#2d2e32"/>
+  <rect x="5" y="5" width="54" height="54" rx="10" fill="#131416"/>
+  <g fill="#26272b">
+    <circle cx="13" cy="13" r="2.9"/>
+    <circle cx="22.5" cy="13" r="2.9"/>
+    <circle cx="13" cy="22.5" r="2.9"/>
+    <circle cx="22.5" cy="22.5" r="2.9"/>
+    <circle cx="32" cy="22.5" r="2.9"/>
+    <circle cx="13" cy="32" r="2.9"/>
+    <circle cx="22.5" cy="32" r="2.9"/>
+    <circle cx="41.5" cy="32" r="2.9"/>
+    <circle cx="13" cy="41.5" r="2.9"/>
+    <circle cx="32" cy="41.5" r="2.9"/>
+    <circle cx="41.5" cy="41.5" r="2.9"/>
+    <circle cx="51" cy="41.5" r="2.9"/>
+    <circle cx="22.5" cy="51" r="2.9"/>
+    <circle cx="32" cy="51" r="2.9"/>
+    <circle cx="41.5" cy="51" r="2.9"/>
+    <circle cx="51" cy="51" r="2.9"/>
+  </g>
+  <g fill="#ffad33">
+    <circle cx="32" cy="13" r="3.7"/>
+    <circle cx="41.5" cy="13" r="3.7"/>
+    <circle cx="51" cy="13" r="3.7"/>
+    <circle cx="41.5" cy="22.5" r="3.7"/>
+    <circle cx="51" cy="22.5" r="3.7"/>
+    <circle cx="32" cy="32" r="3.7"/>
+    <circle cx="51" cy="32" r="3.7"/>
+    <circle cx="22.5" cy="41.5" r="3.7"/>
+    <circle cx="13" cy="51" r="3.7"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<idea-plugin url="https://linkopen.app">
+    <id>app.linkopen</id>
+    <name>LinkOpen</name>
+    <vendor email="hello@linkopen.app" url="https://linkopen.app">LinkOpen</vendor>
+    <description><![CDATA[
+<p>Copy a link to a line of code that stays clickable in Slack, Notion, GitHub, Gmail and other apps that only allow web links.</p>
+<p>Right-click a line and choose <b>Copy LinkOpen Link</b>. Whoever clicks the link gets the same file, at the same line, in their own IDE.</p>
+<ul>
+    <li>The link names the project and the path inside it, not the path on your disk, so it works on a teammate's machine.</li>
+    <li>Links are made offline. The plugin sends nothing anywhere, and there's no account.</li>
+    <li>To use the keyboard, give the action a shortcut under <b>Settings | Keymap</b>.</li>
+</ul>
+<p>To open a link, the reader needs the same IDE and a project with the same name that they've opened before. The JetBrains Toolbox App, or a recent IDE's own link service, passes the link to the IDE.</p>
+<p>The link is an https link to <a href="https://linkopen.app">linkopen.app</a>, which passes the IDE's own <code>jetbrains://</code> link on. LinkOpen is free and open source.</p>
+    ]]></description>
+    <change-notes><![CDATA[<p>First release: copy a LinkOpen link to the current line.</p>]]></change-notes>
+    <depends>com.intellij.modules.platform</depends>
+
+    <actions>
+        <action id="app.linkopen.CopyLink" class="app.linkopen.CopyLinkAction" text="Copy LinkOpen Link"
+                description="Copy an https link that opens this line in the reader's IDE">
+            <add-to-group group-id="EditorPopupMenu" anchor="after" relative-to-action="Copy.Paste.Special"/>
+        </action>
+    </actions>
+</idea-plugin>
