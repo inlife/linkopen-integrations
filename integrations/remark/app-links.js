@@ -5,7 +5,7 @@
 import { isOpenableUrl, schemeOf } from 'linkopen'
 
 const NOT_APP_LINKS = [
-    // Work without LinkOpen: browsers, phones and Markdown renderers know them
+    // Web links, and links that browsers and phones know by themselves
     'http', 'https', 'mailto', 'tel', 'sms', 'irc', 'ircs', 'xmpp',
     // Name something in the page or on the reader's disk, not in an app
     'about', 'blob', 'file',
