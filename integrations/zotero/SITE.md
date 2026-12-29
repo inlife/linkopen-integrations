@@ -12,7 +12,8 @@ clickable in Slack, Notion, GitHub and email and opens Zotero with the item sele
    [latest release](https://github.com/inlife/zotero-linkopen/releases/latest). In Firefox, right-click
    the file and choose **Save Link As…**.
 2. In Zotero, open **Tools → Plugins** and drag the file into the window.
-3. Right-click an item and choose **Copy LinkOpen Link**. Several items give one link per line.
+3. Right-click an item and choose **Copy LinkOpen Link**. With several items it's **Copy LinkOpen Links**,
+   one link per line.
 
 Needs Zotero 8 or newer. Items in a group library open for everyone in the group; items in My Library
 open for you, on each computer that syncs with your account.

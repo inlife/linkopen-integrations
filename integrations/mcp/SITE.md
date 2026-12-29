@@ -3,9 +3,9 @@
 - **Slug:** `mcp` · **Group:** `ai`
 - **Listing:** https://www.npmjs.com/package/linkopen-mcp and the
   [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.inlife/linkopen) (`io.github.inlife/linkopen`)
-- **One sentence:** Let Claude, Cursor, VS Code and other AI assistants make LinkOpen links, so the app links they write
+- **One sentence:** Let Claude, Codex, VS Code and other AI assistants make LinkOpen links, so the app links they write
   stay clickable.
-- **Platforms:** Any MCP client, with Node.js 20 or later
+- **Platforms:** MCP clients that run local servers, with Node.js 20 or later
 - **What leaves the device:** Nothing about you or your links. Links are made on your computer; the list of app link
   formats is downloaded from linkopen.app.
 
@@ -17,7 +17,7 @@ Claude Code:
 claude mcp add linkopen -- npx -y linkopen-mcp
 ```
 
-Claude Desktop, Cursor and other clients, in the MCP settings file:
+Claude Desktop, Grok Build (Cursor until 2026-11-30, still `~/.cursor/mcp.json`) and other clients, in the MCP settings file:
 
 ```json
 {

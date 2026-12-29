@@ -29,4 +29,5 @@ pointer on the link and the linkopen.app address in the browser's status bar.
 
 - App links written out in the text stay as they are unless `bare: true` is set.
 - `auto: false` makes links that show an Open button first.
+- It changes image addresses too; remark-linkopen leaves them alone.
 - One page could cover this and remark as "Docs sites"; the setups differ, the behaviour doesn't.

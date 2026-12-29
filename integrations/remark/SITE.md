@@ -13,7 +13,7 @@
 
 1. `npm install remark-linkopen`
 2. Docusaurus: add it to `remarkPlugins` in `docusaurus.config.js`, for docs, blog and pages.
-3. Astro 7: pass `linkopen()` from `remark-linkopen/satteri` to `satteri({ mdastPlugins: [] })` in
+3. Astro 7: also `npm install @astrojs/markdown-satteri`, then pass `linkopen()` from `remark-linkopen/satteri` to `satteri({ mdastPlugins: [] })` in
    `astro.config.mjs`. Astro 6: add `remarkLinkopen` to `markdown.remarkPlugins`.
 
 The snippets are in the README, and the two sites in `examples/` build with them.
@@ -32,4 +32,5 @@ the pointer on the link and the linkopen.app address in the browser's status bar
 
 - App links written out in the text stay as they are unless `bare: true` is set.
 - `auto: false` makes links that show an Open button first.
+- Image addresses stay as they are; markdown-it-linkopen changes them.
 - One page could cover this and markdown-it as "Docs sites"; the setups differ, the behaviour doesn't.
