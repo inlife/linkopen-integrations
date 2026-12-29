@@ -32,6 +32,6 @@
     "devDependencies": {
         "@logseq/libs": "0.3.6",
         "esbuild": "0.28.2",
-        "linkopen": "file:../../packages/core"
+        "linkopen": "^0.1.2"
     }
 }

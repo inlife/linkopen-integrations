@@ -7,14 +7,6 @@ listing, and takes the version from that release's tag. This monorepo's latest r
 integration's, so the releases live in `inlife/logseq-linkopen`, a copy of this folder. The source
 stays here; the copy is only ever pushed from here.
 
-## Before the first release
-
-`linkopen` 0.1.2 must be on npm. Then, in this folder, switch to it and commit:
-
-```bash
-rm .npmrc && npm install --save-dev linkopen@^0.1.2 && npm test
-```
-
 ## Release
 
 Run from the root of this repo, on `main`. The first time, create the copy:
