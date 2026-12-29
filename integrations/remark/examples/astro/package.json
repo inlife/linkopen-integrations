@@ -1,0 +1,19 @@
+{
+    "name": "astro-example",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "astro build",
+        "start": "astro dev",
+        "test": "npm run test:satteri && npm run test:unified",
+        "test:satteri": "astro build && node ../check.js dist/index.html dist/mdx/index.html",
+        "test:unified": "astro build --config astro.config.unified.mjs && node ../check.js dist/index.html dist/mdx/index.html"
+    },
+    "dependencies": {
+        "@astrojs/markdown-remark": "latest",
+        "@astrojs/markdown-satteri": "latest",
+        "@astrojs/mdx": "latest",
+        "astro": "^7.5.4",
+        "remark-linkopen": "file:../.."
+    }
+}
