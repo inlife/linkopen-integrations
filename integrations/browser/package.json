@@ -1,0 +1,26 @@
+{
+    "name": "linkopen-browser",
+    "version": "1.0.0",
+    "private": true,
+    "description": "The LinkOpen extension for Chrome, Edge and Firefox",
+    "license": "MIT",
+    "type": "module",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "build": "node build.js",
+        "test": "node --test test/convert.test.js",
+        "test:chrome": "node build.js && node --test test/chrome.js",
+        "screenshots": "node build.js && node store/screenshots.js",
+        "package": "npm run build && (cd dist/chrome && zip -qrX ../linkopen-chrome.zip .) && (cd dist/firefox && zip -qrX ../linkopen-firefox.zip .) && git archive -o dist/linkopen-firefox-source.zip HEAD .",
+        "lint": "npx --yes web-ext@10.10.0 lint --source-dir dist/firefox --warnings-as-errors"
+    },
+    "devDependencies": {
+        "@fontsource-variable/geist": "6.0.1",
+        "@fontsource-variable/geist-mono": "6.0.1",
+        "esbuild": "0.28.2",
+        "linkopen": "file:../../packages/core",
+        "puppeteer-core": "26.3.0"
+    }
+}

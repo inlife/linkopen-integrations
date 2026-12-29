@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>LinkOpen</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <header>
+        <a href="https://linkopen.app" target="_blank"><img src="icons/icon-48.png" alt="">LinkOpen</a>
+    </header>
+
+    <form>
+        <label class="print" for="url">Your app link</label>
+        <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" autofocus
+            placeholder="slack://… or any app link" aria-describedby="message">
+
+        <div class="lcd">
+            <output id="link" for="url" aria-label="Your LinkOpen link"></output>
+            <p id="message" aria-live="polite"></p>
+        </div>
+
+        <fieldset>
+            <legend class="print">When someone clicks it</legend>
+            <label><input type="radio" name="mode" value="auto" checked>Open the app right away</label>
+            <label><input type="radio" name="mode" value="manual">Ask first</label>
+        </fieldset>
+
+        <button type="submit">Copy link</button>
+    </form>
+
+    <script src="popup.js"></script>
+</body>
+</html>
