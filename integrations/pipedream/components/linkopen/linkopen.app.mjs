@@ -1,6 +1,4 @@
-import {
-  axios, ConfigurationError,
-} from "@pipedream/platform";
+import { axios } from "@pipedream/platform";
 
 export default {
   type: "app",
@@ -11,31 +9,24 @@ export default {
       return "https://linkopen.app/api";
     },
     /**
-     * Calls the LinkOpen link API, which needs no auth.
+     * Calls the LinkOpen link API, which needs no auth. A bad input fails with
+     * the API's answer as the message, such as
+     * {"error":"javascript: links are not allowed"}.
      * @param {Object} opts
      * @param {Object} opts.$ - The step context
      * @param {Object} opts.params - Query parameters
      * @returns {Promise<Object>} The API's answer: { link, url, mode }
      */
-    async _makeRequest({
+    _makeRequest({
       $ = this, params,
     }) {
-      try {
-        return await axios($, {
-          url: `${this._baseUrl()}/link`,
-          params: {
-            ...params,
-            format: "json",
-          },
-        });
-      } catch (error) {
-        // The API explains a bad input in plain words, so show those
-        const message = error.response?.status === 400 && error.response.data?.error;
-        if (message) {
-          throw new ConfigurationError(message);
-        }
-        throw error;
-      }
+      return axios($, {
+        url: `${this._baseUrl()}/link`,
+        params: {
+          ...params,
+          format: "json",
+        },
+      });
     },
     /**
      * Makes a LinkOpen link for an app link.

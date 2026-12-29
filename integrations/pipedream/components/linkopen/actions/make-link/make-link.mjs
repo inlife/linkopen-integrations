@@ -3,7 +3,12 @@ import linkopen from "../../linkopen.app.mjs";
 export default {
   key: "linkopen-make-link",
   name: "Make Link",
-  description: "Turn an app link, such as `obsidian://` or `slack://`, into an https link that stays clickable in any app. [See the documentation](https://linkopen.app/integrations)",
+  description: "Turn an app link, e.g. `obsidian://` or `slack://`, into an https link that stays clickable in any app."
+    + " Returns `{ link, url, mode }`: `link` is the https link to post."
+    + " Nothing is stored: the app link is packed into the https link, so the same input always gives the same link."
+    + " Use **Decode Link** to get the app link back."
+    + " Links to websites (http, https) always come back with mode `manual`; `javascript:`, `data:` and `vbscript:` links are refused."
+    + " [See the documentation](https://linkopen.app/integrations#api)",
   version: "0.0.1",
   annotations: {
     destructiveHint: false,
@@ -11,17 +16,18 @@ export default {
     readOnlyHint: true,
   },
   type: "action",
+  ai: "optimized",
   props: {
     linkopen,
     url: {
       type: "string",
       label: "App Link",
-      description: "The link to share, such as `obsidian://open?vault=Notes&file=Inbox`. It must start with a scheme.",
+      description: "The link to share. It must start with a scheme, e.g. `obsidian://open?vault=Notes&file=Inbox`.",
     },
     mode: {
       type: "string",
       label: "Mode",
-      description: "`auto` opens the app as soon as the link is clicked. `manual` shows a page with an Open link button first. Links to websites (http, https) always come back as `manual`.",
+      description: "One of `auto` or `manual`, e.g. `auto`. `auto` opens the app as soon as the link is clicked. `manual` shows a page with an Open link button first. Links to websites (http, https) always come back as `manual`.",
       options: [
         "auto",
         "manual",

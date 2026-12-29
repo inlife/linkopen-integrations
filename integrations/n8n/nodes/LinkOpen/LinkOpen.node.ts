@@ -72,14 +72,14 @@ export class LinkOpen implements INodeType {
                     {
                         name: 'Decode Link',
                         value: 'decode',
-                        action: 'Decode a link',
+                        action: 'Decode link',
                         description: 'Find the app link inside a LinkOpen link',
                         routing,
                     },
                     {
                         name: 'Make Link',
                         value: 'make',
-                        action: 'Make a link',
+                        action: 'Make link',
                         description: 'Turn an app link into an https link that stays clickable',
                         routing,
                     },

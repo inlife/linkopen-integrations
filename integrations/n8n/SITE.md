@@ -7,8 +7,9 @@ links such as `obsidian://` or `vscode://` stay clickable wherever the workflow 
 
 ## Install
 
-1. In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-linkopen`. Once n8n
-   verifies the node, it also shows up in the nodes panel: search for **LinkOpen**.
+1. In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-linkopen`. Until n8n
+   verifies the node, this works only on self-hosted n8n with `N8N_UNVERIFIED_PACKAGES_ENABLED=true`.
+   Once it's verified, it shows up in the nodes panel: search for **LinkOpen**.
 2. Add the **LinkOpen** node and pick **Make Link**.
 3. Map the app link into **App Link**, choose **Auto** or **Manual**, and use `{{ $json.link }}` in
    the next node.
