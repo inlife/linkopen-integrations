@@ -1,0 +1,57 @@
+# Tests the MCP server, and publishes linkopen-mcp to npm when a tag like
+# linkopen-mcp@0.1.0 is pushed; the tag must match package.json.
+#
+# Auth is npm Trusted Publishing, which also signs provenance: npmjs.com, package
+# settings, Trusted publishing, GitHub Actions, this repository, workflow
+# ai-mcp.yml, with `npm publish` allowed. How the package gets its first version:
+# integrations/mcp/PUBLISHING.md.
+name: AI MCP
+
+on:
+  pull_request:
+    paths: ['integrations/mcp/**', 'packages/core/vectors.json', '.github/workflows/ai-mcp.yml']
+  push:
+    branches: [main]
+    paths: ['integrations/mcp/**', 'packages/core/vectors.json', '.github/workflows/ai-mcp.yml']
+    tags: ['linkopen-mcp@*']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: integrations/mcp
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm ci
+      - name: Check the tag matches package.json
+        run: test "linkopen-mcp@$(npm pkg get version | tr -d '"')" = "$GITHUB_REF_NAME"
+      # Runs the tests again first (prepublishOnly)
+      - run: npm publish

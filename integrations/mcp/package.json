@@ -1,0 +1,56 @@
+{
+    "name": "linkopen-mcp",
+    "version": "0.1.0",
+    "mcpName": "io.github.inlife/linkopen",
+    "description": "MCP server for LinkOpen: make obsidian://, slack:// and other app links clickable anywhere, and read LinkOpen links back.",
+    "keywords": [
+        "mcp",
+        "mcp-server",
+        "modelcontextprotocol",
+        "linkopen",
+        "deep-link",
+        "url-scheme",
+        "app-link",
+        "obsidian",
+        "slack",
+        "vscode"
+    ],
+    "homepage": "https://linkopen.app",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/inlife/linkopen-integrations.git",
+        "directory": "integrations/mcp"
+    },
+    "bugs": "https://github.com/inlife/linkopen-integrations/issues",
+    "license": "MIT",
+    "author": {
+        "name": "LinkOpen",
+        "email": "hello@linkopen.app",
+        "url": "https://linkopen.app"
+    },
+    "type": "module",
+    "bin": {
+        "linkopen-mcp": "index.js"
+    },
+    "files": [
+        "index.js",
+        "server.js",
+        "schemes.json"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "test": "node --test",
+        "schemes": "curl -fsS https://linkopen.app/schemes.json -o schemes.json",
+        "prepublishOnly": "npm test"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/server": "^2.6.0",
+        "linkopen": "^0.1.2",
+        "zod": "^4.2.0"
+    },
+    "devDependencies": {
+        "@modelcontextprotocol/client": "^2.6.0"
+    }
+}
