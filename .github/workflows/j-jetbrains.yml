@@ -1,0 +1,39 @@
+# Direction J: tests and JetBrains' compatibility check for the IDE plugin
+name: J JetBrains
+
+on:
+  pull_request:
+    paths:
+      - 'integrations/jetbrains/**'
+      - 'packages/core/vectors.json'
+      - '.github/workflows/j-jetbrains.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'integrations/jetbrains/**'
+      - 'packages/core/vectors.json'
+      - '.github/workflows/j-jetbrains.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Apart, because each IDE takes several GB of the runner's disk
+        task: [test, testNewest, buildPlugin verifyPlugin]
+    name: ${{ matrix.task }}
+    defaults:
+      run:
+        working-directory: integrations/jetbrains
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      # The verifier unpacks three IDEs; the runner's Android SDK makes room for them
+      - run: sudo rm -rf /usr/local/lib/android
+        if: contains(matrix.task, 'verifyPlugin')
+      - run: ./gradlew ${{ matrix.task }}
