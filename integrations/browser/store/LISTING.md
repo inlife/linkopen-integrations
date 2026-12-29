@@ -4,17 +4,7 @@ Checked against each store's docs on 2026-12-29. Nothing has been submitted.
 
 ## First, once
 
-1. **`linkopen@0.1.2` on npm.** Then point the extension at it, so Mozilla's reviewers can build it from
-   the source ZIP alone:
-
-   ```bash
-   cd integrations/browser
-   rm .npmrc && npm install --save-dev linkopen@^0.1.2
-   npm test && npm run test:chrome && npm run lint
-   git commit -am "Browser extension: linkopen from npm"
-   ```
-
-2. **A paragraph on https://linkopen.app/privacy**, live before submitting. Chrome wants the policy to
+1. **A paragraph on https://linkopen.app/privacy**, live before submitting. Chrome wants the policy to
    cover data that is only handled on the device, and to carry the Limited Use sentence:
 
    > The browser extension uses the link or text you right-click, and what you type into its popup, only
@@ -22,10 +12,10 @@ Checked against each store's docs on 2026-12-29. Nothing has been submitted.
    > nothing. Its use of information received from Google APIs adheres to the Chrome Web Store User Data
    > Policy, including the Limited Use requirements.
 
-3. **The packages:** `npm run package` makes `dist/linkopen-chrome.zip` (Chrome and Edge),
+2. **The packages:** `npm run package` makes `dist/linkopen-chrome.zip` (Chrome and Edge),
    `dist/linkopen-firefox.zip` and `dist/linkopen-firefox-source.zip`. Commit first: the source ZIP is
    made from the last commit.
-4. **Right-click once yourself.** Load `dist/chrome` unpacked, select `obsidian://open?vault=Work` on
+3. **Right-click once yourself.** Load `dist/chrome` unpacked, select `obsidian://open?vault=Work` on
    any page, right-click, **Copy as LinkOpen link**, paste. The automatic check can't click Chrome's own
    menu.
 

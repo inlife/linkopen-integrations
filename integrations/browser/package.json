@@ -20,7 +20,7 @@
         "@fontsource-variable/geist": "6.0.1",
         "@fontsource-variable/geist-mono": "6.0.1",
         "esbuild": "0.28.2",
-        "linkopen": "file:../../packages/core",
+        "linkopen": "^0.1.2",
         "puppeteer-core": "26.3.0"
     }
 }
