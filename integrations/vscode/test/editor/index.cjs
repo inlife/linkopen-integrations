@@ -34,8 +34,9 @@ const openLink = async url => {
     await commands.executeCommand('vscode.open', Uri.parse(url, true))
 }
 
-const opened = async (path, from, to) => {
-    await waitFor(() => window.activeTextEditor?.document.uri.path === path)
+// Compares addresses as text, which writes a Windows drive one way: a path can have C: or c:
+const opened = async (uri, from, to) => {
+    await waitFor(() => window.activeTextEditor?.document.uri.toString() === uri.toString())
     const { start, end } = window.activeTextEditor.selection
     assert.deepEqual([start.line + 1, end.line + 1], [from, to])
 }
@@ -58,23 +59,23 @@ const tests = {
         const link = await run('linkopen.copyTeamLink')
         assert.equal(target(link), `${env.uriScheme}://${ID}/core/lib/a.js#L2-L4`)
         await openLink(target(link))
-        await opened(file.path, 2, 4)
+        await opened(file, 2, 4)
     },
 
     async 'opens a team link with special characters in a renamed clone'() {
         const file = Uri.joinPath(folder('my-clone'), 'app/[id]/100% a b.js')
         await openLink(`${env.uriScheme}://${ID}/spx/app/%5Bid%5D/100%25%20a%20b.js#L3`)
-        await opened(file.path, 3, 3)
+        await opened(file, 3, 3)
         assert.equal(target(await run('linkopen.copyTeamLink')), `${env.uriScheme}://${ID}/spx/app/%5Bid%5D/100%25%20a%20b.js#L3`)
     },
 
     async 'opens a project without Git, and projects inside an open folder'() {
         await openLink(`${env.uriScheme}://${ID}/plain/notes.md`)
-        await opened(Uri.joinPath(folder('plain'), 'notes.md').path, 1, 1)
+        await opened(Uri.joinPath(folder('plain'), 'notes.md'), 1, 1)
         await openLink(`${env.uriScheme}://${ID}/nested/src/b.js#L5`)
-        await opened(Uri.joinPath(folder('projects'), 'nested/src/b.js').path, 5, 5)
+        await opened(Uri.joinPath(folder('projects'), 'nested/src/b.js'), 5, 5)
         await openLink(`${env.uriScheme}://${ID}/kept/src/c.js#L2`)
-        await opened(Uri.joinPath(folder('projects'), 'other-name/src/c.js').path, 2, 2)
+        await opened(Uri.joinPath(folder('projects'), 'other-name/src/c.js'), 2, 2)
     },
 
     async 'opens nothing outside the project'() {
