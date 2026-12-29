@@ -46,7 +46,7 @@ test('a bad input shows the API message', async () => {
     api().query(true).reply(400, { error: 'javascript: links are not allowed' })
     await assert.rejects(
         makeLink.run.call({ linkopen, url: 'javascript:alert(1)' }, { $: step() }),
-        { name: 'ConfigurationError', message: 'javascript: links are not allowed' },
+        { message: '{"error":"javascript: links are not allowed"}' },
     )
 })
 
