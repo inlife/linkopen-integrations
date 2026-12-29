@@ -23,7 +23,7 @@ For every release, set the version in `package.json` (`npm version <x.y.z> --no-
 commit, and push this folder with its tag:
 
 ```bash
-sha=$(git subtree split --prefix=integrations/zotero) && git push https://github.com/inlife/zotero-linkopen.git $sha:refs/heads/main $sha:refs/tags/v1.0.0
+sha=$(git subtree split --prefix=integrations/zotero) && git push https://github.com/inlife/zotero-linkopen.git ${sha}:refs/heads/main ${sha}:refs/tags/v1.0.0
 ```
 
 The copy's Publish workflow tests, builds and attaches `zotero-linkopen.xpi` and `update.json`.
