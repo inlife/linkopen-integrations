@@ -15,62 +15,30 @@ Nothing is published yet. Requirements checked on 2026-12-29.
 
 Merge the branch to main and push. `linkopen` already comes from npm (`^0.1.2`, the same files as `packages/core`).
 
-## 2. npm, first version (owner)
+## 2. npm (owner)
 
-A Trusted Publisher needs a package that exists, and it expires after 2 days unless a publish succeeds. `npm stage
-publish` can create the package without releasing anything, so 0.1.0 itself can come from GitHub Actions, with
-provenance ([staged publishing](https://docs.npmjs.com/staged-publishing),
-[trusted publishers](https://docs.npmjs.com/trusted-publishers)). Do all of it in one sitting, on an up-to-date main,
-in `integrations/mcp`. npm asks for the 2FA code at steps 4 and 5.
+**First version,** in `integrations/mcp`, then confirm in the browser within about 5 minutes:
 
-1. Sign in:
+```bash
+npm ci && npm publish
+```
 
-   ```bash
-   npm login
-   ```
+npm shows a placeholder, `0.0.0-stage`, for a few minutes. When this prints `0.1.0`, go on:
 
-2. Create the package. npm shows a public placeholder, `0.0.0-stage`; 0.1.0 waits for approval and isn't installable.
+```bash
+npm view linkopen-mcp version
+```
 
-   ```bash
-   npm ci && npm stage publish
-   ```
+**Later versions** come from GitHub Actions, with provenance ([trusted publishers](https://docs.npmjs.com/trusted-publishers)).
+Set the version in `package.json` and `server.json` (a test compares them) and run `npm install`, refresh the list with
+`npm run schemes`, and merge. The first time, trust the workflow just before the tag, because the trust expires after 2 days
+unless a publish succeeds:
 
-3. Note the stage id:
+```bash
+npm trust github linkopen-mcp --file ai-mcp.yml --repo inlife/linkopen-integrations --allow-publish
+```
 
-   ```bash
-   npm stage list linkopen-mcp
-   ```
-
-4. Trust the workflow:
-
-   ```bash
-   npm trust github linkopen-mcp --file ai-mcp.yml --repo inlife/linkopen-integrations --allow-publish
-   ```
-
-5. Drop the staged copy, which frees the version number for the workflow. Put in the id from step 3:
-
-   ```
-   npm stage reject <stage-id>
-   ```
-
-6. Release from GitHub Actions:
-
-   ```bash
-   git tag linkopen-mcp@0.1.0 && git push origin linkopen-mcp@0.1.0
-   ```
-
-7. When the **AI MCP** run is green, wait a few minutes for npm's scan, then check that this prints `0.1.0`:
-
-   ```bash
-   npm view linkopen-mcp version
-   ```
-
-If step 4 refuses because only the placeholder exists (npm's docs don't mention this case), run
-`npm stage approve <stage-id>` instead of step 5. That releases 0.1.0 without provenance; then repeat step 4 just before
-the next version's tag.
-
-**Later versions:** set the version in `package.json` and `server.json` (a test compares them) and run `npm install`, refresh
-the list with `npm run schemes`, merge, push the tag `linkopen-mcp@<version>`, then repeat step 3 below.
+Then push the tag `linkopen-mcp@<version>` and repeat step 3 below.
 
 ## 3. MCP Registry (owner, GitHub account `inlife`)
 
