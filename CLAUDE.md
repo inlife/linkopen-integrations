@@ -9,8 +9,8 @@ every session" and your direction's section before changing anything.
 
 - Touch only your direction's folders. Root files (this file, README, .gitignore) belong to the
   controller chat; add CI as your own `.github/workflows/<id>.yml`.
-- Every link must equal the site's: use `packages/core` (`"linkopen": "file:../../packages/core"`
-  until it's on npm) or the API, and test against `packages/core/vectors.json`.
+- Every link must equal the site's: use the `linkopen` package from npm (its source is
+  `packages/core`) or the API, and test against `packages/core/vectors.json`.
 - Each package keeps its own `package.json` and lockfile. No npm workspaces, so parallel branches
   never share a lockfile.
 - No npm publish, store submission, git remote or pull request to someone else's repo without the
