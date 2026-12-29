@@ -35,4 +35,4 @@ In `store/screenshots/`, 1280 × 800, full bleed:
 
 - Needs Chrome or Edge 157, or Firefox 142 on a computer.
 - The right-click item makes links that open the app right away. For a link that asks first, use the
-  popup.
+  popup. On a website link, it copies a link that always asks first.

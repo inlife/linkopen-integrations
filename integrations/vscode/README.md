@@ -37,9 +37,9 @@ project, wherever it's kept. The person who opens it needs:
 The project's name comes from the address of the Git remote `origin`, so renamed clones, worktrees and
 forks all match. Without Git, it's the name of the open folder.
 
-The first time, the editor asks whether LinkOpen may open the link. The link opens the file as it is in
-that person's copy, so on another branch the lines can differ. For code people only need to read, a link
-from GitHub or GitLab is the better choice.
+The editor asks before it lets LinkOpen open a team link. Tick **Do not ask me again for this extension**
+to be asked only once. The link opens the file as it is in that person's copy, so on another branch the
+lines can differ. For code people only need to read, a link from GitHub or GitLab is the better choice.
 
 ## Editors
 

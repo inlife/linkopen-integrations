@@ -4,7 +4,7 @@
 and copies its LinkOpen link, ready to paste into Slack, Notion, GitHub or email.
 
 **Slug:** `popclip`
-**Platforms:** macOS 13.5 or later with PopClip
+**Platforms:** macOS 13.5 or later with PopClip 2026.11 or later
 **Listing URL:** _TODO: the PopClip Extensions Directory page, after review_
 **Source:** `integrations/mac/popclip/LinkOpen.popclipext`
 
@@ -28,6 +28,8 @@ nothing else.
 2. Select an app link anywhere and click **LinkOpen**.
 
 ## Screenshots
+
+None taken yet. Worth having:
 
 1. PopClip's bar over a selected `obsidian://` link in Notes, with the LinkOpen button.
 2. The "Copied" check after clicking it.

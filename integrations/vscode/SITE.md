@@ -54,7 +54,8 @@ GitHub or GitLab is the better choice.
 2. Click **Install**.
 3. Right-click a line and choose **Copy LinkOpen Link to This Line**.
 
-The first time you open a team link, the editor asks whether LinkOpen may open it.
+The editor asks before it lets LinkOpen open a team link, every time until you tick **Do not ask me again
+for this extension**.
 
 ## Screenshots
 
