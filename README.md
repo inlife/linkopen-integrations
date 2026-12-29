@@ -33,8 +33,8 @@ tools where people make and paste those links.
 | `integrations/jetbrains` | JetBrains IDE plugin | not listed yet |
 | `integrations/browser` | Chrome, Edge and Firefox extension | not listed yet |
 | `integrations/mcp` | MCP server `linkopen-mcp` | not listed yet |
-| `integrations/remark` | remark plugin `remark-linkopen`, for Docusaurus and Astro | not listed yet |
-| `integrations/markdown-it` | markdown-it plugin `markdown-it-linkopen`, for VitePress | not listed yet |
+| `integrations/remark` | remark plugin `remark-linkopen`, for Docusaurus and Astro | [npm](https://www.npmjs.com/package/remark-linkopen) |
+| `integrations/markdown-it` | markdown-it plugin `markdown-it-linkopen`, for VitePress | [npm](https://www.npmjs.com/package/markdown-it-linkopen) |
 | `integrations/logseq` | Logseq plugin | not listed yet |
 | `integrations/zotero` | Zotero plugin | not listed yet |
 | `integrations/coda` | Coda Pack | not listed yet |

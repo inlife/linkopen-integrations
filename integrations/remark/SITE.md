@@ -2,7 +2,7 @@
 
 - **Slug:** `remark`
 - **Name:** remark (Docusaurus and Astro)
-- **Listing:** LISTING_URL_TBD (will be https://www.npmjs.com/package/remark-linkopen)
+- **Listing:** https://www.npmjs.com/package/remark-linkopen
 - **One sentence:** Turn the app links in your Docusaurus or Astro docs into https links that stay
   clickable everywhere, when the site is built.
 - **Platforms:** Docusaurus, Astro, react-markdown, anything built on remark

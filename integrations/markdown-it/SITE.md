@@ -2,7 +2,7 @@
 
 - **Slug:** `markdown-it`
 - **Name:** markdown-it (VitePress)
-- **Listing:** LISTING_URL_TBD (will be https://www.npmjs.com/package/markdown-it-linkopen)
+- **Listing:** https://www.npmjs.com/package/markdown-it-linkopen
 - **One sentence:** Turn the app links in your VitePress docs into https links that stay clickable
   everywhere, when the site is built.
 - **Platforms:** VitePress, anything built on markdown-it 14 or 15
