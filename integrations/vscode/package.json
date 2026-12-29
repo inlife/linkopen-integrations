@@ -1,0 +1,107 @@
+{
+    "name": "linkopen",
+    "displayName": "LinkOpen",
+    "version": "0.1.0",
+    "publisher": "linkopen",
+    "description": "Copy an https link to this line that opens in the editor, for you or your team, and make obsidian://, slack:// and other app links clickable anywhere.",
+    "license": "MIT",
+    "author": {
+        "name": "LinkOpen",
+        "email": "hello@linkopen.app",
+        "url": "https://linkopen.app"
+    },
+    "homepage": "https://linkopen.app",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/inlife/linkopen-integrations.git",
+        "directory": "integrations/vscode"
+    },
+    "bugs": {
+        "url": "https://github.com/inlife/linkopen-integrations/issues",
+        "email": "hello@linkopen.app"
+    },
+    "pricing": "Free",
+    "categories": [
+        "Other"
+    ],
+    "keywords": [
+        "deep link",
+        "permalink",
+        "share",
+        "copy link",
+        "url scheme",
+        "app link",
+        "slack",
+        "notion",
+        "obsidian"
+    ],
+    "icon": "images/icon.png",
+    "type": "module",
+    "main": "./dist/extension.cjs",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "extensionKind": [
+        "ui"
+    ],
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": true
+        }
+    },
+    "activationEvents": [
+        "onUri"
+    ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "linkopen.copyLink",
+                "title": "Copy LinkOpen Link to This Line"
+            },
+            {
+                "command": "linkopen.copyTeamLink",
+                "title": "Copy LinkOpen Team Link to This Line"
+            },
+            {
+                "command": "linkopen.convertSelection",
+                "title": "Convert Selection to LinkOpen Link"
+            },
+            {
+                "command": "linkopen.convertClipboard",
+                "title": "Convert Clipboard to LinkOpen Link"
+            }
+        ],
+        "menus": {
+            "editor/context": [
+                {
+                    "command": "linkopen.copyLink",
+                    "group": "9_cutcopypaste@10",
+                    "when": "resourceScheme == file || resourceScheme == vscode-remote"
+                },
+                {
+                    "command": "linkopen.copyTeamLink",
+                    "group": "9_cutcopypaste@11",
+                    "when": "resourceScheme == file || resourceScheme == vscode-remote"
+                },
+                {
+                    "command": "linkopen.convertSelection",
+                    "group": "9_cutcopypaste@12",
+                    "when": "editorHasSelection && !editorReadonly"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "build": "esbuild src/extension.js --bundle --platform=node --target=node20 --format=cjs --external:vscode --outfile=dist/extension.cjs",
+        "test": "node --test test/*.test.js",
+        "test:editor": "npm run package && node test/editor/run.mjs",
+        "vscode:prepublish": "npm run build",
+        "package": "vsce package --no-dependencies --out dist/linkopen.vsix"
+    },
+    "devDependencies": {
+        "@vscode/test-electron": "4.0.0",
+        "@vscode/vsce": "4.1.1",
+        "esbuild": "0.28.2",
+        "linkopen": "^0.1.2"
+    }
+}

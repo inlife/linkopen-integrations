@@ -1,0 +1,40 @@
+name: v-vscode
+
+on:
+  push:
+    paths: ['integrations/vscode/**', 'packages/core/**', '.github/workflows/v-vscode.yml']
+  pull_request:
+    paths: ['integrations/vscode/**', 'packages/core/**', '.github/workflows/v-vscode.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: integrations/vscode
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, vscode: stable }
+          - { os: windows-latest, vscode: stable }
+          # The oldest version package.json allows
+          - { os: ubuntu-latest, vscode: 1.90.0 }
+    runs-on: ${{ matrix.os }}
+    env:
+      VSCODE_VERSION: ${{ matrix.vscode }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      # The editor needs a display on Linux
+      - run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} npm run test:editor
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.vscode == 'stable'
+        with:
+          name: linkopen.vsix
+          path: integrations/vscode/dist/linkopen.vsix
