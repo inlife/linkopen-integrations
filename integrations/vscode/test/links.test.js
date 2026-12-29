@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { decodeLink } from 'linkopen'
-import { convert, fileUrl, link, readTeamUrl, repositoryName, teamUrl } from '../src/links.js'
+import { convert, fileUrl, link, pathInside, plain, readTeamUrl, repositoryName, teamUrl } from '../src/links.js'
 
 const { vectors } = JSON.parse(readFileSync(new URL('../../../packages/core/vectors.json', import.meta.url)))
 
@@ -68,6 +68,27 @@ test('readTeamUrl takes a link without lines and refuses one without a file', ()
     assert.deepEqual(readTeamUrl({ path: '/spx/a.js', fragment: '' }), { project: 'spx', path: 'a.js', from: 1, to: 1 })
     assert.deepEqual(readTeamUrl({ path: '/spx/a.js', fragment: 'L0' }), { project: 'spx', path: 'a.js', from: 1, to: 1 })
     for (const path of ['', '/', '/spx', '/spx/']) assert.equal(readTeamUrl({ path, fragment: 'L1' }), null)
+})
+
+test('readTeamUrl refuses a path that leaves the project', () => {
+    for (const path of ['/spx/../main/a.js', '/spx/a/../../b.js', '/spx/..\\..\\.ssh\\config', '/spx/..', '/../a.js']) {
+        assert.equal(readTeamUrl({ path, fragment: 'L1' }), null, path)
+    }
+    assert.equal(readTeamUrl({ path: '/spx/[...slug]/a..b.js', fragment: 'L1' }).path, '[...slug]/a..b.js')
+})
+
+test('pathInside also takes a drive or the whole disk as the root', () => {
+    assert.equal(pathInside('/Users/me/spx', '/Users/me/spx/src/a.js'), 'src/a.js')
+    assert.equal(pathInside('/d:/', '/d:/src/a.js'), 'src/a.js')
+})
+
+test('plain leaves no link an editor would make clickable in a message', () => {
+    // The editor's own pattern, src/vs/base/common/linkedText.ts
+    const editorLink = /\[([^\]]+)\]\(((?:https?:\/\/|command:|file:)[^\)\s]+)(?: (["'])(.+?)(\3))?\)/i
+    const text = '[Open folder](command:workbench.action.closeWindow) isn’t open'
+    assert.match(text, editorLink)
+    assert.doesNotMatch(plain(text), editorLink)
+    assert.equal(plain('app/[slug]/page.js'), 'app/[slug]/page.js')
 })
 
 test('repositoryName reads origin from a Git config', () => {

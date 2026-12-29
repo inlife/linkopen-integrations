@@ -1,5 +1,5 @@
 import * as vscode from 'vscode'
-import { convert, fileUrl, link, readTeamUrl, teamUrl } from './links.js'
+import { convert, fileUrl, link, plain, readTeamUrl, teamUrl } from './links.js'
 import { findProject, projectOf } from './project.js'
 
 const { commands, env, window, workspace } = vscode
@@ -22,9 +22,11 @@ async function report(action) {
         const done = await action()
         if (done) window.setStatusBarMessage(`$(link) ${done}`, 5000)
     } catch (error) {
-        window.showWarningMessage(error.message)
+        warn(error.message)
     }
 }
+
+const warn = (message, ...buttons) => window.showWarningMessage(plain(message), ...buttons)
 
 async function copyLink() {
     const { document, selection } = savedFile()
@@ -43,17 +45,20 @@ async function copyTeamLink(extensionId) {
 function savedFile() {
     const editor = window.activeTextEditor
     if (!editor || !['file', 'vscode-remote'].includes(editor.document.uri.scheme)) {
-        throw new Error('Open a saved file first, then copy a link to it.')
+        throw new Error('Links go to saved text files. Open one, then copy a link to it.')
     }
     return editor
 }
 
 async function convertSelection() {
     const editor = window.activeTextEditor
-    if (!editor || editor.selection.isEmpty) throw new Error('Select an app link first, such as obsidian://open?vault=Notes.')
-    const links = editor.selections.map(selection => [selection, convert(editor.document.getText(selection))])
-    const edited = await editor.edit(edit => links.forEach(([selection, text]) => edit.replace(selection, text)))
-    if (!edited) throw new Error('This file is read-only. Copy the app link and run “Convert Clipboard to LinkOpen Link”.')
+    const selections = editor?.selections.filter(selection => !selection.isEmpty)
+    if (!selections?.length) throw new Error('Select an app link first, such as obsidian://open?vault=Notes.')
+    const links = selections.map(selection => [selection, convert(editor.document.getText(selection))])
+    const { version } = editor.document
+    await editor.edit(edit => links.forEach(([selection, text]) => edit.replace(selection, text)))
+    // For a read-only file edit() says it worked and changes nothing
+    if (editor.document.version === version) throw new Error('This file is read-only. Copy the app link and run “Convert Clipboard to LinkOpen Link”.')
 }
 
 async function convertClipboard() {
@@ -63,19 +68,17 @@ async function convertClipboard() {
 
 async function openTeamLink(uri) {
     const target = readTeamUrl(uri)
-    if (!target) throw new Error('This LinkOpen link doesn’t name a file.')
+    if (!target) throw new Error('This LinkOpen link doesn’t name a file in a project.')
 
     const root = await findProject(target.project)
     if (!root) {
         const open = 'Open Folder…'
-        const answer = await window.showWarningMessage(`${target.project} isn’t open in this window. Open it here or switch to its window, then open the link again.`, open)
+        const answer = await warn(`${target.project} isn’t open in this window. Open it here or switch to its window, then open the link again.`, open)
         if (answer === open) await commands.executeCommand('vscode.openFolder')
         return
     }
 
-    const file = vscode.Uri.joinPath(root, target.path)
-    // A link must not reach outside the project it names
-    const document = file.path.startsWith(`${root.path}/`) && await workspace.openTextDocument(file).then(null, () => null)
+    const document = await workspace.openTextDocument(vscode.Uri.joinPath(root, target.path)).then(null, () => null)
     if (!document) throw new Error(`${target.path} isn’t in your copy of ${target.project}. It may be on another branch.`)
 
     const lines = new vscode.Range(target.from - 1, 0, target.to - 1, target.to > target.from ? Number.MAX_SAFE_INTEGER : 0)

@@ -2,7 +2,7 @@
 // Reads .git through the editor's file system, so it works on remotes too and
 // never runs git.
 import * as vscode from 'vscode'
-import { repositoryName } from './links.js'
+import { pathInside, repositoryName } from './links.js'
 
 const { FileType, Uri, workspace } = vscode
 
@@ -12,10 +12,11 @@ const baseName = uri => uri.path.split('/').filter(Boolean).at(-1)
 
 const parent = uri => Uri.joinPath(uri, '..')
 
-/** The project a file is in, `{ name, root, path }`, or null outside any project. */
+/** The name of the project a file is in and the file's path inside it, or null outside any project. */
 export async function projectOf(file) {
     const project = await repositoryOf(parent(file)) ?? folderProject(workspace.getWorkspaceFolder(file)?.uri)
-    return project && { ...project, path: file.path.slice(project.root.path.length + 1) }
+    // The root of a disk has no name
+    return project?.name ? { name: project.name, path: pathInside(project.root.path, file.path) } : null
 }
 
 /** The root of the project with this name in this window, or undefined. */

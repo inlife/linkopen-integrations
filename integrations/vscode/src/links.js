@@ -30,14 +30,27 @@ export function teamUrl(scheme, extensionId, project, path, { start, end }) {
     return `${scheme}://${extensionId}/${encodePath(`${project}/${path}`)}#${lines}`
 }
 
-/** What a team link points at, with lines counted from 1, or null when it names no file. */
+/**
+ * What a team link points at, with lines counted from 1, or null when it names
+ * no file or one outside the project. Anyone can write such a link, so nothing
+ * in it is trusted. A backslash counts as a slash: on Windows it is one.
+ */
 export function readTeamUrl({ path, fragment }) {
     const [, project, file] = path.match(/^\/([^/]+)\/(.+)$/) ?? []
-    if (!file) return null
+    if (!file || path.split(/[\\/]/).includes('..')) return null
     const [, from, to] = fragment.match(/^L(\d+)(?:-L(\d+))?$/) ?? []
     const first = Math.max(Number(from ?? 1), 1)
     return { project, path: file, from: first, to: Math.max(Number(to ?? first), first) }
 }
+
+/** A file's path inside a folder. The root of a drive, /d:/, ends in a slash; other folders don't. */
+export const pathInside = (folder, file) => file.slice(folder.length).replace(/^\//, '')
+
+/**
+ * Text that is safe in a message. The editor turns [name](command:…) there into
+ * a link that runs the command, and names from a team link could hold one.
+ */
+export const plain = text => text.replaceAll('](', '] (')
 
 /** The repository's name in the address of origin, read from the text of a Git config. */
 export function repositoryName(config) {

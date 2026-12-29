@@ -97,6 +97,13 @@ const tests = {
         await commands.executeCommand('workbench.action.files.revert')
     },
 
+    async 'converts what is selected and skips a cursor without a selection'() {
+        const editor = await window.showTextDocument(await workspace.openTextDocument({ content: 'slack://open\n\n' }))
+        editor.selections = [new Selection(1, 0, 1, 0), new Selection(0, 0, 0, 12)]
+        await commands.executeCommand('linkopen.convertSelection')
+        assert.equal(editor.document.getText(), `${core.makeLink('slack://open')}\n\n`)
+    },
+
     async 'converts the clipboard, and leaves it alone when it holds no app link'() {
         await env.clipboard.writeText(' slack://open\n')
         await commands.executeCommand('linkopen.convertClipboard')
