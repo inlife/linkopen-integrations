@@ -1,0 +1,16 @@
+{
+    "name": "docusaurus-example",
+    "private": true,
+    "scripts": {
+        "build": "docusaurus build",
+        "start": "docusaurus start",
+        "test": "docusaurus build && node ../check.js build/index.html build/mdx/index.html"
+    },
+    "dependencies": {
+        "@docusaurus/core": "^3.10.2",
+        "@docusaurus/preset-classic": "^3.10.2",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "remark-linkopen": "file:../.."
+    }
+}

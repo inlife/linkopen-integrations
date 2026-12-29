@@ -1,0 +1,73 @@
+{
+    "name": "remark-linkopen",
+    "version": "0.1.0",
+    "description": "remark plugin that turns obsidian://, slack:// and other app links in Markdown into https links that stay clickable everywhere, at build time.",
+    "keywords": [
+        "remark",
+        "remark-plugin",
+        "unified",
+        "markdown",
+        "mdx",
+        "docusaurus",
+        "astro",
+        "satteri",
+        "satteri-plugin",
+        "linkopen",
+        "deep-link",
+        "app-link",
+        "url-scheme",
+        "obsidian",
+        "slack",
+        "vscode"
+    ],
+    "homepage": "https://github.com/inlife/linkopen-integrations/tree/main/integrations/remark",
+    "bugs": "https://github.com/inlife/linkopen-integrations/issues",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/inlife/linkopen-integrations.git",
+        "directory": "integrations/remark"
+    },
+    "license": "MIT",
+    "author": "LinkOpen <hello@linkopen.app> (https://linkopen.app)",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./index.d.ts",
+            "default": "./index.js"
+        },
+        "./satteri": {
+            "types": "./satteri.d.ts",
+            "default": "./satteri.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "types": "./index.d.ts",
+    "files": [
+        "*.js",
+        "*.d.ts",
+        "CHANGELOG.md"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "test": "node --test && npm run types",
+        "types": "tsc --noEmit --strict --skipLibCheck --module nodenext --target es2022 index.test-d.ts",
+        "prepublishOnly": "npm test && node -e \"if (require('./package.json').dependencies.linkopen.startsWith('file:')) throw new Error('Set linkopen to its npm version first, see README')\""
+    },
+    "dependencies": {
+        "@types/mdast": "^4.0.4",
+        "linkopen": "file:../../packages/core",
+        "unist-util-visit": "^5.0.0"
+    },
+    "devDependencies": {
+        "remark": "^15.0.1",
+        "remark-gfm": "^4.0.1",
+        "remark-mdx": "^3.1.1",
+        "satteri": "^0.12.0",
+        "typescript": "^5.9.2"
+    }
+}

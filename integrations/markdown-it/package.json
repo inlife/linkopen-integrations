@@ -1,0 +1,64 @@
+{
+    "name": "markdown-it-linkopen",
+    "version": "0.1.0",
+    "description": "markdown-it plugin that turns obsidian://, slack:// and other app links in Markdown into https links that stay clickable everywhere, at build time.",
+    "keywords": [
+        "markdown-it",
+        "markdown-it-plugin",
+        "markdown",
+        "vitepress",
+        "linkopen",
+        "deep-link",
+        "app-link",
+        "url-scheme",
+        "obsidian",
+        "slack",
+        "vscode"
+    ],
+    "homepage": "https://github.com/inlife/linkopen-integrations/tree/main/integrations/markdown-it",
+    "bugs": "https://github.com/inlife/linkopen-integrations/issues",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/inlife/linkopen-integrations.git",
+        "directory": "integrations/markdown-it"
+    },
+    "license": "MIT",
+    "author": "LinkOpen <hello@linkopen.app> (https://linkopen.app)",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./index.d.ts",
+            "default": "./index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "types": "./index.d.ts",
+    "files": [
+        "*.js",
+        "*.d.ts",
+        "CHANGELOG.md"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "test": "node --test && npm run types",
+        "types": "tsc --noEmit --strict --skipLibCheck --module nodenext --target es2022 index.test-d.ts",
+        "prepublishOnly": "npm test && node -e \"if (require('./package.json').dependencies.linkopen.startsWith('file:')) throw new Error('Set linkopen to its npm version first, see README')\""
+    },
+    "dependencies": {
+        "linkopen": "file:../../packages/core"
+    },
+    "peerDependencies": {
+        "markdown-it": ">=14"
+    },
+    "devDependencies": {
+        "@types/markdown-it": "^14.2.0",
+        "markdown-it": "^15.2.2",
+        "markdown-it-14": "npm:markdown-it@^14.1.0",
+        "typescript": "^5.9.2"
+    }
+}

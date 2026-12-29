@@ -1,0 +1,13 @@
+{
+    "name": "vitepress-example",
+    "private": true,
+    "scripts": {
+        "build": "vitepress build",
+        "start": "vitepress dev",
+        "test": "vitepress build && node ../check.js .vitepress/dist/index.html"
+    },
+    "dependencies": {
+        "markdown-it-linkopen": "file:../..",
+        "vitepress": "^1.6.4"
+    }
+}

@@ -1,0 +1,75 @@
+# Tests markdown-it-linkopen, and publishes it to npm when a tag like markdown-it-linkopen@0.1.1
+# is pushed; the tag must match package.json. How to release: the README's
+# "Releasing".
+#
+# Auth is npm Trusted Publishing (npmjs.com: package settings, Trusted
+# publishing, GitHub Actions, this repository, workflow d-markdown-it.yml, `npm publish`
+# allowed), which also signs the provenance statement. It can't create a
+# package, so 0.1.0 is published by hand. A new configuration expires unless a
+# publish succeeds within 2 days, so create it just before pushing a tag.
+name: D markdown-it
+
+on:
+  pull_request:
+    paths: ['integrations/markdown-it/**', 'packages/core/**', '.github/workflows/d-markdown-it.yml']
+  push:
+    branches: [main]
+    tags: ['markdown-it-linkopen@*']
+    paths: ['integrations/markdown-it/**', 'packages/core/**', '.github/workflows/d-markdown-it.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: integrations/markdown-it
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+
+  # The example sites build, and their links are right
+  examples:
+    if: "!startsWith(github.ref, 'refs/tags/')"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [vitepress]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm install && npm test
+        working-directory: integrations/markdown-it/examples/${{ matrix.example }}
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Check the tag matches package.json
+        run: test "markdown-it-linkopen@$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm publish
