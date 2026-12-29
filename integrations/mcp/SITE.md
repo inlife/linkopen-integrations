@@ -1,7 +1,7 @@
 # MCP server: page brief
 
 - **Slug:** `mcp` · **Group:** `ai`
-- **Listing:** LISTING_URL_TBD (npm `linkopen-mcp`; MCP Registry `io.github.inlife/linkopen`)
+- **Listing:** https://www.npmjs.com/package/linkopen-mcp (MCP Registry `io.github.inlife/linkopen`: not there yet)
 - **One sentence:** Let Claude, Cursor, VS Code and other AI assistants make LinkOpen links, so the app links they write
   stay clickable.
 - **Platforms:** Any MCP client, with Node.js 20 or later

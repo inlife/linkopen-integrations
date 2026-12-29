@@ -1,10 +1,11 @@
 # Publishing linkopen-mcp
 
-Nothing is published yet. Requirements checked on 2026-12-29.
+0.1.0 is on [npm](https://www.npmjs.com/package/linkopen-mcp) since 2026-12-29. Next: step 3. Requirements checked on
+2026-12-29.
 
 | Where | What it takes | Cost |
 |---|---|---|
-| npm | step 2 | free |
+| npm | done | free |
 | MCP Registry | step 3 | free |
 | Glama | step 4 | free |
 | awesome-mcp-servers | step 5, needs Glama first | free |

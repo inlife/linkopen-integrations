@@ -32,7 +32,7 @@ tools where people make and paste those links.
 | `integrations/vscode` | VS Code extension, also for Cursor and Windsurf | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=linkopen.linkopen) |
 | `integrations/jetbrains` | JetBrains IDE plugin | not listed yet |
 | `integrations/browser` | Chrome, Edge and Firefox extension | not listed yet |
-| `integrations/mcp` | MCP server `linkopen-mcp` | not listed yet |
+| `integrations/mcp` | MCP server `linkopen-mcp` | [npm](https://www.npmjs.com/package/linkopen-mcp) |
 | `integrations/remark` | remark plugin `remark-linkopen`, for Docusaurus and Astro | [npm](https://www.npmjs.com/package/remark-linkopen) |
 | `integrations/markdown-it` | markdown-it plugin `markdown-it-linkopen`, for VitePress | [npm](https://www.npmjs.com/package/markdown-it-linkopen) |
 | `integrations/logseq` | Logseq plugin | not listed yet |
