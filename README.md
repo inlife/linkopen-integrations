@@ -29,7 +29,7 @@ tools where people make and paste those links.
 | `integrations/n8n` | n8n community node `n8n-nodes-linkopen` | not listed yet |
 | `integrations/pipedream` | Pipedream actions | not listed yet |
 | `integrations/raycast` | Raycast extension | not listed yet |
-| `integrations/vscode` | VS Code extension, also for Cursor and Windsurf | not listed yet |
+| `integrations/vscode` | VS Code extension, also for Cursor and Windsurf | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=linkopen.linkopen) |
 | `integrations/jetbrains` | JetBrains IDE plugin | not listed yet |
 | `integrations/browser` | Chrome, Edge and Firefox extension | not listed yet |
 | `integrations/mcp` | MCP server `linkopen-mcp` | not listed yet |

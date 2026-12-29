@@ -3,8 +3,8 @@
 Both stores build the listing from the package: the text is `README.md`, the rest is `package.json`.
 
 - **Extension ID:** `linkopen.linkopen`. Team links contain it, so it can't change once the extension is
-  out, and it has to be the same in both stores. On 2026-12-29 the publisher name `linkopen` was free in
-  both, and no extension was called LinkOpen.
+  out, and it has to be the same in both stores. 0.1.0 has been in the VS Code Marketplace
+  since 2026-12-29; on Open VSX the name `linkopen` was still free that day.
 - **Name:** LinkOpen
 - **Description:** Copy an https link to this line that opens in the editor, for you or your team, and
   make obsidian://, slack:// and other app links clickable anywhere.

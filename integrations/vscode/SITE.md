@@ -6,9 +6,10 @@ GitHub, and opens that line in the editor, for you or for your team.
 **Slug:** `vscode` · **Group:** `editors`
 **Platforms:** VS Code 1.90 or later, Cursor, Windsurf; macOS, Windows, Linux
 **Sends:** Nothing. Links are made on the user's machine.
-**Listing URLs:** _TODO after publishing:_
-- VS Code Marketplace: `https://marketplace.visualstudio.com/items?itemName=linkopen.linkopen`
-- Open VSX (Cursor, Windsurf, VSCodium): `https://open-vsx.org/extension/linkopen/linkopen`
+**Listing URLs:**
+- VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=linkopen.linkopen (live since 2026-12-29)
+- Open VSX (Cursor, Windsurf, VSCodium): _not published yet;_ it will be
+  `https://open-vsx.org/extension/linkopen/linkopen`
 
 **Source:** `integrations/vscode/`
 
