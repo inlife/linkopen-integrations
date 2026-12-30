@@ -42,7 +42,9 @@ Run everything in `integrations/raycast/extension`.
    1. **Convert App Link** with `obsidian://open?vault=Notes&file=Projects%2FRoadmap` typed in
    2. **Search App Link Formats** with Obsidian selected
    3. Raycast's search with `app link` typed, without personal results
-5. Run `npm test`, `npm run lint` and `npm run build`, then commit.
+5. Run `node --test ../test/link.test.mjs`, `npm run lint` and `npm run build`, then commit. The build also puts itself
+   in Raycast, so repeat step 3 on it. The tests are outside `extension/` because Raycast's review robot refuses them
+   there; its rules are in https://github.com/raycast/extensions/blob/main/.greptile/config.json.
 
 ## Publish (needs the owner's yes)
 

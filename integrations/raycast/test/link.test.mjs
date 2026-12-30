@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import vectors from 'linkopen/vectors.json' with { type: 'json' }
-import { isAppLink, toLink } from '../src/link.ts'
+import vectors from '../extension/node_modules/linkopen/vectors.json' with { type: 'json' }
+import { isAppLink, toLink } from '../extension/src/link.ts'
 
 test('makes the links linkopen.app makes', () => {
     for (const { url, auto, manual, refused } of vectors.vectors) {
