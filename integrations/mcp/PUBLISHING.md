@@ -1,8 +1,7 @@
 # Publishing linkopen-mcp
 
-0.1.0 is on [npm](https://www.npmjs.com/package/linkopen-mcp) and in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.inlife/linkopen)
-since 2026-12-29. 0.1.1 is ready: it adds the address https://linkopen.app/mcp to the registry (steps 2 and 3), and it's what
-the README on npm needs to show it. Then step 4. Requirements checked on 2026-12-29.
+0.1.1 is on [npm](https://www.npmjs.com/package/linkopen-mcp) and in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.inlife/linkopen)
+since 2026-12-30, with the address https://linkopen.app/mcp. Next is step 4. Requirements checked on 2026-12-29.
 
 | Where | What it takes | Cost |
 |---|---|---|
@@ -51,12 +50,10 @@ npm package, so npm comes first. A published version can't be changed.
 brew install mcp-publisher
 ```
 
-```bash
-mcp-publisher validate && mcp-publisher login github
-```
+The sign-in expires soon, so sign in and publish in one go:
 
 ```bash
-mcp-publisher publish
+mcp-publisher validate && mcp-publisher login github && mcp-publisher publish
 ```
 
 Check: `curl 'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.inlife/linkopen'`
