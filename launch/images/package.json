@@ -1,0 +1,15 @@
+{
+    "name": "linkopen-launch-images",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Builds the launch images from linkopen.app and the extensions' screenshots",
+    "license": "MIT",
+    "type": "module",
+    "scripts": {
+        "build": "node build.js"
+    },
+    "devDependencies": {
+        "@fontsource-variable/geist": "6.0.1",
+        "puppeteer-core": "26.3.0"
+    }
+}
