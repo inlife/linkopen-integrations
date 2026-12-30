@@ -28,7 +28,7 @@ tools where people make and paste those links.
 | `integrations/make` | Make app | not listed yet |
 | `integrations/n8n` | n8n community node `n8n-nodes-linkopen` | [npm](https://www.npmjs.com/package/n8n-nodes-linkopen) |
 | `integrations/pipedream` | Pipedream actions | [requested](https://github.com/PipedreamHQ/pipedream/issues/23046) |
-| `integrations/raycast` | Raycast extension | not listed yet |
+| `integrations/raycast` | Raycast extension | [in review](https://github.com/raycast/extensions/pull/36277) |
 | `integrations/vscode` | VS Code extension, also for Grok Build (formerly Cursor) and Windsurf | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=linkopen.linkopen) |
 | `integrations/jetbrains` | JetBrains IDE plugin | not listed yet |
 | `integrations/browser` | Chrome, Edge and Firefox extension | in review for Chrome and Firefox |

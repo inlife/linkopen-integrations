@@ -6,7 +6,7 @@
 |---|---|
 | VS Code extension, MCP server | live |
 | Chrome and Firefox extensions | not live, in review |
-| Raycast extension | not live: ready, the owner runs `npm run publish`, then Raycast's review |
+| Raycast extension | not live: [sent](https://github.com/raycast/extensions/pull/36277) on 2026-12-30, waiting for Raycast's review |
 | Two months since the last launch | from **18 January 2027** |
 
 ## This is a relaunch

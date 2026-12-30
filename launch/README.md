@@ -18,7 +18,7 @@ awesome lists. Every rule was read on the sites on 2026-12-30. Sent that day: tw
 | VS Code extension | live, [0.1.0](https://marketplace.visualstudio.com/items?itemName=linkopen.linkopen) |
 | MCP server | live, at https://linkopen.app/mcp and on [npm](https://www.npmjs.com/package/linkopen-mcp) |
 | Browser extension | **not live**: Chrome and Firefox are in review, Edge isn't submitted |
-| Raycast extension | **not live**: ready, the owner runs `npm run publish`, then Raycast's review |
+| Raycast extension | **not live**: [sent](https://github.com/raycast/extensions/pull/36277) on 2026-12-30, waiting for Raycast's review |
 
 LinkOpen already [launched on Product Hunt](https://www.producthunt.com/products/linkopen) on 18 November 2026, so
 this is a relaunch, and those need two months in between.

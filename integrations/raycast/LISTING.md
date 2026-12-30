@@ -46,25 +46,16 @@ Run everything in `integrations/raycast/extension`.
    in Raycast, so repeat step 3 on it. The tests are outside `extension/` because Raycast's review robot refuses them
    there; its rules are in https://github.com/raycast/extensions/blob/main/.greptile/config.json.
 
-## Publish (needs the owner's yes)
+## Publish
 
-1. `npm run publish`. It asks to authorize GitHub in the browser, then opens the pull request.
-2. Put this in the pull request's description, and tick the checklist:
+Sent on 2026-12-30: https://github.com/raycast/extensions/pull/36277, from the owner's fork `inlife/raycast-extensions`, branch
+`ext/linkopen`. Raycast's bot says the first review can take 10–15 business days.
 
-   > LinkOpen turns app links such as `obsidian://`, `slack://` and `vscode://` into https links that
-   > stay clickable in Slack, Notion, GitHub and email. Four commands: convert an app link from a
-   > form, the clipboard or the selected text, and search the link formats of popular apps.
-   >
-   > No setup, account or preferences. Links are made on the device with the open source `linkopen`
-   > npm package; the only request is `GET https://linkopen.app/schemes.json` for the list of
-   > formats. I'm the author of LinkOpen. Tested on macOS; not yet on Windows, but the
-   > extension uses only cross-platform APIs.
-
-   For **Screencast**, attach the three screenshots or a short recording of **Convert Selected App
-   Link**.
-3. Raycast's bot says the first review can take 10–15 business days. Answer comments within 14 days,
-   or the pull request goes stale; it closes after 21. After fixing something, run `npm run publish`
-   again.
+1. The owner ran `npm run publish`, which asks to authorize GitHub in the browser and opens a draft. It leaves the
+   description empty: fill it in, tick the checklist, then mark the pull request ready.
+2. A review robot (Greptile) comments within five minutes.
+3. Answer comments within 14 days, or the pull request goes stale; it closes after 21. Fix here first, then run
+   `npm run publish` again, or push the same files to the branch.
 4. When it's merged, the bot posts the Store link. Put it in `SITE.md` and on the board, and link
    GitHub at https://www.raycast.com/settings/account.
 
