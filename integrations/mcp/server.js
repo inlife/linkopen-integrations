@@ -31,6 +31,8 @@ const formats = z.object({
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true }
 
+// The server at https://linkopen.app/mcp has the same tools and texts, in
+// utils/mcp-server.js of github.com/inlife/linkopen: change both together
 export function createServer() {
     const server = new McpServer({
         name: 'linkopen',

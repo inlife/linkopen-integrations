@@ -112,6 +112,18 @@ describe('edge cases', () => {
         assert.throws(() => decode('1!!invalid!!'))
     })
 
+    // A few characters can hold millions: these once took a server down
+    it('refuses a link that unpacks to more than 100,000 characters', () => {
+        const fits = 'x:' + 'a'.repeat(99_998)
+        assert.equal(decode(encode(fits, '1')).url, fits)
+        assert.throws(() => decode(encode(fits + 'a', '1')), /too long/)
+
+        // Short until the dictionary's tokens become the patterns they stand for
+        const tokens = encode('x:' + '\uE000'.repeat(50_000), '1')
+        assert.ok(tokens.length < 600)
+        assert.throws(() => decode(tokens), /too long/)
+    })
+
     it('survives browser decodeURIComponent roundtrip', () => {
         const url = 'obsidian://open?vault=AI&file=Notes/test'
         const encoded = encode(url, '1')

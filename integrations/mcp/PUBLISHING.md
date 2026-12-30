@@ -1,7 +1,8 @@
 # Publishing linkopen-mcp
 
 0.1.0 is on [npm](https://www.npmjs.com/package/linkopen-mcp) and in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.inlife/linkopen)
-since 2026-12-29. Next: step 4. Requirements checked on 2026-12-29.
+since 2026-12-29. 0.1.1 is ready: it adds the address https://linkopen.app/mcp to the registry (steps 2 and 3), and it's what
+the README on npm needs to show it. Then step 4. Requirements checked on 2026-12-29.
 
 | Where | What it takes | Cost |
 |---|---|---|
@@ -84,22 +85,22 @@ in our README first, and a note about it in the pull request.
    `imprvhub/…`, before `integromat/…`). Copy the two Glama addresses from the live listing:
 
    ```markdown
-   - [inlife/linkopen-integrations](https://github.com/inlife/linkopen-integrations/tree/main/integrations/mcp) [![inlife/linkopen-integrations MCP server](https://glama.ai/mcp/servers/inlife/linkopen-integrations/badges/score.svg)](https://glama.ai/mcp/servers/inlife/linkopen-integrations) 🎖️ 📇 🏠 🍎 🪟 🐧 - Turn app links such as obsidian://, slack:// and vscode:// into https links that stay clickable anywhere, and read them back.
+   - [inlife/linkopen-integrations](https://github.com/inlife/linkopen-integrations/tree/main/integrations/mcp) [![inlife/linkopen-integrations MCP server](https://glama.ai/mcp/servers/inlife/linkopen-integrations/badges/score.svg)](https://glama.ai/mcp/servers/inlife/linkopen-integrations) 🎖️ 📇 ☁️ 🏠 🍎 🪟 🐧 - Turn app links such as obsidian://, slack:// and vscode:// into https links that stay clickable anywhere, and read them back.
    ```
 
 3. Title: `Add LinkOpen`. Text:
 
    > Adds LinkOpen, an MCP server that turns app links such as obsidian://, slack:// and vscode:// into https links that
-   > stay clickable in Slack, Notion, GitHub and email. It runs locally with `npx -y linkopen-mcp`.
+   > stay clickable in Slack, Notion, GitHub and email. It runs at https://linkopen.app/mcp, or locally with
+   > `npx -y linkopen-mcp`.
    >
    > The Glama listing is linked from the server's README:
    > https://github.com/inlife/linkopen-integrations/tree/main/integrations/mcp
 
 ## 6. Optional
 
-- **PulseMCP** no longer takes single servers: https://www.pulsemcp.com/submit asks for an AI catalog at
-  `https://linkopen.app/.well-known/ai-catalog.json`. That is a site task, best done with `/mcp` ([SITE.md](SITE.md)).
-  The site blocks automated reading, so open the page before relying on this.
+- **PulseMCP** (owner): submit `https://linkopen.app/.well-known/ai-catalog.json`, live since 2026-12-30, at
+  https://www.pulsemcp.com/submit.
 - **mcp.so** shows only paid listings, $69 and $99: https://mcp.so/submit?type=server. Not worth it for now. The free way is an
   issue at https://github.com/chatmcp/mcpso/issues, which rarely gets an answer. Repository URL and name as for Glama.
 
@@ -109,11 +110,11 @@ in our README first, and a note about it in the pull request.
 - **Short:** Make obsidian://, slack:// and other app links clickable anywhere, and read LinkOpen links back
 - **Long:** LinkOpen turns app links such as obsidian://, slack://, vscode:// and zoommtg:// into https links that stay
   clickable in Notion, Slack, GitHub, Gmail and anywhere else that only allows web links. This MCP server gives AI
-  assistants three tools: make a link, read a link back, and list the link formats of common apps. Links are made on your
-  computer, with no account and no API key.
+  assistants three tools: make a link, read a link back, and list the link formats of common apps. Connect it at
+  https://linkopen.app/mcp with nothing to install, or run it on your computer. No account and no API key.
 - **Category:** Productivity, or Developer Tools
 - **Tags:** deep links, url schemes, app links, obsidian, slack, vscode
-- **Install:** `npx -y linkopen-mcp`
+- **Address:** https://linkopen.app/mcp · **Install:** `npx -y linkopen-mcp`
 - **Icon:** https://linkopen.app/brand/icon-512.png
 - **Website:** https://linkopen.app · **Privacy:** https://linkopen.app/privacy · **Terms:** https://linkopen.app/terms ·
   **Contact:** hello@linkopen.app

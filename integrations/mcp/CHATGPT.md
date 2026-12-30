@@ -7,17 +7,17 @@ and a GPT's custom Actions don't carry over to what replaced them. So there is n
 **What replaced it is a plugin** in the directory that ChatGPT and Codex share
 ([how to submit](https://developers.openai.com/plugins/deploy/submission)). It needs a remote MCP server at a public
 https address. Plugins that run a local server, like `linkopen-mcp`, are
-[limited to approved partners](https://developers.openai.com/plugins/deploy/desktop-only). So this waits for
-`https://linkopen.app/mcp`, the site task in [SITE.md](SITE.md).
+[limited to approved partners](https://developers.openai.com/plugins/deploy/desktop-only). Ours is
+`https://linkopen.app/mcp`, live since 2026-12-30.
 
-## Steps once /mcp is live
+## Steps
 
 1. **A session** builds the plugin ZIP from the texts below: `plugin.json`, `mcp.json` with
    `https://linkopen.app/mcp` and `auth.type` `none`, and the icon.
 2. **The owner** verifies their identity, personal or business, in
    [OpenAI's organization settings](https://platform.openai.com/settings/organization/general).
 3. **The owner** uploads the ZIP at https://platform.openai.com/plugins and connects the server. OpenAI shows a token,
-   which the site then serves at `https://linkopen.app/.well-known/openai-apps-challenge`.
+   which the site then serves at `https://linkopen.app/.well-known/openai-apps-challenge` ([SITE.md](SITE.md)).
 4. **The owner** records a short video of the test cases, submits for review, and publishes once it's approved.
 
 ## Plugin texts

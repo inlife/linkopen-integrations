@@ -5,9 +5,9 @@
   [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.inlife/linkopen) (`io.github.inlife/linkopen`)
 - **One sentence:** Let Claude, Codex, VS Code and other AI assistants make LinkOpen links, so the app links they write
   stay clickable.
-- **Platforms:** MCP clients that run local servers, with Node.js 20 or later
-- **What leaves the device:** Nothing about you or your links. Links are made on your computer; the list of app link
-  formats is downloaded from linkopen.app.
+- **Platforms:** MCP clients on the web, computers and phones; the local server needs Node.js 20 or later
+- **What leaves the device:** The links it makes or reads go to linkopen.app, which doesn't keep them. With the local
+  server, nothing about you or your links: only the list of app link formats is downloaded.
 
 ## Install
 
@@ -42,17 +42,12 @@ Screenshots, to take once it's on npm:
    obsidian://open?vault=Notes&file=Roadmap”, with the LinkOpen link in its answer.
 2. `mcp-tools.png`: the client's list of LinkOpen's three tools.
 
-## Site task for later: linkopen.app/mcp
+## linkopen.app/mcp
 
-A remote endpoint needs no install and no Node.js, and works in claude.ai on the web and on phones. It is also what
-ChatGPT needs, now that custom GPTs are gone ([CHATGPT.md](CHATGPT.md)).
+Live since 2026-12-30 (inlife/linkopen#35): the same tools over Streamable HTTP, with nothing to install and no sign-in. The
+code is in the site: `app/mcp/route.js` and `utils/mcp-server.js`. Its tools and texts are those of `server.js` here, so
+change both together, and set `SERVER_INFO.version` there to the version published here.
 
-- Streamable HTTP at `https://linkopen.app/mcp`, no sign-in, with the same three tools and texts as `server.js` here.
-  The SDK's `createMcpHandler(createServer)` gives a `fetch(request)` handler that fits a Next.js route handler. It
-  doesn't check `Host` or `Origin`; the SDK has helpers for that.
-- Use the site's own `utils/make-link.js` and `utils/data/url-schemes.js`, not this package.
-- Links people make would then reach the server, so never log them, and add a line about `/mcp` to /privacy.
-- For OpenAI's domain check, serve their token as plain text at `/.well-known/openai-apps-challenge`.
-- For PulseMCP, publish `/.well-known/ai-catalog.json` ([PUBLISHING.md](PUBLISHING.md), step 6).
-- Afterwards, add it to `server.json` here as
-  `"remotes": [{ "type": "streamable-http", "url": "https://linkopen.app/mcp" }]` and publish a new version.
+- `/.well-known/ai-catalog.json` describes it for PulseMCP ([PUBLISHING.md](PUBLISHING.md), step 6).
+- For OpenAI's domain check, put their token alone, as plain text, in the site's
+  `public/.well-known/openai-apps-challenge` ([CHATGPT.md](CHATGPT.md)).

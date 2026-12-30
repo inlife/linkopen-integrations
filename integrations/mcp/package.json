@@ -1,6 +1,6 @@
 {
     "name": "linkopen-mcp",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "mcpName": "io.github.inlife/linkopen",
     "description": "MCP server for LinkOpen: make obsidian://, slack:// and other app links clickable anywhere, and read LinkOpen links back.",
     "keywords": [

@@ -4,11 +4,28 @@ An MCP server for [LinkOpen](https://linkopen.app). It gives an AI assistant the
 `obsidian://`, `slack://` and `vscode://` into https links that stay clickable in Slack, Notion, GitHub and Gmail,
 and to read such links back.
 
-Links are made on your computer, and are the same links linkopen.app makes. No account, no API key.
+It makes the same links linkopen.app makes. No account, no API key.
 
-## Install
+## Connect it
 
-It needs [Node.js](https://nodejs.org) 20 or later.
+Nothing to install: give your assistant the address `https://linkopen.app/mcp`. In Claude, that also works on the web and
+on your phone. The [MCP page](https://linkopen.app/integrations/mcp) has the steps for Claude, ChatGPT and VS Code.
+
+```bash
+claude mcp add --transport http linkopen https://linkopen.app/mcp
+```
+
+```bash
+codex mcp add linkopen --url https://linkopen.app/mcp
+```
+
+```bash
+grok mcp add --transport http linkopen https://linkopen.app/mcp
+```
+
+## Or run it on your computer
+
+Then links are made on your computer and aren't sent to linkopen.app. It needs [Node.js](https://nodejs.org) 20 or later.
 
 **Claude Code**
 
@@ -22,11 +39,8 @@ claude mcp add linkopen -- npx -y linkopen-mcp
 codex mcp add linkopen -- npx -y linkopen-mcp
 ```
 
-**VS Code**
-
-```bash
-code --add-mcp '{"name":"linkopen","command":"npx","args":["-y","linkopen-mcp"]}'
-```
+**VS Code:** run **Chat: Open Customizations** from the Command Palette, select **MCP Servers**, then **Add Server**.
+Choose **Command (stdio)** and enter `npx -y linkopen-mcp`.
 
 **Claude Desktop, Grok Build (formerly Cursor) and other clients:** add this to the client's MCP settings file
 (`claude_desktop_config.json`, `~/.cursor/mcp.json`):
@@ -63,9 +77,11 @@ code --add-mcp '{"name":"linkopen","command":"npx","args":["-y","linkopen-mcp"]}
 
 ## Privacy
 
-`make_link` and `decode_link` work offline. `list_app_link_formats` downloads the public list at
+At `https://linkopen.app/mcp`, the links you make or read go to linkopen.app, which doesn't store or log them.
+
+On your computer, `make_link` and `decode_link` work offline. `list_app_link_formats` downloads the public list at
 https://linkopen.app/schemes.json, sends nothing about you or your links, and uses a bundled copy when there is no
-network. The server collects nothing. See the [privacy policy](https://linkopen.app/privacy).
+network. Neither collects anything. See the [privacy policy](https://linkopen.app/privacy).
 
 ## Development
 

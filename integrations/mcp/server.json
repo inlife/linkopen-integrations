@@ -3,7 +3,7 @@
     "name": "io.github.inlife/linkopen",
     "title": "LinkOpen",
     "description": "Make obsidian://, slack:// and other app links clickable anywhere, and read LinkOpen links back",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "websiteUrl": "https://linkopen.app",
     "repository": {
         "url": "https://github.com/inlife/linkopen-integrations",
@@ -21,10 +21,16 @@
         {
             "registryType": "npm",
             "identifier": "linkopen-mcp",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "transport": {
                 "type": "stdio"
             }
+        }
+    ],
+    "remotes": [
+        {
+            "type": "streamable-http",
+            "url": "https://linkopen.app/mcp"
         }
     ]
 }
