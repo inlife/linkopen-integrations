@@ -1,11 +1,11 @@
 # Awesome lists
 
-Best first, checked on 2026-12-30. None of them mentions LinkOpen yet. Each needs the owner's yes; pull requests come
-from `inlife`, one per list.
+Best first, checked on 2026-12-30. None of them mentions LinkOpen yet. Pull requests come from `inlife`, one per
+list.
 
 | # | List | Item | Do we meet the rules? |
 |---|---|---|---|
-| 1 | [awesome-obsidian](https://github.com/thebigby10/awesome-obsidian) | Obsidian plugin | yes |
+| 1 | [awesome-obsidian](https://github.com/thebigby10/awesome-obsidian) | Obsidian plugin | yes, [sent](https://github.com/thebigby10/awesome-obsidian/pull/89) on 2026-12-30 |
 | 2 | [remark plugins](https://github.com/remarkjs/remark/blob/main/doc/plugins.md) | `remark-linkopen` | yes |
 | 3 | [wong2/awesome-mcp-servers](https://github.com/wong2/awesome-mcp-servers) | MCP server | yes |
 | 4 | [public-api-lists](https://github.com/public-api-lists/public-api-lists) | API | yes, slow queue |
@@ -29,6 +29,7 @@ entries sit at its end, so add it there. Merges daily.
 ## 2. remark plugins
 
 [Rules](https://github.com/remarkjs/.github/blob/main/contributing.md): fill in their template and say why it belongs.
+Their template has the author agree to the code of conduct, so the owner says yes first.
 Reviewers read the plugin's code, and turn away plugins that produce HTML, which belong in rehype. Ours only changes
 link addresses in the Markdown tree.
 
@@ -56,7 +57,7 @@ option. The owner fills it in.
 | Short Description | `Turn app links such as obsidian://, slack:// and vscode:// into https links that stay clickable anywhere, and read them back.` |
 | Repository, Website or Documentation | `https://github.com/inlife/linkopen-integrations/tree/main/integrations/mcp` |
 | Official MCP Registry Name | `io.github.inlife/linkopen` |
-| Supports remote connections | no |
+| Supports remote connections | yes: `https://linkopen.app/mcp` |
 | Contact Email | `hello@linkopen.app` |
 
 ## 4. public-api-lists

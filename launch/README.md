@@ -16,7 +16,7 @@ awesome lists. Every rule was read on the sites on 2026-12-30. Nothing has been 
 | | State on 2026-12-30 |
 |---|---|
 | VS Code extension | live, [0.1.0](https://marketplace.visualstudio.com/items?itemName=linkopen.linkopen) |
-| MCP server | live, [0.1.0](https://www.npmjs.com/package/linkopen-mcp) |
+| MCP server | live, at https://linkopen.app/mcp and on [npm](https://www.npmjs.com/package/linkopen-mcp) |
 | Browser extension | **not live**: Chrome and Firefox are in review, Edge isn't submitted |
 | Raycast extension | **not live**: needs the owner's check and three screenshots, then Raycast's review |
 

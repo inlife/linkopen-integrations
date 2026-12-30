@@ -56,10 +56,10 @@ sign-in, so check them there.
 Clickable app links from Raycast, VS Code and your browser
 ```
 
-**Description** (428 of 500)
+**Description** (434 of 500)
 
 ```text
-LinkOpen turns app links like obsidian:// and slack:// into https links that stay clickable in Notion, GitHub and email. New since our first launch: extensions for Raycast, VS Code, Chrome and Firefox, and an MCP server so AI assistants can make the links too. They all make links on your own computer. The app link sits inside the https link, so there's no account and no database, and links don't expire. Free and open source.
+LinkOpen turns app links like obsidian:// and slack:// into https links that stay clickable in Notion, GitHub and email. New since our first launch: extensions for Raycast, VS Code, Chrome and Firefox, and an MCP server so AI assistants can make the links too. The extensions make links on your own computer. The app link sits inside the https link, so there's no account and no database, and links don't expire. Free and open source.
 ```
 
 ## Gallery
@@ -91,9 +91,9 @@ In November it was mostly a website. Now you can make the links where you alread
 - Raycast: convert the app link you copied or selected
 - VS Code: copy a link to the line you're on, or a team link that opens the line in a teammate's own copy of the project
 - Chrome and Firefox: right-click an app link and copy it as an https link
-- MCP server: Claude, Codex and other assistants can make the links for you
+- MCP server: Claude, Codex and other assistants can make the links for you, with nothing to install
 
-All four make links on your computer. There's no account and no database, because the app link is inside the https link. You choose whether it opens the app right away or asks first, and links to websites always ask first. It's free and MIT licensed.
+The extensions make links on your computer. There's no account and no database, because the app link is inside the https link. You choose whether it opens the app right away or asks first, and links to websites always ask first. It's free and MIT licensed.
 
 It's for anyone who works in desktop apps and shares links in web ones.
 
