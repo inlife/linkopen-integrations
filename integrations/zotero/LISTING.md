@@ -43,6 +43,7 @@ one is planned and sends people to the forums. These lists are the ones in use, 
 1. **Zotero Forums**, https://forums.zotero.org: a new discussion, with the text below.
 2. **Zotero Plugins Atlas**, https://zoteroplugins.org/submit: give the repo's URL. It's added within
    minutes and graded on every release. The form has a bot check, so a person sends it.
+   [Listed](https://zoteroplugins.org/p/zotero-linkopen) on 2026-12-30 with grade A, "recommended".
 3. **Zotdex**, https://zotdex.jmgirard.com: its bot finds new repos with the `zotero-plugin` topic. To
    skip the wait, open an **Add a plugin** issue in `jmgirard/zotdex` with the repo's URL.
 4. **Zotero Chinese community**, https://zotero-chinese.com/en/plugins: a **New plugin** issue in
