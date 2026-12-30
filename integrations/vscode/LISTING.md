@@ -4,7 +4,7 @@ Both stores build the listing from the package: the text is `README.md`, the res
 
 - **Extension ID:** `linkopen.linkopen`. Team links contain it, so it can't change once the extension is
   out, and it has to be the same in both stores. 0.1.0 has been in the VS Code Marketplace
-  since 2026-12-29; on Open VSX the name `linkopen` was still free that day.
+  since 2026-12-29, and was published to Open VSX on 2026-12-30 (hidden there until step 6 is done).
 - **Name:** LinkOpen
 - **Description:** Copy an https link to this line that opens in the editor, for you or your team, and
   make obsidian://, slack:// and other app links clickable anywhere.
@@ -52,9 +52,10 @@ Needs a GitHub account and an Eclipse account that names the same GitHub user.
    ```
 
 5. Look at https://open-vsx.org/extension/linkopen/linkopen.
-6. Optional, public: ask for ownership of the namespace with an issue at
-   https://github.com/EclipseFdn/open-vsx.org/issues/new/choose. Until then the page has a warning that
-   the publisher isn't verified.
+6. Claim the namespace with an issue at https://github.com/EclipseFdn/open-vsx.org/issues/new/choose,
+   option 1 (VS Code publisher with a repo). It's needed: the publisher also exists on the VS Code
+   Marketplace, so Open VSX says "Published" but answers "Extension not found" until the claim is granted.
+   [Sent](https://github.com/EclipseFdn/open-vsx.org/issues/18159) on 2026-12-30.
 
 Grok Build (Cursor until 2026-11-30) shows extensions from Open VSX after its own malware check, so it can
 take longer to appear there.

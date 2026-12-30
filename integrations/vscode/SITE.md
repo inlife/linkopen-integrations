@@ -8,7 +8,7 @@ GitHub, and opens that line in the editor, for you or for your team.
 **Sends:** Nothing. Links are made on the user's machine.
 **Listing URLs:**
 - VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=linkopen.linkopen (live since 2026-12-29)
-- Open VSX (Grok Build, Windsurf, VSCodium): _not published yet;_ it will be
+- Open VSX (Grok Build, Windsurf, VSCodium): _published 2026-12-30, hidden until the namespace claim is granted;_
   `https://open-vsx.org/extension/linkopen/linkopen`
 
 **Source:** `integrations/vscode/`

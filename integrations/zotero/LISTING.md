@@ -47,10 +47,10 @@ one is planned and sends people to the forums. These lists are the ones in use, 
    skip the wait, open an **Add a plugin** issue in `jmgirard/zotdex` with the repo's URL.
 4. **Zotero Chinese community**, https://zotero-chinese.com/en/plugins: a **New plugin** issue in
    `zotero-chinese/zotero-plugins`, with the answers below.
-   [Sent](https://github.com/zotero-chinese/zotero-plugins/issues/550) on 2026-12-29.
+   [Accepted](https://github.com/zotero-chinese/zotero-plugins/issues/550) on 2026-12-30.
 5. **Add-on Market for Zotero**, a store inside Zotero: a pull request to `syt2/zotero-addons-scraper`
    that adds the file `addons/inlife@zotero-linkopen` with `{"tags": ["utility", "integration"]}`.
-   [Sent](https://github.com/syt2/zotero-addons-scraper/pull/402) on 2026-12-29.
+   [Accepted](https://github.com/syt2/zotero-addons-scraper/pull/402) on 2026-12-30.
 
 ### Forum post
 

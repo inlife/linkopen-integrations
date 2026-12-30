@@ -27,7 +27,8 @@ jobs:
       - run: npm ci
       - run: npm test
 
-  # Weekly and on demand: the live site still makes the links in vectors.json
+  # Weekly and on demand: the live site still makes the links in vectors.json,
+  # and src/ still has the site's code (only the import paths differ)
   live:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -38,3 +39,9 @@ jobs:
           node-version: 24
       - run: npm run vectors
       - run: git diff --exit-code vectors.json
+      - name: The copied files match the site's
+        run: |
+          for f in codec link-policy make-link; do
+            curl -fsS "https://raw.githubusercontent.com/inlife/linkopen/master/utils/$f.js" |
+              sed -E "s#'utils/(codec|link-policy)'#'./\1.js'#" | diff - "src/$f.js"
+          done
