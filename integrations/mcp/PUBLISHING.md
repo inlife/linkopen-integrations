@@ -7,7 +7,7 @@ since 2026-12-30, with the address https://linkopen.app/mcp. Next is step 4. Req
 |---|---|---|
 | npm | done | free |
 | MCP Registry | done | free |
-| Glama | step 4 | free |
+| Glama | submitted 2026-12-30, in review; then step 4 | free |
 | awesome-mcp-servers | step 5, needs Glama first | free |
 | PulseMCP, mcp.so | step 6, optional | PulseMCP free, mcp.so from $69 |
 | Smithery | nothing: it [closed accounts and publishing](https://smithery.ai/future) on 2026-10-31 | |
@@ -60,17 +60,16 @@ Check: `curl 'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.gi
 
 ## 4. Glama (owner, GitHub sign-in)
 
-Glama also copies the official registry, so the server may be there already: search https://glama.ai/mcp/servers first.
+There are two listings. Glama takes https://linkopen.app/mcp from the MCP Registry by itself, every hour; it shows up at
+https://glama.ai/mcp/connectors, and the owner can claim it there. The server that runs from source was submitted on
+2026-12-30 with **Add Server**. Glama reviews it, then emails the owner, and it's searchable once its checks pass:
 
-1. If it isn't there, **Add MCP Server**:
-   - Repository: `https://github.com/inlife/linkopen-integrations`
-   - Name: `LinkOpen`
-   - Description: the short text below
+1. Wait for the email. The address will be https://glama.ai/mcp/servers/inlife/linkopen-integrations.
 2. Claim it on its **Score** tab. The owner of the repository can do this at once, without a `glama.json`.
 3. **Admin → Dockerfile**: build step `cd integrations/mcp && npm ci`, command `node integrations/mcp/index.js`, no
-   environment variables. **Deploy**, then **Make Release** with version 0.1.0
+   environment variables. **Deploy**, then **Make Release** with version 0.1.1
    ([guide](https://glama.ai/blog/2026-03-15-how-to-make-a-release)). Without a release the server gets no quality score.
-   The build step and command are untested on Glama; the build log shows whether the paths fit.
+   Both work on a fresh clone (2026-12-30) but are untested on Glama; the build log shows whether the paths fit.
 
 ## 5. awesome-mcp-servers (pull request from `inlife`)
 
