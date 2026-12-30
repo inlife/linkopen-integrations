@@ -8,7 +8,7 @@ list.
 | 1 | [awesome-obsidian](https://github.com/thebigby10/awesome-obsidian) | Obsidian plugin | yes, [sent](https://github.com/thebigby10/awesome-obsidian/pull/89) on 2026-12-30 |
 | 2 | [remark plugins](https://github.com/remarkjs/remark/blob/main/doc/plugins.md) | `remark-linkopen` | yes |
 | 3 | [wong2/awesome-mcp-servers](https://github.com/wong2/awesome-mcp-servers) | MCP server | yes |
-| 4 | [public-api-lists](https://github.com/public-api-lists/public-api-lists) | API | yes, slow queue |
+| 4 | [public-api-lists](https://github.com/public-api-lists/public-api-lists) | API | yes, slow queue; [sent](https://github.com/public-api-lists/public-api-lists/pull/1326) on 2026-12-30 |
 | 5 | [awesome-cli-apps-in-a-csv](https://github.com/toolleeo/awesome-cli-apps-in-a-csv) | command line tool | yes, but over 600 pull requests are waiting |
 
 None of the five asks for a minimum age or number of stars.
