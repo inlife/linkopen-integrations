@@ -1,6 +1,6 @@
 // Builds every image in this folder: npm install && npm run build. Needs Chrome and a network.
 // The screens are the live linkopen.app and the extensions' own screenshots; only the words
-// beside the two extension screens are added here.
+// beside the three extension screens are added here.
 import { readFileSync } from 'node:fs'
 import puppeteer from 'puppeteer-core'
 
@@ -72,6 +72,12 @@ const vscode = () => beside('3-vscode.png', 'Link to a line of code',
         size: 2560, cut: [856, 136, 1144, 1032], box: [560, 54, 720], style: 'border-radius: 12px 0 0 12px; outline: 9px solid #2b2c2f;',
     })
 
+const raycast = () => beside('6-raycast.png', 'Convert links from Raycast',
+    'Turn the app link you copied or selected into an https link, without leaving the keyboard.', {
+        src: '../../integrations/raycast/extension/metadata/linkopen-3.png',
+        size: 2000, cut: [250, 150, 980, 950], box: [560, 31, 720], style: 'border-radius: 40px 0 0 40px;',
+    })
+
 async function icon(name, size) {
     const page = await tab(null, { width: size, height: size })
     const svg = await (await fetch('https://linkopen.app/icon.svg')).text()
@@ -79,5 +85,5 @@ async function icon(name, size) {
     await page.screenshot({ path: file(name), omitBackground: true })
 }
 
-await Promise.all([converter(), extension(), vscode(), mcp(), askFirst(), icon('icon-240.png', 240), icon('icon-512.png', 512)])
+await Promise.all([converter(), extension(), vscode(), raycast(), mcp(), askFirst(), icon('icon-240.png', 240), icon('icon-512.png', 512)])
 await browser.close()

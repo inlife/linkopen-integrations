@@ -6,7 +6,7 @@
 |---|---|
 | VS Code extension, MCP server | live |
 | Chrome and Firefox extensions | not live, in review |
-| Raycast extension | not live: needs the owner's check and screenshots, then Raycast's review |
+| Raycast extension | not live: ready, the owner runs `npm run publish`, then Raycast's review |
 | Two months since the last launch | from **18 January 2027** |
 
 ## This is a relaunch
@@ -67,16 +67,13 @@ LinkOpen turns app links like obsidian:// and slack:// into https links that sta
 | # | Image | Caption |
 |---|---|---|
 | 1 | `images/1-converter.png` | Paste an app link, copy an https link that stays clickable |
-| 2 | Raycast, **missing** | Convert the app link you copied or selected, from Raycast |
+| 2 | `images/6-raycast.png` | Convert the app link you copied or selected, from Raycast |
 | 3 | `images/3-vscode.png` | Copy a link to the line you're on in VS Code |
 | 4 | `images/2-browser-extension.png` | Make links from any page in Chrome and Firefox |
 | 5 | `images/4-mcp.png` | Let Claude, Codex and other assistants make the links |
 | 6 | `images/5-ask-first.png` | Choose whether a link opens right away or asks first |
 
 The help pages don't mention captions, so use these as image descriptions if the form asks.
-
-For image 2, wait for the owner's real screenshots, planned as `integrations/raycast/extension/metadata/linkopen-1.png`
-to `-3.png`, and add one call to `beside()` in `images/build.js`.
 
 ## First comment
 

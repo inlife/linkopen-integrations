@@ -21,9 +21,8 @@ The Store reads it all from `extension/`: title, description, commands, categori
 Run everything in `integrations/raycast/extension`.
 
 1. Install: `npm ci`.
-2. Sign in and check the handle: `npx ray login`, then `npx ray profile`. `author` in `package.json`
-   is `inlife`, a guess from the GitHub name; raycast.com has an account with that handle. If the
-   profile shows another handle, put that one in `author`.
+2. Sign in: `npx ray login`. The owner's handle is `inlife`, the same as `author` in `package.json`
+   (checked with `npx ray profile` on 2026-12-30).
 3. Try it: `npm run dev` adds the extension to Raycast. Type `app link` and check:
 
    | Do this | Expect |

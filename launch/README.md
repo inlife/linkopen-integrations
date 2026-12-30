@@ -1,7 +1,7 @@
 # Launch kit
 
 Texts and images for listing LinkOpen on AlternativeTo and SaaSHub, launching on Product Hunt and joining
-awesome lists. Every rule was read on the sites on 2026-12-30. Nothing has been submitted.
+awesome lists. Every rule was read on the sites on 2026-12-30. Sent that day: two of the awesome lists and mcpservers.org.
 
 | # | Step | Waits for | Who |
 |---|---|---|---|
@@ -18,7 +18,7 @@ awesome lists. Every rule was read on the sites on 2026-12-30. Nothing has been 
 | VS Code extension | live, [0.1.0](https://marketplace.visualstudio.com/items?itemName=linkopen.linkopen) |
 | MCP server | live, at https://linkopen.app/mcp and on [npm](https://www.npmjs.com/package/linkopen-mcp) |
 | Browser extension | **not live**: Chrome and Firefox are in review, Edge isn't submitted |
-| Raycast extension | **not live**: needs the owner's check and three screenshots, then Raycast's review |
+| Raycast extension | **not live**: ready, the owner runs `npm run publish`, then Raycast's review |
 
 LinkOpen already [launched on Product Hunt](https://www.producthunt.com/products/linkopen) on 18 November 2026, so
 this is a relaunch, and those need two months in between.
@@ -37,6 +37,6 @@ In [images](images). The same set serves all three sites: only Product Hunt publ
 |---|---|---|
 | `icon-240.png` | 240 × 240 | Product Hunt logo |
 | `icon-512.png` | 512 × 512, transparent corners | AlternativeTo and SaaSHub icon |
-| `1-` to `5-….png` | 1270 × 760 | screenshots and Product Hunt gallery |
+| `1-` to `6-….png` | 1270 × 760 | screenshots and Product Hunt gallery |
 
 `npm install && npm run build` in that folder takes them again from the live site and the extensions' screenshots.
