@@ -5,6 +5,7 @@
 - `decodeLink` refuses a link that unpacks to more than 100,000 characters, as linkopen.app does since
   inlife/linkopen#35. A crafted link of 2,000 characters could unpack to tens of millions. The address of an
   honest link holds about 36,000 at most.
+- The npm page links to the source.
 
 ## 0.1.2
 

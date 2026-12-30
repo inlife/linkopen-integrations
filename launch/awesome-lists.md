@@ -78,11 +78,11 @@ The last merges were on 14 September, and over 500 are waiting.
 [Rules](https://github.com/toolleeo/awesome-cli-apps-in-a-csv/blob/master/CONTRIBUTING.md): change the CSV file, not the
 README. Only four pull requests were merged since April, the last on 10 November, so do this one last.
 
-- **Where:** `data/apps.csv`, last line
+- **Where:** `data/apps.csv`, a new last line (the file has no line break at its end, so add one first)
 - **Title:** `Add linkopen (productivity category)`
 
 ```csv
-productivity,linkopen,https://linkopen.app,https://github.com/inlife/linkopen,"Turns app links such as obsidian:// and slack:// into https links that stay clickable in apps that only accept web links."
+productivity,linkopen,https://www.npmjs.com/package/linkopen,https://github.com/inlife/linkopen-integrations,"Turns app links such as obsidian:// and slack:// into https links that stay clickable in apps that only accept web links."
 ```
 
 ## Later
