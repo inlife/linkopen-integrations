@@ -36,16 +36,13 @@ Run everything in `integrations/raycast/extension`.
    | The same form with `hello` | an error under the field; nothing copied |
    | **Search App Link Formats**, type `zoom`, press ↩ | the form opens with Zoom's example |
 
-4. Take the screenshots, with `npm run dev` still running. In Raycast Settings, give **Capture
-   Window** a hotkey. Pick one wallpaper with good contrast and keep the same theme throughout. Open
-   each view, press the hotkey, tick **Save to Metadata**, and capture:
+4. Screenshots: done on 2026-12-30, in `extension/metadata/` (2000×1250). They're the owner's macOS window
+   captures (⌘⇧4, Space, click) of the three views below, placed at 138, 74 on one orange gradient, with the green
+   development icons in the third covered, as Raycast's own **Capture Window** hides them. To take them again, use that
+   command (give it a hotkey, tick **Save to Metadata**) or the same steps:
    1. **Convert App Link** with `obsidian://open?vault=Notes&file=Projects%2FRoadmap` typed in
    2. **Search App Link Formats** with Obsidian selected
-   3. Raycast's search with `app link` typed; check that no personal results show
-
-   They land in `metadata/` at 2000×1250. Name them `linkopen-1.png` to `linkopen-3.png`, in this
-   order. Raycast's checks refuse other sizes and shots that show the development icon, so don't use
-   another tool.
+   3. Raycast's search with `app link` typed, without personal results
 5. Run `npm test`, `npm run lint` and `npm run build`, then commit.
 
 ## Publish (needs the owner's yes)
