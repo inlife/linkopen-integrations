@@ -43,9 +43,9 @@ lines can differ. For code people only need to read, a link from GitHub or GitLa
 
 ## Editors
 
-VS Code 1.90 or later, Cursor, Windsurf and other editors built on VS Code. A link opens the editor it was
-copied in: a `vscode://` link opens VS Code, a `cursor://` link opens Cursor. So a team link is for people
-who use the same editor as you.
+VS Code 1.90 or later, Grok Build (formerly Cursor), Windsurf and other editors built on VS Code. A link
+opens the editor it was copied in: a `vscode://` link opens VS Code, a `cursor://` link opens Grok Build.
+So a team link is for people who use the same editor as you.
 
 ## Privacy
 

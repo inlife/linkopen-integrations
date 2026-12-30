@@ -1,14 +1,14 @@
-# LinkOpen for VS Code, Cursor and Windsurf
+# LinkOpen for VS Code, Grok Build and Windsurf
 
 **One sentence:** Copy an https link to the line you're on; it stays clickable in Slack, Notion and
 GitHub, and opens that line in the editor, for you or for your team.
 
 **Slug:** `vscode` · **Group:** `editors`
-**Platforms:** VS Code 1.90 or later, Cursor, Windsurf; macOS, Windows, Linux
+**Platforms:** VS Code 1.90 or later, Grok Build (formerly Cursor), Windsurf; macOS, Windows, Linux
 **Sends:** Nothing. Links are made on the user's machine.
 **Listing URLs:**
 - VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=linkopen.linkopen (live since 2026-12-29)
-- Open VSX (Cursor, Windsurf, VSCodium): _not published yet;_ it will be
+- Open VSX (Grok Build, Windsurf, VSCodium): _not published yet;_ it will be
   `https://open-vsx.org/extension/linkopen/linkopen`
 
 **Source:** `integrations/vscode/`
@@ -25,7 +25,7 @@ Four commands, in the Command Palette under `LinkOpen`; the first three are in t
   `obsidian://open?vault=Notes`, with its https link.
 - **Convert Clipboard to LinkOpen Link:** the same for an app link you copied.
 
-A link opens the editor it was copied in: VS Code, Cursor or another editor built on VS Code.
+A link opens the editor it was copied in: VS Code, Grok Build or another editor built on VS Code.
 
 ## Links for a team
 

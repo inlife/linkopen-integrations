@@ -35,7 +35,7 @@ retires the global tokens `vsce publish` used on 2027-01-27.)
 
 The verified badge for linkopen.app can be requested once the extension has been out for 6 months.
 
-## Open VSX (Cursor, Windsurf, VSCodium)
+## Open VSX (Grok Build, Windsurf, VSCodium)
 
 Needs a GitHub account and an Eclipse account that names the same GitHub user.
 
@@ -56,11 +56,12 @@ Needs a GitHub account and an Eclipse account that names the same GitHub user.
    https://github.com/EclipseFdn/open-vsx.org/issues/new/choose. Until then the page has a warning that
    the publisher isn't verified.
 
-Cursor shows extensions from Open VSX after its own malware check, so it can take longer to appear there.
+Grok Build (Cursor until 2026-11-30) shows extensions from Open VSX after its own malware check, so it can
+take longer to appear there.
 
 ## After publishing
 
-1. In VS Code and Cursor, install LinkOpen from the Extensions view and copy a team link.
+1. In VS Code and Grok Build, install LinkOpen from the Extensions view and copy a team link.
 2. Uninstall it, open the link, and check that the editor offers to install it and then opens the file.
    This can't be checked before the extension is in the store.
 3. Put the listing URLs in `SITE.md`.

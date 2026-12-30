@@ -28,7 +28,7 @@ codex mcp add linkopen -- npx -y linkopen-mcp
 code --add-mcp '{"name":"linkopen","command":"npx","args":["-y","linkopen-mcp"]}'
 ```
 
-**Claude Desktop, Cursor and other clients:** add this to the client's MCP settings file
+**Claude Desktop, Grok Build (formerly Cursor) and other clients:** add this to the client's MCP settings file
 (`claude_desktop_config.json`, `~/.cursor/mcp.json`):
 
 ```json
